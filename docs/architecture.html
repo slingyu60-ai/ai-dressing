@@ -99,7 +99,7 @@
           <span class="badge">AI 穿衣 · 架构图</span>
           <h1>会员端 AI 穿搭（member-ai-styling）系统总体架构</h1>
         </div>
-        <p class="sub">双场景驱动（每日智能穿搭 + 浏览商城即时试穿） · 形象双轨后台配置 · 三级缓存降本 · 与晓柚 ROS 2.0 解耦集成</p>
+        <p class="sub">【一期】场景 A：浏览商城 AI 穿衣 + 形象双轨后台配置 + 已购衣橱与三级缓存底座 &nbsp;|&nbsp; 【二期】场景 B：每日天气智能穿搭 + 早间触达与画布联动</p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
@@ -136,19 +136,19 @@
         <g class="arch-node" data-id="mp-client">
           <rect class="node-bg" x="30" y="48" width="490" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
           <text x="46" y="69" font-size="13" font-weight="600" fill="var(--foreground)">会员端小程序 / H5</text>
-          <text x="46" y="86" font-size="12" fill="var(--muted-foreground)">商详AI试穿 · 试衣篮叠穿 · 每日穿搭 · 电子衣橱 · 自传/平台AI形象切换</text>
+          <text x="46" y="86" font-size="12" fill="var(--muted-foreground)">一期：商详试穿/试衣篮/双轨形象/已购衣橱 · 二期：每日穿搭/拍图入柜</text>
         </g>
 
         <g class="arch-node" data-id="admin-client">
           <rect class="node-bg" x="536" y="48" width="304" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="552" y="69" font-size="13" font-weight="600" fill="var(--foreground)">运营管理后台</text>
+          <text x="552" y="69" font-size="13" font-weight="600" fill="var(--foreground)">运营管理后台 [一期]</text>
           <text x="552" y="86" font-size="12" fill="var(--muted-foreground)">平台AI形象库配置 · 爆款预渲染 · 配额看板</text>
         </g>
 
         <!-- Layer 2 -->
         <g class="arch-node" data-id="api-gateway">
           <rect class="node-bg" x="16" y="128" width="840" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一 API 网关与风控层</text>
+          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一 API 网关与风控层 [一期底座]</text>
           <text x="436" y="166" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">会员态鉴权 · 租户隔离 (brand_id) · 每日试穿配额校验 · 防刷限流 · 灰度路由</text>
         </g>
 
@@ -162,44 +162,44 @@
 
         <g class="arch-node" data-id="svc-profile">
           <rect class="node-bg" x="30" y="232" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="44" y="255" font-size="13" font-weight="600" fill="var(--foreground)">形象与后台配置服务</text>
+          <text x="44" y="255" font-size="13" font-weight="600" fill="var(--foreground)">形象与后台配置服务 [一期]</text>
           <text x="44" y="274" font-size="12" fill="var(--muted-foreground)">• 用户自传形象 + 隐私授权/删除</text>
           <text x="44" y="292" font-size="12" fill="var(--muted-foreground)">• 平台AI形象库 / 可见范围 / 默认兜底</text>
         </g>
 
         <g class="arch-node" data-id="svc-mall">
           <rect class="node-bg" x="306" y="232" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="320" y="255" font-size="13" font-weight="600" fill="var(--foreground)">浏览商城 AI 穿衣服务</text>
+          <text x="320" y="255" font-size="13" font-weight="600" fill="var(--foreground)">浏览商城 AI 穿衣服务 [一期]</text>
           <text x="320" y="274" font-size="12" fill="var(--muted-foreground)">• 商详单品即刻试穿 / 切换配色</text>
           <text x="320" y="292" font-size="12" fill="var(--muted-foreground)">• 新品×已购混搭 · AI 试衣篮多品叠穿</text>
         </g>
 
         <g class="arch-node" data-id="svc-outfit">
-          <rect class="node-bg" x="582" y="232" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="596" y="255" font-size="13" font-weight="600" fill="var(--foreground)">每日智能穿搭编排服务</text>
+          <rect class="node-bg" x="582" y="232" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="596" y="255" font-size="13" font-weight="600" fill="var(--foreground)">每日智能穿搭编排服务 [二期]</text>
           <text x="596" y="274" font-size="12" fill="var(--muted-foreground)">• 城市天气/温差 + 场合感知</text>
           <text x="596" y="292" font-size="12" fill="var(--muted-foreground)">• 纯旧衣 / 旧衣+刚需新品混搭推荐</text>
         </g>
 
         <g class="arch-node" data-id="svc-wardrobe">
           <rect class="node-bg" x="30" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="44" y="347" font-size="13" font-weight="600" fill="var(--foreground)">个人电子衣橱服务</text>
-          <text x="44" y="366" font-size="12" fill="var(--muted-foreground)">• 三渠道已购订单零门槛自动入柜</text>
-          <text x="44" y="384" font-size="12" fill="var(--muted-foreground)">• 外部衣物拍图抠图 + 自动属性建档</text>
+          <text x="44" y="347" font-size="13" font-weight="600" fill="var(--foreground)">个人电子衣橱服务 [一/二期]</text>
+          <text x="44" y="366" font-size="12" fill="var(--muted-foreground)">• 一期：三渠道已购订单自动入柜</text>
+          <text x="44" y="384" font-size="12" fill="var(--muted-foreground)">• 二期：外部衣物拍图抠图自动建档</text>
         </g>
 
         <g class="arch-node" data-id="svc-tryon-orch">
           <rect class="node-bg" x="306" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">试穿调度与三级缓存服务</text>
+          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">试穿调度与三级缓存 [一期]</text>
           <text x="320" y="366" font-size="12" fill="var(--muted-foreground)">• L1预渲染 / L2平台公共缓存 / L3私有</text>
-          <text x="320" y="384" font-size="12" fill="var(--muted-foreground)">• 高优实时通道 vs 低优错峰批处理</text>
+          <text x="320" y="384" font-size="12" fill="var(--muted-foreground)">• 一期高优实时通道 · 二期错峰批处理</text>
         </g>
 
         <g class="arch-node" data-id="svc-growth">
           <rect class="node-bg" x="582" y="324" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="596" y="347" font-size="13" font-weight="600" fill="var(--foreground)">触达与转化归因服务</text>
-          <text x="596" y="366" font-size="12" fill="var(--muted-foreground)">• 早间订阅推送 · 降温画布事件触发</text>
-          <text x="596" y="384" font-size="12" fill="var(--muted-foreground)">• 试穿偏好标签 & 高意向线索回写</text>
+          <text x="596" y="347" font-size="13" font-weight="600" fill="var(--foreground)">触达与转化归因服务 [一/二期]</text>
+          <text x="596" y="366" font-size="12" fill="var(--muted-foreground)">• 一期：加购归因 & 高意向线索回写</text>
+          <text x="596" y="384" font-size="12" fill="var(--muted-foreground)">• 二期：早间订阅 & 降温画布触发</text>
         </g>
 
         <line x1="220" y1="416" x2="220" y2="442" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
