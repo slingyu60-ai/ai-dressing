@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>会员端 AI 穿搭（一期）— 可开发交付产品说明书（PRD）</title>
+<style>
+  :root {
+    --brand: #fd9026;
+    --brand-soft: #fff7ef;
+    --link: #1677ff;
+    --bg: #f5f8fa;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --text: #1f2937;
+    --sub: #4b5563;
+    --muted: #6b7280;
+    --success: #07b32f;
+    --danger: #f5222d;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.65;
+  }
+  .top {
+    position: sticky; top: 0; z-index: 20; height: 56px; background: #fff;
+    border-bottom: 1px solid var(--border); padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .top-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .pill { font-size: 12px; padding: 2px 8px; border-radius: 4px; background: var(--brand); color: #fff; font-weight: 600; }
+  .top-links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .top-links a {
+    text-decoration: none; font-size: 13px; padding: 5px 12px; border-radius: 4px;
+    border: 1px solid var(--border); color: var(--text); background: #fff;
+  }
+  .top-links a.primary { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+
+  .layout { max-width: 1280px; margin: 0 auto; display: flex; gap: 20px; padding: 20px; align-items: flex-start; }
+  .toc {
+    width: 230px; position: sticky; top: 76px; background: #fff; border: 1px solid var(--border);
+    border-radius: 6px; padding: 14px; flex-shrink: 0;
+  }
+  .toc h3 { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .toc a {
+    display: block; padding: 6px 8px; border-radius: 4px; color: var(--sub);
+    text-decoration: none; font-size: 13px; margin-bottom: 2px;
+  }
+  .toc a:hover { background: var(--brand-soft); color: var(--brand); }
+
+  .doc { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+  .sec { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 20px 24px; }
+  .sec h2 {
+    font-size: 17px; font-weight: 700; margin-bottom: 14px; padding-left: 10px;
+    border-left: 3.5px solid var(--brand);
+  }
+  .sec h3 { font-size: 15px; font-weight: 600; margin: 16px 0 8px; color: #111827; }
+  .sec p { color: var(--sub); margin-bottom: 10px; }
+  .sec ul, .sec ol { padding-left: 20px; color: var(--sub); margin-bottom: 10px; }
+  .sec li { margin-bottom: 5px; }
+  .sec strong { color: var(--text); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; background: #f3f4f6; padding: 1px 5px; border-radius: 3px; color: #b45309;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+  th { background: #fafafa; font-weight: 600; color: var(--text); }
+  .tag-ok { color: var(--success); font-weight: 600; }
+  .tag-p0 { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #fff1f2; color: #e11d48; font-weight: 700; font-size: 12px; }
+  .tag-p1 { display: inline-block; padding: 1px 6px; border-radius: 3px; background: #fff7ef; color: #c25e00; font-weight: 700; font-size: 12px; }
+
+  .callout {
+    background: var(--brand-soft); border: 1px solid #ffd8a8; border-radius: 6px;
+    padding: 12px 14px; font-size: 13px; color: #7c2d12; margin: 10px 0;
+  }
+  .filter-bar { display: flex; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+  .filter-bar select, .filter-bar input {
+    height: 32px; padding: 0 10px; border: 1px solid #d1d5db; border-radius: 4px; font-size: 13px;
+  }
+  @media (max-width: 860px) {
+    .toc { display: none; }
+    .layout { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-title">
+    <span class="pill">一期开发交付 PRD</span>
+    <span>会员端 AI 穿搭（member-ai-styling）产品说明书</span>
+  </div>
+  <div class="top-links">
+    <a class="primary" href="./prototype-admin.html">打开运营后台原型 →</a>
+    <a class="primary" href="./prototype-member.html">打开会员小程序原型 →</a>
+    <a href="./architecture-exec.html">领导汇报全景图</a>
+    <a href="./index.html">门户首页</a>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc">
+    <h3>文档目录</h3>
+    <a href="#s1">一、全局规则与系统边界</a>
+    <a href="#s2">二、运营后台逐页说明（A1–A3）</a>
+    <a href="#s3">三、会员小程序逐页说明（M1–M5）</a>
+    <a href="#s4">四、核心数据表与接口契约</a>
+    <a href="#s5">五、晓柚 CRM 设计规范六项门禁</a>
+    <a href="#s6">六、一期核心验收测试用例</a>
+  </aside>
+
+  <main class="doc">
+    <section class="sec" id="s1">
+      <h2>一、全局规则与系统复用边界</h2>
+      <div class="callout">
+        <strong>一期范围：</strong>场景 A「浏览商城 AI 穿衣」+ 配套「品牌运营后台管控」（平台 AI 模特管理含魔柚同步/优选设置、会员次数与储值直扣购买引导、试穿转化看板）。二期再叠加场景 B「每日天气智能穿搭」。
+      </div>
+      <table>
+        <thead><tr><th style="width:160px;">所属端 / 能力</th><th style="width:160px;">落点系统</th><th>复用与边界说明</th></tr></thead>
+        <tbody>
+          <tr><td><strong>会员端小程序</strong></td><td><code>uni-ecshop</code></td><td>商详页 <code>pages/goods/detail.vue</code> 新增「AI 试穿」按钮与悬浮「AI 试衣篮」；复用既有导航「穿搭」Tab 承接已购电子衣橱；复用既有规格选择与加购接口。</td></tr>
+          <tr><td><strong>品牌运营后台</strong></td><td><code>crm_next</code></td><td>新增「AI 穿衣」三级菜单（模特管理、次数与购买配置、效果看板）；真实落地时仅挂载正文路由，严格复用晓柚 CRM 组件库与腾讯云 COS SDK。</td></tr>
+          <tr><td><strong>AI 试穿底座</strong></td><td><code>fashion-copilot</code>（魔柚）</td><td>单品换装（<code>visual_001</code>）、成套叠穿（<code>visual_007</code>）、模型路由与成本计量直接调用魔柚；魔柚 <code>ACTIVE</code> 数字孪生分身一键同步为会员端平台模特。</td></tr>
+          <tr><td><strong>业务主数据与交易</strong></td><td>晓柚 CRM（三库路由）</td><td>按 <code>company_id + operation_id</code> 隔离；只读消费 <code>middle_weshop_goods</code> 上架商品与权限标签、搭配宝/固定搭配/历史联单、三渠道订单、会员等级与付费卡、储值余额及归属导购。</td></tr>
+        </tbody>
+      </table>
+
+      <h3>核心业务判定口径（全链路唯一）</h3>
+      <ol>
+        <li><strong>性别识别与默认规则</strong>：优先级 <code>用户手动选定性别</code> &gt; <code>member.gender</code> &gt; <strong>未填或保密默认按「女」处理</strong>；会员端任何时候支持手动切换男/女并自动匹配该性别的品牌优选推荐模特。</li>
+        <li><strong>三级混搭召回与权限红线</strong>：优先命中「搭配宝 / 固定搭配 / 商详推荐」→ 其次命中「历史真实联单（优先已购旧衣）」→ 最后由 AI 补全；所有推荐未购新品必须校验上架状态、库存及 <code>view_label_ids / purchase_label_ids</code> 权限，杜绝试穿后买不了。</li>
+        <li><strong>缓存免扣与失败退次</strong>：命中 L1/L2/L3 缓存秒出（&lt;1s）且不扣减次数；生图失败或审核不通过自动退回预扣次数；消耗顺序：免费额度 → 赠次（临期优先）→ 付费加次包。</li>
+        <li><strong>储值直扣与极简购买引导</strong>：次数为 0 且未命中缓存时弹出带当前商品图的解锁弹窗；开启储值直扣且余额 ≥ 体验包价时默认勾选储值直扣（走幂等储值扣款事务），扣完自动续跑本次试穿；并联动充储值送次 / 开通付费卡 / 下单返次。</li>
+      </ol>
+    </section>
+
+    <section class="sec" id="s2">
+      <h2>二、品牌运营后台（crm_next）逐页说明（A1–A3）</h2>
+      <h3>A1 · 平台 AI 模特管理（<code>/ai-dressing/models</code>）</h3>
+      <ul>
+        <li><strong>工具栏与筛选</strong>：单行 32px 控件（关键字、性别、来源、状态、查询 <code>plain</code>、重置中性），右侧操作「从魔柚同步模特」（<code>plain</code>）、「+ 上传新模特」（实心品牌橙 <code>#fd9026</code>）。</li>
+        <li><strong>优选推荐摘要条</strong>：常驻展示当前生效的「女装优选推荐（未填性别默认兜底）」与「男装优选推荐」；同租户同性别仅 1 个默认优选推荐。</li>
+        <li><strong>魔柚一键同步弹窗</strong>：拉取魔柚 <code>ACTIVE</code> 数字孪生分身，已同步项置灰防重选；支持批量勾选同步。</li>
+        <li><strong>下架与删除校验</strong>：下架当前优选模特需二次确认并自动顺延同性别排序第一的上架模特；仅已下架状态允许删除，历史已生成试穿图不受影响。</li>
+      </ul>
+
+      <h3>A2 · 次数与购买引导配置（<code>/ai-dressing/quota-config</code>）</h3>
+      <ul>
+        <li><strong>区块一（基础与防刷）</strong>：总开关、爆款/公共缓存命中免扣次数开关（默认开）、单日防刷硬上限（默认 50 次/人/天）。</li>
+        <li><strong>区块二（会员等级免费额度）</strong>：按晓柚现有会员等级（区分普通会员卡与付费会员卡）配置启用开关、每日免费次数、每月免费上限、付费卡特权展示文案。</li>
+        <li><strong>区块三（极简加次包 + 储值直扣）</strong>：最多配 2 个档位（如 ¥1 体验包 5 次、¥9.9 畅试包 30 次），开启「支持储值余额直扣（有余额时默认优先勾选）」。</li>
+        <li><strong>区块四（转化锚点 + 实时预览）</strong>：弹窗对比锚点支持选「充储值送试穿（满 ¥200 送 50 次）」或「开通付费 VIP 卡」；配置「商城下单自动返次（每单赠 10 次，月封顶 50 次，全额退单回收未用赠次）」；右侧实时预览会员端弹窗效果。</li>
+        <li><strong>底部提交栏</strong>：规范 64px 白块、主操作「保存配置」在左、次操作「恢复默认」在右、按钮间距 10px。</li>
+      </ul>
+
+      <h3>A3 · 试穿效果与转化看板（<code>/ai-dressing/analytics</code>）</h3>
+      <ul>
+        <li><strong>核心 5 指标卡</strong>：试穿总人次（含缓存命中率）、参与试穿会员数、试穿后 24h 加购率、试穿引导成交额（7 天归因）、储值直扣 &amp; 付费卡拉动笔数。</li>
+        <li><strong>热门试穿商品 Top 榜</strong>：支持运营一键将高试穿商品加入「优选模特爆款预渲染队列」提速降本。</li>
+        <li><strong>高意向试穿未购线索表</strong>：24h 内试穿高客单新品 ≥ 3 次未下单的会员，自动匹配其专属归属导购（<code>member.staff_id</code>），支持一键企微提醒跟进。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s3">
+      <h2>三、会员端小程序（uni-ecshop）逐页说明（M1–M5）</h2>
+      <table>
+        <thead><tr><th style="width:150px;">页面 / 浮层</th><th>核心结构与关键交互规则</th></tr></thead>
+        <tbody>
+          <tr><td><strong>M1 · 商详页新增入口</strong></td><td>主图右下角新增「✦ AI 试穿」按钮（非服饰/下架商品自动隐藏）；搭配宝区新增「试穿整套」快捷入口；试衣篮 ≥ 1 件时显示全局悬浮「AI 试衣篮」角标。</td></tr>
+          <tr><td><strong>M2 · AI 试衣间</strong></td><td>顶部展示生效形象胶囊 + 剩余次数角标；中部主效果图带「AI 生成效果仅供参考」角标及缓存秒出标识；下方 3 个 Tab：「单品换色 / 配我衣橱混搭（带搭配宝/已购/真实联单来源标）/ AI 试衣篮多品叠穿」；底部展示「下单立赠 10 次试穿」提示及「一键加购 / 立即购买」。</td></tr>
+          <tr><td><strong>M3 · 双轨形象与性别抽屉</strong></td><td>顶部显式「女装模特 / 男装模特」切换（未填性别默认女）；轨道 A 上传本人照必须勾选《AI 试穿人像隐私授权协议》，支持一键彻底删除；轨道 B 展示后台上架的平台模特，品牌优选推荐排第一位带徽章。</td></tr>
+          <tr><td><strong>M4 · 次数用完转化弹窗</strong></td><td>顶部带拟试穿商品图钩子；只给 2 个极简选项：① ¥1 体验包（5 次，有储值余额默认「储值直扣 ¥1 · 立即试穿」，无余额走微信支付），付款成功后<strong>自动续跑当前试穿</strong>；② 价值锚点（充 ¥200 送 50 次试穿 或 开 VIP 卡每日 20 次）；底部提示下单自动赠 10 次。</td></tr>
+          <tr><td><strong>M5 · 「穿搭」Tab</strong></td><td>复用既有导航栏「穿搭」Tab：自动同步本品牌三渠道已购衣物（剔除退货件），点击任意旧衣可「拿这件搭商城新品」；同步归档历史试穿与收藏造型。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="s4">
+      <h2>四、核心数据表与接口契约（研发对接要点）</h2>
+      <ul>
+        <li><strong>多租户隔离（硬要求）</strong>：所有新增表必须包含 <code>company_id</code> 与 <code>operation_id</code>；访问晓柚主库遵循既有 <code>crm / crm1 / ghlm</code> 三库动态路由。</li>
+        <li><strong>核心 7 张新增表</strong>：<code>ai_dress_platform_model</code>（平台模特与优选唯一约束）、<code>ai_dress_quota_config</code>（额度与储值引导配置）、<code>ai_dress_member_profile</code>（性别与底模）、<code>ai_dress_member_quota_ledger</code>（强幂等次卡流水）、<code>ai_dress_tryon_task</code>（任务与成本计量）、<code>ai_dress_tryon_cache</code>（三级缓存索引）、<code>ai_dress_basket</code>（试衣篮槽位）。</li>
+        <li><strong>完整字段表与 REST 接口清单</strong>详见仓库文档 <code>apps/member-ai-styling/docs/02-phase1-prd-and-delivery-spec.md</code> 第四章。</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="s5">
+      <h2>五、晓柚 CRM 页面设计规范六项门禁自检表</h2>
+      <table>
+        <thead><tr><th style="width:140px;">门禁项</th><th style="width:90px;">状态</th><th>核验依据与交付边界</th></tr></thead>
+        <tbody>
+          <tr><td>1. 真实来源</td><td class="tag-ok">通过</td><td>严格依据《晓柚 CRM 页面设计规范（2026-10-26）》与 <code>crm_next</code> 真实工程结构。</td></tr>
+          <tr><td>2. 结构一致</td><td class="tag-ok">通过</td><td>独立原型套标准 <code>system-shell</code>，列表页采用单一连续白块（筛选 → 提示 → TablePlus 表格 → 分页）。</td></tr>
+          <tr><td>3. 几何对照</td><td class="tag-ok">通过</td><td>顶栏 64px / 侧栏 224px / 面包屑 48px / 外内距 16px / 控件 32px / 弹窗标题 50px 左右 24px / 提交栏 64px 主左取消右 gap 10px。</td></tr>
+          <tr><td>4. 外观与密度</td><td class="tag-ok">通过</td><td>底色 <code>#f5f8fa</code>、品牌橙 <code>#fd9026</code>、正文 14px、表头 <code>#fafafa</code> 无 sticky；按钮严格区分 <code>plain</code> / 实心 / 中性。</td></tr>
+          <tr><td>5. 核心状态</td><td class="tag-ok">通过</td><td>覆盖魔柚同步防重、优选下架拦截、配额实时联动弹窗预览、余额充足/不足双分支演练。</td></tr>
+          <tr><td>6. 如实交付</td><td class="tag-ok">通过</td><td>已明确标注：HTML 原型为样式适配验收稿；<code>crm_next</code> 研发落地须挂载真实 Vue 3 + Element Plus / <code>TablePlus</code> / <code>CrmDialog</code> 组件且仅渲染正文区。</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="sec" id="s6">
+      <h2>六、一期核心验收测试用例（可筛选）</h2>
+      <div class="filter-bar">
+        <select id="tcSide" onchange="renderCases()">
+          <option value="">全部端</option>
+          <option value="后台">运营后台</option>
+          <option value="会员">会员小程序</option>
+        </select>
+        <select id="tcPrio" onchange="renderCases()">
+          <option value="">全部优先级</option>
+          <option value="P0">仅看 P0</option>
+          <option value="P1">仅看 P1</option>
+        </select>
+        <input id="tcKw" placeholder="搜索用例关键字..." oninput="renderCases()" />
+        <span id="tcCount" style="font-size:12px;color:#6b7280;"></span>
+      </div>
+      <table>
+        <thead><tr><th style="width:70px;">编号</th><th style="width:104px;">端 / 模块</th><th style="width:68px;">级别</th><th style="width:200px;">用例标题</th><th>测试步骤与预期结果</th></tr></thead>
+        <tbody id="tcBody"></tbody>
+      </table>
+    </section>
+  </main>
+</div>
+
+<script>
+const CASES = [
+  ['TC-01','后台·模特','P0','从魔柚一键同步模特并防重复','点击「从魔柚同步模特」勾选未同步分身提交 → 列表新增并标注「魔柚同步」；再次打开同步弹窗该项已置灰不可重复勾选。'],
+  ['TC-02','后台·模特','P0','按男/女分别设置优选推荐模特','分别设女模 A、男模 B 为优选 → 各性别仅 1 个优选徽章；下架优选模特时二次确认并自动顺延排序第一的上架模特。'],
+  ['TC-03','后台·配额','P0','等级免费额度与储值直扣保存','配置普通卡 3 次/天、VIP 卡 20 次/天及 ¥1 体验包开启储值直扣 → 保存成功，刷新回显一致且小程序 1 分钟内生效。'],
+  ['TC-04','会员·形象','P0','未填性别默认女 + 品牌优选带入','无性别资料新客首次点击「AI 试穿」→ 自动选用女性优选推荐模特；手动切男装模特后自动切至男性优选模特。'],
+  ['TC-05','会员·试穿','P0','公共缓存命中秒出且免扣次数','使用平台模特试穿已预渲染爆款 → <1s 出图且剩余免费次数不变。'],
+  ['TC-06','会员·混搭','P0','三级召回混搭与商品权限过滤','点击「配我衣橱/混搭」→ 优先露出搭配宝与真实联单匹配项；无查看/购买标签权限的内购款严禁露出。'],
+  ['TC-07','会员·转化','P0','免费用完储值直扣解锁并续跑','次数为 0 时点试穿 → 弹带商品图解锁弹窗，有储值默认勾选「储值直扣 ¥1」→ 确认后余额减 ¥1、次数 +5 并自动续跑出图。'],
+  ['TC-08','会员·转化','P1','无储值余额引导微信支付与充储','储值余额为 ¥0 时触发解锁弹窗 → 选项 1 展示「微信支付 ¥1」，选项 2 高亮「充 ¥200 送 50 次试穿」。'],
+  ['TC-09','会员·激励','P1','下单返次与生图失败自动退次','商城下单支付成功 → 自动赠 10 次试穿（全额退单回收未用赠次）；模拟生图失败 → 预扣次数自动退回。'],
+  ['TC-10','会员·隐私','P0','自传本人照显式授权与一键删除','首次上传本人照未勾选隐私协议被拦截；上传后点「一键彻底删除」→ 清除底模并平滑回落平台优选模特。']
+];
+function renderCases() {
+  const side = document.getElementById('tcSide').value;
+  const prio = document.getElementById('tcPrio').value;
+  const kw = document.getElementById('tcKw').value.trim().toLowerCase();
+  const list = CASES.filter(c => {
+    if (side && !c[1].includes(side)) return false;
+    if (prio && c[2] !== prio) return false;
+    if (kw && !(c[3]+c[4]+c[1]).toLowerCase().includes(kw)) return false;
+    return true;
+  });
+  document.getElementById('tcCount').textContent = `共 ${list.length} 条用例`;
+  document.getElementById('tcBody').innerHTML = list.map(c => `
+    <tr>
+      <td><strong>${c[0]}</strong></td>
+      <td>${c[1]}</td>
+      <td><span class="${c[2]==='P0'?'tag-p0':'tag-p1'}">${c[2]}</span></td>
+      <td><strong>${c[3]}</strong></td>
+      <td>${c[4]}</td>
+    </tr>
+  `).join('');
+}
+renderCases();
+</script>
+</body>
+</html>

@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>会员端小程序 — AI 穿衣交互原型（一期 · 逛商城 AI 穿衣）</title>
+<style>
+  :root {
+    --brand: #fd9026;
+    --brand-dark: #e67a12;
+    --brand-soft: #fff7ef;
+    --dark: #18181b;
+    --text: #1f2937;
+    --sub: #6b7280;
+    --border: #e5e7eb;
+    --bg: #f3f4f6;
+    --danger: #f5222d;
+    --success: #07b32f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #eef2f6;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* 顶部评审演练控制条 */
+  .demo-bar {
+    width: 100%; max-width: 1080px; background: #fff; border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .demo-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .demo-pill {
+    padding: 5px 10px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff;
+    font-size: 12px; color: var(--text);
+  }
+  .demo-pill:hover { border-color: var(--brand); color: var(--brand); }
+  .demo-pill.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .demo-link {
+    font-size: 12px; color: #1677ff; text-decoration: none; padding: 5px 10px;
+    border: 1px solid #dbeafe; background: #eff6ff; border-radius: 6px;
+  }
+
+  /* 主体双栏：左手机真机 + 右交互说明 */
+  .stage {
+    width: 100%; max-width: 1080px; display: flex; flex-wrap: wrap;
+    justify-content: center; align-items: flex-start; gap: 24px;
+  }
+
+  /* 手机真机框 390x820 */
+  .phone-shell {
+    width: 390px; height: 812px; background: #fff; border-radius: 38px;
+    border: 10px solid #18181b; box-shadow: 0 20px 50px rgba(15, 23, 42, .18);
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+  .status-bar {
+    height: 36px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 600; background: #fff; flex-shrink: 0;
+  }
+  .wx-capsule {
+    display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(0,0,0,.15);
+    border-radius: 14px; padding: 2px 10px; font-size: 11px; color: #333;
+  }
+
+  .mp-screen { display: none; flex: 1; flex-direction: column; overflow: hidden; background: #f7f8fa; }
+  .mp-screen.active { display: flex; }
+  .mp-scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+  /* 商详页 */
+  .nav-header {
+    height: 44px; padding: 0 14px; background: #fff; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .hero-box {
+    position: relative; height: 390px;
+    background: linear-gradient(160deg, #f3e8df 0%, #e5cfc0 55%, #d6b69d 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  .garment-visual {
+    width: 190px; height: 260px; border-radius: 16px; background: rgba(255,255,255,.78);
+    border: 1px solid rgba(255,255,255,.9); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 16px;
+    box-shadow: 0 10px 24px rgba(120, 72, 42, .12);
+  }
+  .ai-entry-btn {
+    position: absolute; right: 14px; bottom: 16px;
+    background: linear-gradient(135deg, #18181b 0%, #374151 100%);
+    color: #fff; border: 1.5px solid #fdba74; border-radius: 24px;
+    padding: 8px 14px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.22);
+  }
+  .ai-entry-btn span.spark { color: #fd9026; }
+  .hero-badge {
+    position: absolute; left: 14px; bottom: 16px;
+    background: rgba(255,255,255,.9); color: #9a3412; font-size: 11px;
+    padding: 4px 10px; border-radius: 14px; font-weight: 600;
+  }
+
+  .detail-card { background: #fff; padding: 14px 16px; margin-bottom: 8px; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .price-now { font-size: 24px; font-weight: 700; color: #e11d48; }
+  .price-tag { font-size: 13px; color: #9ca3af; text-decoration: line-through; }
+  .vip-pill { font-size: 11px; background: #fff3e0; color: #c25e00; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+  .goods-title { font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .colloc-strip {
+    background: #fff7ef; border: 1px solid #ffe0b8; border-radius: 8px;
+    padding: 10px 12px; display: flex; align-items: center; justify-content: space-between;
+    margin-top: 10px; font-size: 12px;
+  }
+
+  /* 商详底栏 */
+  .mp-bottom-bar {
+    height: 60px; background: #fff; border-top: 1px solid #f0f0f0;
+    padding: 8px 12px; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  }
+  .icon-mini {
+    width: 44px; text-align: center; font-size: 10px; color: var(--sub);
+    background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  }
+  .btn-cart {
+    flex: 1; height: 40px; border-radius: 20px; border: 1px solid var(--brand);
+    background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600;
+  }
+  .btn-buy {
+    flex: 1; height: 40px; border-radius: 20px; border: none;
+    background: var(--brand); color: #fff; font-size: 13px; font-weight: 600;
+  }
+
+  /* 悬浮 AI 试衣篮 */
+  .float-basket {
+    position: absolute; right: 12px; bottom: 76px; z-index: 15;
+    background: #fff; border: 1.5px solid var(--brand); border-radius: 22px;
+    padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--brand);
+    box-shadow: 0 6px 18px rgba(253,144,38,.25); display: flex; align-items: center; gap: 5px;
+  }
+  .basket-cnt {
+    background: var(--danger); color: #fff; font-size: 10px; min-width: 16px; height: 16px;
+    border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+
+  /* AI 试衣间 */
+  .tryon-top {
+    padding: 8px 12px; background: #fff; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
+  }
+  .avatar-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+    background: #f3f4f6; border-radius: 16px; font-size: 12px; font-weight: 600; border: none;
+  }
+  .quota-chip {
+    padding: 4px 9px; border-radius: 14px; font-size: 11px; font-weight: 600;
+    background: var(--brand-soft); color: #c25e00; border: 1px solid #ffd8a8;
+  }
+
+  .tryon-stage {
+    position: relative; height: 340px; margin: 10px 12px 8px; border-radius: 14px;
+    overflow: hidden; background: linear-gradient(175deg, #f8f4f0 0%, #eadfd4 100%);
+    border: 1px solid #e7ddd3; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .model-figure {
+    width: 196px; height: 294px; border-radius: 14px; background: #fff;
+    border: 1px solid rgba(0,0,0,.06); display: flex; flex-direction: column;
+    align-items: center; justify-content: space-between; padding: 14px 12px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.08); text-align: center;
+  }
+  .ai-watermark {
+    position: absolute; left: 10px; bottom: 10px; font-size: 10px;
+    background: rgba(0,0,0,.45); color: #fff; padding: 2px 7px; border-radius: 4px;
+  }
+  .cache-tag {
+    position: absolute; left: 10px; top: 10px; font-size: 11px;
+    background: rgba(7,179,47,.9); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 600;
+  }
+  .stage-tools {
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .stage-tool-btn {
+    width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,.92);
+    border: 1px solid #e5e7eb; font-size: 10px; color: var(--text);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .loading-mask {
+    position: absolute; inset: 0; background: rgba(24,24,27,.68); color: #fff;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    z-index: 5; font-size: 13px;
+  }
+  .loading-mask.show { display: flex; }
+
+  .mode-tabs {
+    display: flex; padding: 0 12px; gap: 6px; margin-bottom: 8px; flex-shrink: 0;
+  }
+  .mode-tab {
+    flex: 1; height: 32px; border-radius: 6px; border: 1px solid var(--border);
+    background: #fff; font-size: 12px; color: var(--sub); font-weight: 500;
+  }
+  .mode-tab.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+
+  .mix-scroll {
+    padding: 0 12px 10px; display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0;
+  }
+  .mix-card {
+    min-width: 118px; background: #fff; border: 1.5px solid var(--border); border-radius: 8px;
+    padding: 8px; cursor: pointer; flex-shrink: 0;
+  }
+  .mix-card.selected { border-color: var(--brand); background: #fffaf5; }
+  .mix-src-tag {
+    display: inline-block; font-size: 10px; padding: 1px 5px; border-radius: 3px;
+    margin-bottom: 5px; font-weight: 600;
+  }
+  .src-bundle { background: #fff1f2; color: #e11d48; }
+  .src-co { background: #fff7ef; color: #c25e00; }
+  .src-owned { background: #ecfdf5; color: #059669; }
+
+  .tryon-footer {
+    background: #fff; border-top: 1px solid #f0f0f0; padding: 8px 12px 10px; flex-shrink: 0;
+  }
+  .reward-tip {
+    font-size: 11px; color: #c25e00; background: #fff7ef; padding: 3px 8px;
+    border-radius: 4px; margin-bottom: 7px; text-align: center;
+  }
+
+  /* 穿搭 Tab 底部栏 */
+  .mp-tabbar {
+    height: 54px; background: #fff; border-top: 1px solid #e5e7eb;
+    display: grid; grid-template-columns: repeat(5, 1fr); flex-shrink: 0;
+  }
+  .tab-item {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--sub); background: none; border: none;
+  }
+  .tab-item.active { color: var(--brand); font-weight: 600; }
+
+  /* 抽屉与解锁弹窗（手机内浮层） */
+  .sheet-mask {
+    position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 40;
+    display: none; align-items: flex-end; justify-content: center;
+  }
+  .sheet-mask.open { display: flex; }
+  .sheet-body {
+    width: 100%; background: #fff; border-radius: 16px 16px 0 0;
+    padding: 16px; max-height: 78%; overflow-y: auto;
+  }
+  .sheet-hd {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 15px; font-weight: 700; margin-bottom: 12px;
+  }
+  .gender-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px;
+  }
+  .gender-btn {
+    height: 34px; border-radius: 8px; border: 1px solid var(--border); background: #fff;
+    font-size: 13px; font-weight: 600; color: var(--sub);
+  }
+  .gender-btn.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .m-card {
+    border: 1.5px solid var(--border); border-radius: 8px; padding: 8px 6px;
+    text-align: center; font-size: 11px; cursor: pointer; position: relative;
+  }
+  .m-card.active { border-color: var(--brand); background: #fffaf5; }
+  .m-pref {
+    position: absolute; top: 4px; left: 4px; font-size: 9px;
+    background: var(--brand); color: #fff; padding: 1px 4px; border-radius: 3px;
+  }
+
+  /* 右侧说明面板 */
+  .guide-panel {
+    flex: 1; min-width: 300px; max-width: 640px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .guide-card {
+    background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+  }
+  .guide-card h2 { font-size: 15px; margin-bottom: 8px; }
+  .guide-card ul { padding-left: 18px; font-size: 13px; color: var(--sub); line-height: 1.75; }
+  .guide-card strong { color: var(--text); }
+  .state-kv {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 12px;
+  }
+  .kv-item { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; }
+
+  .mp-toast {
+    position: absolute; top: 86px; left: 50%; transform: translateX(-50%);
+    background: rgba(24,24,27,.88); color: #fff; padding: 7px 14px; border-radius: 8px;
+    font-size: 12px; z-index: 80; display: none; white-space: nowrap;
+  }
+  .mp-toast.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- 顶部场景演练条 -->
+<div class="demo-bar">
+  <div class="demo-bar-left">
+    <strong>交互演练预设：</strong>
+    <button class="demo-pill active" onclick="applyPreset('normal', this)">① 默认有储值（余 ¥380 · 免费 1 次）</button>
+    <button class="demo-pill" onclick="applyPreset('zeroBal', this)">② 无储值余额（余 ¥0 · 测微信支付+充储引导）</button>
+    <button class="demo-pill" onclick="applyPreset('noGender', this)">③ 未填性别新客（默认女 + 优选模特）</button>
+  </div>
+  <div style="display:flex;gap:8px;">
+    <a class="demo-link" href="./prototype-admin.html">打开运营后台原型 ↗</a>
+    <a class="demo-link" href="./prd-phase1.html">查看开发交付 PRD ↗</a>
+    <a class="demo-link" href="./index.html">门户首页</a>
+  </div>
+</div>
+
+<div class="stage">
+  <!-- 390x812 手机真机 -->
+  <div class="phone-shell">
+    <div class="status-bar">
+      <span>09:41</span>
+      <span class="wx-capsule">··· | ◉</span>
+    </div>
+
+    <!-- ==================== 屏幕 1：商详页（uni-ecshop） ==================== -->
+    <div id="screen-detail" class="mp-screen active">
+      <div class="nav-header">
+        <span>←</span>
+        <span>商品详情</span>
+        <span style="font-size:12px;color:#6b7280;" onclick="goScreen('wardrobe')">穿搭Tab</span>
+      </div>
+      <div class="mp-scroll">
+        <div class="hero-box">
+          <div class="garment-visual" id="detailHeroCard">
+            <div style="font-size:12px;color:#9a3412;font-weight:600;margin-bottom:8px;">2026 早冬新品</div>
+            <div style="width:110px;height:130px;border-radius:12px;background:#b45309;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:8px;">法式焦糖色<br/>短款羊毛外套</div>
+            <div style="font-size:11px;color:#6b7280;margin-top:10px;">焦糖棕 / 燕麦白 / 经典黑</div>
+          </div>
+          <div class="hero-badge">搭配宝主款 · 搭裤立减 ¥50</div>
+          <button class="ai-entry-btn" onclick="openTryOnFromDetail()">
+            <span class="spark">✦</span> AI 试穿
+          </button>
+        </div>
+
+        <div class="detail-card">
+          <div class="price-row">
+            <span class="price-now">¥899</span>
+            <span class="price-tag">¥1,299</span>
+            <span class="vip-pill">VIP 卡再享 88 折</span>
+          </div>
+          <div class="goods-title">【早冬新品】法式焦糖色双面羊毛短款外套 显高通勤百搭</div>
+          <div class="colloc-strip">
+            <div>
+              <strong style="color:#c25e00;">搭配宝推荐</strong> · 搭「米杏阔腿西裤」整套省 ¥50
+            </div>
+            <button style="background:none;border:none;color:var(--brand);font-weight:700;font-size:12px;" onclick="openTryOnWithBundle()">试穿整套 →</button>
+          </div>
+        </div>
+
+        <div class="detail-card" style="font-size:12px;color:#6b7280;">
+          <div style="font-weight:600;color:var(--text);margin-bottom:6px;">为什么推荐 AI 试穿？</div>
+          <div>• 自动匹配你买过的本品牌旧衣，看新品和旧衣搭不搭</div>
+          <div>• 不想上传照片可直接用品牌优选 AI 模特，1 秒看上身</div>
+        </div>
+      </div>
+
+      <!-- 悬浮试衣篮 -->
+      <button class="float-basket" onclick="openTryOnBasket()">
+        AI 试衣篮 <span class="basket-cnt" id="basketBadge">2</span>
+      </button>
+
+      <!-- 商详底栏 -->
+      <div class="mp-bottom-bar">
+        <button class="icon-mini" onclick="goScreen('wardrobe')"><span>👗</span><span>穿搭</span></button>
+        <button class="icon-mini" onclick="mpToast('已加入 AI 试衣篮')"><span>🧺</span><span>试衣篮</span></button>
+        <button class="btn-cart" onclick="addCurrentToCart()">加入购物车</button>
+        <button class="btn-buy" onclick="simulateOrder()">立即购买</button>
+      </div>
+    </div>
+
+    <!-- ==================== 屏幕 2：AI 试衣间 ==================== -->
+    <div id="screen-tryon" class="mp-screen">
+      <div class="tryon-top">
+        <button style="background:none;border:none;font-size:16px;" onclick="goScreen('detail')">←</button>
+        <button class="avatar-chip" onclick="openAvatarSheet()">
+          <span id="activeAvatarDot" style="width:18px;height:18px;border-radius:50%;background:#d97757;display:inline-block;"></span>
+          <span id="activeAvatarLabel">林溪（品牌优选）</span>
+          <span style="font-size:10px;color:#6b7280;">▼</span>
+        </button>
+        <button class="quota-chip" id="quotaChip" onclick="openUnlockSheet()">余 1 次</button>
+      </div>
+
+      <!-- 主试穿效果图区 -->
+      <div class="tryon-stage">
+        <div class="cache-tag" id="cacheTag">爆款预生成 · 秒出免扣次</div>
+        <div class="model-figure" id="tryonFigure">
+          <div style="font-size:11px;color:#6b7280;" id="figModelInfo">女装 · 优选模特林溪（168cm）</div>
+          <div style="display:flex;flex-direction:column;gap:6px;width:100%;">
+            <div id="figTop" style="padding:14px 8px;border-radius:8px;background:#b45309;color:#fff;font-size:12px;font-weight:700;">法式焦糖羊毛外套</div>
+            <div id="figBottom" style="padding:14px 8px;border-radius:8px;background:#e7e5e4;color:#44403c;font-size:12px;font-weight:600;">基础百搭直筒裤</div>
+          </div>
+          <div style="font-size:11px;color:#059669;font-weight:600;" id="figReason">AI 理由：焦糖+米杏暖调显白，拉高腰线</div>
+        </div>
+        <div class="ai-watermark">AI 生成效果仅供参考</div>
+
+        <div class="stage-tools">
+          <button class="stage-tool-btn" onclick="openAvatarSheet()"><span>👤</span><span>换形象</span></button>
+          <button class="stage-tool-btn" onclick="mpToast('已收藏本套试穿造型到「穿搭」Tab')"><span>★</span><span>收藏</span></button>
+          <button class="stage-tool-btn" onclick="mpToast('分享海报已生成，好友查看各得 2 次')"><span>↗</span><span>分享</span></button>
+        </div>
+
+        <div class="loading-mask" id="tryonLoading">
+          <div>✦ 魔柚 AI 试穿生成中...</div>
+          <div style="font-size:11px;opacity:.85;">正在为您合成上身效果（约 2 秒）</div>
+        </div>
+      </div>
+
+      <!-- 模式切换 -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="single" onclick="switchMode('single', this)">单品换色</button>
+        <button class="mode-tab" data-mode="mix" onclick="switchMode('mix', this)">配我衣橱/混搭</button>
+        <button class="mode-tab" data-mode="basket" onclick="switchMode('basket', this)">AI 试衣篮 (2)</button>
+      </div>
+
+      <!-- 模式内容条 -->
+      <div class="mix-scroll" id="modeContent"></div>
+
+      <!-- 底部强转化条 -->
+      <div class="tryon-footer">
+        <div class="reward-tip">🎁 商城下单本套新品，订单完成后自动再赠 <strong>10 次</strong> AI 试穿</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div>
+            <div style="font-size:11px;color:#6b7280;" id="unboughtSummary">含 1 件未购新品</div>
+            <div style="font-size:18px;font-weight:700;color:#e11d48;" id="unboughtPrice">¥899</div>
+          </div>
+          <button class="btn-cart" style="flex:0 0 105px;" onclick="addCurrentToCart()">一键加购</button>
+          <button class="btn-buy" style="flex:0 0 105px;" onclick="simulateOrder()">立即购买</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 屏幕 3：「穿搭」Tab（已购电子衣橱） ==================== -->
+    <div id="screen-wardrobe" class="mp-screen">
+      <div class="nav-header">
+        <span></span>
+        <span>穿搭 · 我的电子衣橱</span>
+        <span style="font-size:12px;color:var(--brand);" onclick="goScreen('detail')">逛商城</span>
+      </div>
+      <div class="mp-scroll" style="padding:12px;">
+        <div style="background:#fff7ef;border:1px solid #ffe0b8;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12px;">
+          <strong style="color:#c25e00;">✨ 已自动同步你的本品牌已购衣物（共 4 件）</strong>
+          <div style="color:#6b7280;margin-top:3px;">无需手动拍照，点任意旧衣可直接试穿搭配商城新品；二期将开放「每日天气智能穿搭」。</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div style="background:#fff;border-radius:10px;padding:10px;border:1px solid var(--border);">
+            <div style="height:86px;border-radius:8px;background:#f5f0e6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#57534e;">已购 · 米色阔腿西裤</div>
+            <div style="font-size:12px;font-weight:600;margin-top:8px;">高腰垂感米色西裤</div>
+            <div style="font-size:11px;color:#9ca3af;margin:2px 0 8px;">门店 POS 购入</div>
+            <button style="width:100%;height:28px;border-radius:6px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:600;" onclick="openTryOnFromWardrobe('米色阔腿西裤（已购旧衣）','#f5f0e6','#44403c')">拿这件搭商城新品</button>
+          </div>
+          <div style="background:#fff;border-radius:10px;padding:10px;border:1px solid var(--border);">
+            <div style="height:86px;border-radius:8px;background:#1e293b;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;">已购 · 黑色针织半裙</div>
+            <div style="font-size:12px;font-weight:600;margin-top:8px;">显瘦A字针织半裙</div>
+            <div style="font-size:11px;color:#9ca3af;margin:2px 0 8px;">微商城购入</div>
+            <button style="width:100%;height:28px;border-radius:6px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:600;" onclick="openTryOnFromWardrobe('黑色针织半裙（已购旧衣）','#1e293b','#ffffff')">拿这件搭商城新品</button>
+          </div>
+        </div>
+      </div>
+      <div class="mp-tabbar">
+        <button class="tab-item" onclick="goScreen('detail')"><span>🏠</span><span>首页</span></button>
+        <button class="tab-item active"><span>✨</span><span>穿搭</span></button>
+        <button class="tab-item" onclick="mpToast('归属门店：上海静安旗舰店')"><span>📍</span><span>门店</span></button>
+        <button class="tab-item" onclick="mpToast('购物车当前有 1 件商品')"><span>🛒</span><span>购物车</span></button>
+        <button class="tab-item" onclick="openAvatarSheet()"><span>👤</span><span>我的</span></button>
+      </div>
+    </div>
+
+    <!-- ==================== 抽屉 M3：双轨形象与性别选择 ==================== -->
+    <div class="sheet-mask" id="avatarSheet">
+      <div class="sheet-body">
+        <div class="sheet-hd">
+          <span>选择试穿形象（支持自选性别）</span>
+          <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('avatarSheet')">×</button>
+        </div>
+
+        <!-- 性别切换 -->
+        <div class="gender-seg">
+          <button class="gender-btn active" id="gBtn2" onclick="selectGender('2')">女装模特（未填默认）</button>
+          <button class="gender-btn" id="gBtn1" onclick="selectGender('1')">男装模特</button>
+        </div>
+
+        <!-- 轨道 A：自传本人照 -->
+        <div style="border:1px dashed #fdba74;background:#fffaf5;border-radius:10px;padding:10px 12px;margin-bottom:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <div>
+              <div style="font-size:13px;font-weight:700;">上传本人正面照（轨道 A）</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:2px;">加密私有存储，仅本人可见，随时可一键彻底删除</div>
+            </div>
+            <button style="height:28px;padding:0 10px;border-radius:6px;border:none;background:var(--brand);color:#fff;font-size:12px;font-weight:600;" onclick="simulateUploadSelf()">上传本人照</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:5px;font-size:11px;color:#6b7280;margin-top:8px;">
+            <input type="checkbox" id="consentChk" /> 我已阅读并同意《AI 试穿人像隐私授权协议》
+          </label>
+        </div>
+
+        <!-- 轨道 B：平台后台配置 AI 模特 -->
+        <div style="font-size:12px;font-weight:600;color:#4b5563;margin-bottom:8px;">或选用平台 AI 模特（品牌后台配置，零门槛免传照）：</div>
+        <div class="model-grid" id="avatarGrid"></div>
+      </div>
+    </div>
+
+    <!-- ==================== 弹窗 M4：次数用完极简转化弹窗（储值直扣） ==================== -->
+    <div class="sheet-mask" id="unlockSheet">
+      <div class="sheet-body">
+        <div class="sheet-hd">
+          <span>还差一步就能看上身效果啦～</span>
+          <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('unlockSheet')">×</button>
+        </div>
+
+        <!-- 钩子商品预览 -->
+        <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:8px;padding:8px 10px;margin-bottom:12px;">
+          <div style="width:42px;height:48px;border-radius:6px;background:#b45309;color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;">新品</div>
+          <div style="font-size:12px;">
+            <div style="font-weight:600;">法式焦糖色短款羊毛外套</div>
+            <div style="color:#6b7280;margin-top:2px;">今日免费额度已用完，任选下方方式立即解锁试穿</div>
+          </div>
+        </div>
+
+        <!-- 选项 1：低门槛小额包 + 储值余额优先直扣 -->
+        <div style="border:1.5px solid var(--brand);border-radius:10px;padding:12px;margin-bottom:10px;background:#fff;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <div>
+              <span style="font-size:14px;font-weight:700;">超值体验包（5 次试穿）</span>
+              <span style="font-size:10px;background:var(--brand-soft);color:var(--brand);padding:1px 5px;border-radius:3px;margin-left:4px;font-weight:600;">最受欢迎</span>
+            </div>
+            <span style="font-size:18px;font-weight:700;color:var(--brand);">¥1</span>
+          </div>
+          <div id="payChannelHint" style="font-size:11px;color:#059669;margin-bottom:10px;"></div>
+          <button id="btnUnlockPkg" style="width:100%;height:38px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:700;" onclick="confirmUnlockPkg()"></button>
+        </div>
+
+        <!-- 选项 2：高性价比锚点（充储值送试穿） -->
+        <div style="border:1px solid #ffd8a8;border-radius:10px;padding:12px;background:#fff7ef;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div style="font-size:13px;font-weight:700;color:#c25e00;">超值推荐 · 充储值白送 50 次试穿</div>
+              <div style="font-size:11px;color:#6b7280;margin-top:3px;">储值满 ¥200 立送 50 次 AI 试穿，本金照常买衣服</div>
+            </div>
+            <button style="height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:12px;font-weight:600;flex-shrink:0;" onclick="simulatePrepaidTopup()">去充储值</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;font-size:11px;color:#6b7280;margin-top:10px;">
+          小贴士：商城下单任意商品，自动再赠 <strong>10 次</strong> AI 试穿
+        </div>
+      </div>
+    </div>
+
+    <div class="mp-toast" id="mpToast"></div>
+  </div>
+
+  <!-- 右侧实时状态与交互验收指引 -->
+  <div class="guide-panel">
+    <div class="guide-card">
+      <h2>当前模拟会员实时状态</h2>
+      <div class="state-kv" id="stateMonitor"></div>
+    </div>
+
+    <div class="guide-card">
+      <h2>建议评审体验的 5 步核心主流程</h2>
+      <ul>
+        <li><strong>第 1 步（零门槛开试）</strong>：在左侧手机商详页点击右下角 <strong>「✦ AI 试穿」</strong>，系统自动按性别（未填默认女）带入品牌优选推荐模特「林溪」并秒出爆款效果图（命中公共缓存<strong>不扣次数</strong>）。</li>
+        <li><strong>第 2 步（切换性别与形象）</strong>：在试衣间点顶部「林溪（品牌优选）」打开形象抽屉，可切换 <strong>女装/男装模特</strong>，或勾选隐私协议模拟上传本人正面照。</li>
+        <li><strong>第 3 步（三级召回混搭）</strong>：点中部 <strong>「配我衣橱/混搭」</strong> Tab，查看带「搭配宝立减 ¥50」「大家常一起买」「我的已购旧衣」来源标的推荐单品，点击任意一项触发 AI 混搭试穿（消耗 1 次免费额度）。</li>
+        <li><strong>第 4 步（触发储值直扣解锁）</strong>：免费次数归零后，再点任意换色或混搭 → 自动弹出<strong>带当前商品图的极简解锁弹窗</strong>。若余额充足，默认一键<strong>「储值直扣 ¥1 · 立即试穿」</strong>（余额立即扣减、次数 +5 并自动续跑试穿！）；可切换顶部预设②体验「无储值余额」时的微信支付与充储引导。</li>
+        <li><strong>第 5 步（下单返次闭环）</strong>：点击试衣间底部 <strong>「立即购买」</strong>，模拟下单完成后自动触发 <strong>「下单立赠 10 次 AI 试穿」</strong> 激励！</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const platformModels = {
+    '2': [
+      { id: 'M001', name: '林溪', meta: '168cm 标准', preferred: true, color: '#d97757' },
+      { id: 'M002', name: '苏禾', meta: '158cm 纤细', preferred: false, color: '#b4697a' },
+      { id: 'M003', name: '安娜', meta: '163cm 梨形', preferred: false, color: '#7c6a96' }
+    ],
+    '1': [
+      { id: 'M004', name: '陆沉', meta: '178cm 标准', preferred: true, color: '#476b8c' }
+    ]
+  };
+
+  const state = {
+    gender: '2',
+    genderSource: '资料已填(女)',
+    avatarType: 'platform',
+    avatarId: 'M001',
+    avatarName: '林溪（品牌优选）',
+    avatarColor: '#d97757',
+    freeTimes: 1,
+    balance: 380,
+    topName: '法式焦糖羊毛外套',
+    topColor: '#b45309',
+    bottomName: '基础百搭直筒裤',
+    bottomColor: '#e7e5e4',
+    bottomTextColor: '#44403c',
+    extraPrice: 0,
+    extraCount: 0,
+    pendingAction: null
+  };
+
+  function mpToast(msg) {
+    const el = document.getElementById('mpToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(window._mpt);
+    window._mpt = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function syncMonitor() {
+    document.getElementById('quotaChip').textContent = state.freeTimes > 0 ? `余 ${state.freeTimes} 次` : '次数已用完';
+    document.getElementById('activeAvatarLabel').textContent = state.avatarName;
+    document.getElementById('activeAvatarDot').style.background = state.avatarColor;
+    document.getElementById('figModelInfo').textContent = `${state.gender === '2' ? '女装' : '男装'} · ${state.avatarName}`;
+    document.getElementById('figTop').textContent = state.topName;
+    document.getElementById('figTop').style.background = state.topColor;
+    document.getElementById('figBottom').textContent = state.bottomName;
+    document.getElementById('figBottom').style.background = state.bottomColor;
+    document.getElementById('figBottom').style.color = state.bottomTextColor;
+    document.getElementById('unboughtSummary').textContent = `含 ${1 + state.extraCount} 件未购新品`;
+    document.getElementById('unboughtPrice').textContent = `¥${899 + state.extraPrice}`;
+
+    document.getElementById('stateMonitor').innerHTML = `
+      <div class="kv-item"><div style="color:#6b7280;">当前性别与来源</div><strong>${state.gender === '2' ? '女' : '男'}（${state.genderSource}）</strong></div>
+      <div class="kv-item"><div style="color:#6b7280;">生效试穿形象</div><strong>${state.avatarName}</strong></div>
+      <div class="kv-item"><div style="color:#6b7280;">剩余可用试穿次数</div><strong style="color:${state.freeTimes > 0 ? '#07b32f' : '#f5222d'};">${state.freeTimes} 次</strong></div>
+      <div class="kv-item"><div style="color:#6b7280;">会员储值余额</div><strong style="color:#fd9026;">¥${state.balance.toFixed(2)}</strong></div>
+    `;
+  }
+
+  function applyPreset(key, btn) {
+    document.querySelectorAll('.demo-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (key === 'normal') {
+      state.gender = '2'; state.genderSource = '资料已填(女)';
+      state.balance = 380; state.freeTimes = 1;
+    } else if (key === 'zeroBal') {
+      state.gender = '2'; state.genderSource = '资料已填(女)';
+      state.balance = 0; state.freeTimes = 0;
+    } else if (key === 'noGender') {
+      state.gender = '2'; state.genderSource = '未填性别 → 默认女';
+      state.balance = 120; state.freeTimes = 3;
+      const pref = platformModels['2'][0];
+      state.avatarType = 'platform'; state.avatarId = pref.id;
+      state.avatarName = `${pref.name}（品牌优选）`; state.avatarColor = pref.color;
+    }
+    syncMonitor();
+    mpToast('已切换演示场景状态');
+  }
+
+  function goScreen(id) {
+    document.querySelectorAll('.mp-screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(`screen-${id}`).classList.add('active');
+  }
+
+  function openTryOnFromDetail() {
+    goScreen('tryon');
+    document.getElementById('cacheTag').style.display = 'block';
+    document.getElementById('cacheTag').textContent = '爆款预生成 · 秒出免扣次';
+    switchMode('single', document.querySelector('.mode-tab[data-mode="single"]'));
+    syncMonitor();
+    mpToast('命中爆款公共缓存，秒出效果图且不扣次数');
+  }
+
+  function openTryOnWithBundle() {
+    goScreen('tryon');
+    switchMode('mix', document.querySelector('.mode-tab[data-mode="mix"]'));
+    triggerTryOn(() => {
+      state.bottomName = '米杏阔腿西裤（搭配宝立减¥50）';
+      state.bottomColor = '#e7dfd5';
+      state.bottomTextColor = '#44403c';
+      state.extraPrice = 349;
+      state.extraCount = 1;
+      document.getElementById('figReason').textContent = '搭配宝组合立省 ¥50，通勤显瘦高转化';
+    }, false);
+  }
+
+  function openTryOnBasket() {
+    goScreen('tryon');
+    switchMode('basket', document.querySelector('.mode-tab[data-mode="basket"]'));
+    syncMonitor();
+  }
+
+  function openTryOnFromWardrobe(name, bg, tc) {
+    goScreen('tryon');
+    switchMode('mix', document.querySelector('.mode-tab[data-mode="mix"]'));
+    triggerTryOn(() => {
+      state.bottomName = name;
+      state.bottomColor = bg;
+      state.bottomTextColor = tc;
+      state.extraPrice = 0;
+      state.extraCount = 0;
+      document.getElementById('figReason').textContent = '新品 × 已购旧衣混搭，直接看百搭效果';
+    }, false);
+  }
+
+  function triggerTryOn(applyFn, isCached) {
+    if (isCached) {
+      applyFn();
+      document.getElementById('cacheTag').style.display = 'block';
+      document.getElementById('cacheTag').textContent = '命中公共缓存 · 秒出免扣次';
+      syncMonitor();
+      return;
+    }
+    if (state.freeTimes <= 0) {
+      state.pendingAction = applyFn;
+      openUnlockSheet();
+      return;
+    }
+    state.freeTimes -= 1;
+    syncMonitor();
+    document.getElementById('cacheTag').style.display = 'none';
+    const mask = document.getElementById('tryonLoading');
+    mask.classList.add('show');
+    setTimeout(() => {
+      mask.classList.remove('show');
+      applyFn();
+      syncMonitor();
+      mpToast(`试穿生成成功（扣除 1 次，剩余 ${state.freeTimes} 次）`);
+    }, 850);
+  }
+
+  function switchMode(mode, tabEl) {
+    document.querySelectorAll('.mode-tab').forEach(t => t.classList.remove('active'));
+    if (tabEl) tabEl.classList.add('active');
+    const box = document.getElementById('modeContent');
+    if (mode === 'single') {
+      box.innerHTML = `
+        <div class="mix-card selected" onclick="tryColor('法式焦糖羊毛外套','#b45309',true)">
+          <span class="mix-src-tag src-owned">缓存秒出</span>
+          <div style="font-size:12px;font-weight:600;">焦糖棕（主款）</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">¥899 · 免费试</div>
+        </div>
+        <div class="mix-card" onclick="tryColor('法式燕麦白羊毛外套','#d6cfc7',false)">
+          <span class="mix-src-tag src-co">AI 换色</span>
+          <div style="font-size:12px;font-weight:600;">燕麦白</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">¥899 · 扣 1 次</div>
+        </div>
+        <div class="mix-card" onclick="tryColor('法式经典黑羊毛外套','#27272a',false)">
+          <span class="mix-src-tag src-co">AI 换色</span>
+          <div style="font-size:12px;font-weight:600;">经典黑</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">¥899 · 扣 1 次</div>
+        </div>`;
+    } else if (mode === 'mix') {
+      box.innerHTML = `
+        <div class="mix-card" onclick="tryMix('米杏阔腿西裤(搭配宝)','#e7dfd5','#44403c',349,1,'一级召回：搭配宝套餐立减 ¥50')">
+          <span class="mix-src-tag src-bundle">搭配宝立减¥50</span>
+          <div style="font-size:12px;font-weight:600;">米杏阔腿西裤</div>
+          <div style="font-size:11px;color:#e11d48;margin-top:2px;">组合价 ¥349</div>
+        </div>
+        <div class="mix-card" onclick="tryMix('米色阔腿西裤(已购旧衣)','#f5f0e6','#44403c',0,0,'二级召回：命中你的已购旧衣高频联单')">
+          <span class="mix-src-tag src-owned">我的已购旧衣</span>
+          <div style="font-size:12px;font-weight:600;">米色阔腿西裤</div>
+          <div style="font-size:11px;color:#059669;margin-top:2px;">衣橱已有 ¥0</div>
+        </div>
+        <div class="mix-card" onclick="tryMix('黑色针织半裙(大家常买)','#1e293b','#ffffff',299,1,'二级召回：历史真实二连单热搭款')">
+          <span class="mix-src-tag src-co">大家常一起买</span>
+          <div style="font-size:12px;font-weight:600;">黑色针织半裙</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px;">在架新品 ¥299</div>
+        </div>`;
+    } else {
+      box.innerHTML = `
+        <div class="mix-card selected">
+          <span class="mix-src-tag src-co">外套槽位</span>
+          <div style="font-size:12px;font-weight:600;">焦糖羊毛外套</div>
+          <div style="font-size:11px;color:#6b7280;">¥899</div>
+        </div>
+        <div class="mix-card selected">
+          <span class="mix-src-tag src-bundle">下装槽位</span>
+          <div style="font-size:12px;font-weight:600;">米杏阔腿西裤</div>
+          <div style="font-size:11px;color:#6b7280;">¥399</div>
+        </div>
+        <div class="mix-card" style="display:flex;align-items:center;justify-content:center;border-color:var(--brand);background:var(--brand-soft);" onclick="tryMix('米杏阔腿西裤(试衣篮叠穿)','#e7dfd5','#44403c',399,1,'试衣篮 2 件成套叠穿效果')">
+          <strong style="color:var(--brand);font-size:12px;">一键叠穿 2 件 →</strong>
+        </div>`;
+    }
+  }
+
+  function tryColor(name, color, cached) {
+    triggerTryOn(() => {
+      state.topName = name;
+      state.topColor = color;
+      document.getElementById('figReason').textContent = `已切换「${name}」，实时对比色系肤色适配`;
+    }, cached);
+  }
+
+  function tryMix(bName, bBg, bTc, price, cnt, reason) {
+    triggerTryOn(() => {
+      state.bottomName = bName;
+      state.bottomColor = bBg;
+      state.bottomTextColor = bTc;
+      state.extraPrice = price;
+      state.extraCount = cnt;
+      document.getElementById('figReason').textContent = reason;
+    }, false);
+  }
+
+  function openAvatarSheet() {
+    selectGender(state.gender, true);
+    document.getElementById('avatarSheet').classList.add('open');
+  }
+
+  function selectGender(g, silent) {
+    state.gender = g;
+    if (!silent) state.genderSource = '用户手动切换';
+    document.getElementById('gBtn2').classList.toggle('active', g === '2');
+    document.getElementById('gBtn1').classList.toggle('active', g === '1');
+    const list = platformModels[g];
+    if (!silent && state.avatarType === 'platform') {
+      const pref = list.find(x => x.preferred) || list[0];
+      state.avatarId = pref.id;
+      state.avatarName = `${pref.name}${pref.preferred ? '（品牌优选）' : ''}`;
+      state.avatarColor = pref.color;
+    }
+    document.getElementById('avatarGrid').innerHTML = list.map(m => `
+      <div class="m-card ${state.avatarType === 'platform' && state.avatarId === m.id ? 'active' : ''}" onclick="pickPlatformModel('${g}','${m.id}')">
+        ${m.preferred ? '<span class="m-pref">品牌优选</span>' : ''}
+        <div style="height:68px;border-radius:6px;background:${m.color};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:6px;">${m.name}</div>
+        <div style="font-weight:600;">${m.name}</div>
+        <div style="color:#6b7280;font-size:10px;">${m.meta}</div>
+      </div>
+    `).join('');
+    syncMonitor();
+  }
+
+  function pickPlatformModel(g, id) {
+    const m = platformModels[g].find(x => x.id === id);
+    if (!m) return;
+    state.avatarType = 'platform';
+    state.avatarId = m.id;
+    state.avatarName = `${m.name}${m.preferred ? '（品牌优选）' : ''}`;
+    state.avatarColor = m.color;
+    closeSheet('avatarSheet');
+    syncMonitor();
+    mpToast(`已切换为平台模特「${m.name}」`);
+  }
+
+  function simulateUploadSelf() {
+    if (!document.getElementById('consentChk').checked) {
+      mpToast('请先勾选《AI 试穿人像隐私授权协议》');
+      return;
+    }
+    state.avatarType = 'user';
+    state.avatarId = 'USER_SELF';
+    state.avatarName = '我的本人形象';
+    state.avatarColor = '#0f766e';
+    closeSheet('avatarSheet');
+    syncMonitor();
+    mpToast('已启用本人形象（加密存储，随时可一键删除）');
+  }
+
+  function openUnlockSheet() {
+    const canBal = state.balance >= 1;
+    document.getElementById('payChannelHint').textContent = canBal
+      ? `✓ 优先使用储值余额直扣（当前余额 ¥${state.balance.toFixed(2)}，零跳转秒扣）`
+      : `当前储值余额 ¥0.00，支持微信支付 1 元立即解锁`;
+    document.getElementById('payChannelHint').style.color = canBal ? '#059669' : '#6b7280';
+    document.getElementById('btnUnlockPkg').textContent = canBal
+      ? '储值直扣 ¥1 · 立即解锁 5 次试穿'
+      : '微信支付 ¥1 · 立即解锁 5 次试穿';
+    document.getElementById('unlockSheet').classList.add('open');
+  }
+
+  function confirmUnlockPkg() {
+    if (state.balance >= 1) {
+      state.balance -= 1;
+      mpToast('储值余额已直扣 ¥1，解锁 5 次试穿！正在续跑出图...');
+    } else {
+      mpToast('微信支付 ¥1 成功，解锁 5 次试穿！正在续跑出图...');
+    }
+    state.freeTimes += 5;
+    closeSheet('unlockSheet');
+    syncMonitor();
+    if (state.pendingAction) {
+      const fn = state.pendingAction;
+      state.pendingAction = null;
+      triggerTryOn(fn, false);
+    }
+  }
+
+  function simulatePrepaidTopup() {
+    state.balance += 200;
+    state.freeTimes += 50;
+    closeSheet('unlockSheet');
+    syncMonitor();
+    mpToast('储值 ¥200 成功！已立送 50 次 AI 试穿');
+  }
+
+  function addCurrentToCart() {
+    mpToast(`已将 ${1 + state.extraCount} 件新品加入商城购物车`);
+  }
+
+  function simulateOrder() {
+    state.freeTimes += 10;
+    syncMonitor();
+    mpToast('下单成功！已自动赠送 10 次 AI 试穿次数 🎁');
+  }
+
+  function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
+
+  syncMonitor();
+</script>
+</body>
+</html>
