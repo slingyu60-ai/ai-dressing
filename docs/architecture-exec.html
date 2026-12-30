@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>会员端 AI 穿搭 — 产品全景架构图（领导汇报版）</title>
+  <title>会员端 AI 穿搭 — 产品全景架构图（领导汇报版 v2.0）</title>
   <style>
     :root {
       --background: #f8fafc;
@@ -100,15 +100,15 @@
     <div class="header">
       <div>
         <div class="title-row">
-          <span class="badge">产品全景版 · 领导汇报</span>
-          <h1>会员端 AI 穿搭 — 产品内容、后台管控与预期效果全景图</h1>
+          <span class="badge">产品全景版 v2.0 · 领导汇报</span>
+          <h1>会员端 AI 穿搭 — 产品内容、后台管控与商业转化全景图</h1>
         </div>
-        <p class="sub">聚焦「会员端怎么用、后台怎么管与控次数、带来什么业务效果」 · <strong>一期促转化，二期提留存</strong></p>
+        <p class="sub">复用魔柚 AI 底座与晓柚搭配/会员资产 · <strong>一期：逛商城试穿 + 储值/VIP 促转化</strong> · <strong>二期：每日天气穿搭提留存</strong></p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
         <a class="btn" href="./product-flow.html">查看产品流程图</a>
-        <a class="btn" href="./architecture.html">详细技术架构图</a>
+        <a class="btn" href="./architecture.html">详细架构图</a>
         <button id="btnTheme" class="btn">切换明/暗主题</button>
         <button id="btnExportSvg" class="btn">导出 PPT 用 SVG</button>
       </div>
@@ -116,7 +116,7 @@
 
     <!-- Pure Product Blueprint SVG -->
     <div class="card">
-      <svg id="execSvg" viewBox="0 0 1120 910" width="100%" style="min-width:860px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <svg id="execSvg" viewBox="0 0 1120 936" width="100%" style="min-width:860px;display:block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
@@ -124,7 +124,7 @@
         </defs>
 
         <!-- Header Banner -->
-        <text x="20" y="30" font-size="16" font-weight="700" fill="var(--foreground)">会员端 AI 穿搭 — 产品规划、后台管控与效果全景图</text>
+        <text x="20" y="30" font-size="16" font-weight="700" fill="var(--foreground)">会员端 AI 穿搭 — 产品内容、后台管控与商业闭环全景图（v2.0）</text>
         <rect x="758" y="12" width="160" height="24" rx="12" fill="var(--phase1-bg)" stroke="var(--phase1)" stroke-width="1" />
         <text x="838" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase1)">一期：先跑通转化</text>
         <rect x="932" y="12" width="168" height="24" rx="12" fill="var(--phase2-bg)" stroke="var(--phase2)" stroke-width="1" stroke-dasharray="4 2" />
@@ -132,139 +132,147 @@
 
         <!-- Section 1: Touchpoints -->
         <rect x="20" y="50" width="1080" height="84" rx="12" fill="var(--content)" stroke="var(--border)" />
-        <text x="36" y="72" font-size="12" font-weight="700" fill="var(--accent)">① 使用端入口（会员在哪用 · 运营在哪管）</text>
+        <text x="36" y="72" font-size="12" font-weight="700" fill="var(--accent)">① 使用端入口与底座复用（融入现有晓柚商城与魔柚 AI 能力，不重复建设）</text>
 
         <rect x="36" y="82" width="664" height="40" rx="8" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5" />
-        <text x="52" y="107" font-size="13" fill="var(--foreground)"><tspan font-weight="700" fill="var(--accent)">会员小程序端：</tspan>商详页「AI 试穿」 · 悬浮「AI 试衣篮」 · 我的「电子衣橱」 · 首页「今日穿搭(二期)」</text>
+        <text x="52" y="107" font-size="13" fill="var(--foreground)"><tspan font-weight="700" fill="var(--accent)">会员小程序端：</tspan>商详页「AI 试穿」 · 悬浮「AI 试衣篮」 · 既有「穿搭」Tab（衣橱 + 二期每日穿搭）</text>
 
         <rect x="716" y="82" width="368" height="40" rx="8" fill="var(--card)" stroke="var(--warn)" stroke-width="1.5" />
-        <text x="732" y="107" font-size="13" fill="var(--foreground)"><tspan font-weight="700" fill="var(--warn)">品牌运营后台：</tspan>模特管理 · 会员次数限制 · 效果看板</text>
+        <text x="732" y="107" font-size="13" fill="var(--foreground)"><tspan font-weight="700" fill="var(--warn)">品牌运营后台：</tspan>模特优选管理 · 次数与购买引导 · 看板</text>
 
         <line x1="560" y1="134" x2="560" y2="154" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
         <!-- Section 2: Phase 1 Member Side -->
-        <rect x="20" y="156" width="1080" height="184" rx="12" fill="var(--content)" stroke="var(--phase1)" stroke-width="1.8" />
-        <text x="36" y="180" font-size="13" font-weight="700" fill="var(--phase1)">② 一期 · 会员端核心内容（场景 A：浏览商城 AI 穿衣，买前先试促加购）</text>
+        <rect x="20" y="156" width="1080" height="192" rx="12" fill="var(--content)" stroke="var(--phase1)" stroke-width="1.8" />
+        <text x="36" y="180" font-size="13" font-weight="700" fill="var(--phase1)">② 一期 · 会员端核心内容（场景 A：浏览商城 AI 穿衣，复用魔柚引擎 + 晓柚真实搭配数据）</text>
 
         <!-- P1 Member Card 1 -->
-        <rect x="36" y="194" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="218" font-size="14" font-weight="700" fill="var(--foreground)">1. 双轨人物形象（零门槛开试）</text>
-        <text x="52" y="242" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>支持上传本人正面照；不愿上传可</text>
-        <text x="52" y="260" font-size="12" fill="var(--muted-foreground)">直接选用平台 AI 模特（按身高/体型自由切换）</text>
-        <rect x="52" y="274" width="304" height="36" rx="6" fill="var(--phase1-bg)" />
-        <text x="62" y="297" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：无隐私顾虑，新客 1 步即可上身试穿</text>
+        <rect x="36" y="194" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="218" font-size="14" font-weight="700" fill="var(--foreground)">1. 双轨人物形象与性别兜底</text>
+        <text x="52" y="241" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>支持自传本人照或选平台 AI 模特；</text>
+        <text x="52" y="259" font-size="12" fill="var(--muted-foreground)">支持手动选性别（未填默认女），自动带入该性</text>
+        <text x="52" y="277" font-size="12" fill="var(--muted-foreground)">别的品牌「优选推荐模特」</text>
+        <rect x="52" y="288" width="304" height="34" rx="6" fill="var(--phase1-bg)" />
+        <text x="62" y="309" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：零门槛无隐私顾虑，1 步即可上身试</text>
 
         <!-- P1 Member Card 2 -->
-        <rect x="392" y="194" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="408" y="218" font-size="14" font-weight="700" fill="var(--foreground)">2. 逛商城三种 AI 试穿玩法</text>
-        <text x="408" y="242" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>① 商详单品即刻试穿/换色；② 新品</text>
-        <text x="408" y="260" font-size="12" fill="var(--muted-foreground)">× 已购旧衣混搭；③ AI 试衣篮多件自由叠穿</text>
-        <rect x="408" y="274" width="304" height="36" rx="6" fill="var(--phase1-bg)" />
-        <text x="418" y="297" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：看清上身与搭配效果，满意一键加购</text>
+        <rect x="392" y="194" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="408" y="218" font-size="14" font-weight="700" fill="var(--foreground)">2. 逛商城试穿 + 三级智能混搭</text>
+        <text x="408" y="241" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>单品试穿 / 试衣篮多件叠穿 / 新品</text>
+        <text x="408" y="259" font-size="12" fill="var(--muted-foreground)">× 已购旧衣混搭（优先用搭配宝 &amp; 历史真实联</text>
+        <text x="408" y="277" font-size="12" fill="var(--muted-foreground)">单数据推荐，再由 AI 补全，过滤不可购商品）</text>
+        <rect x="408" y="288" width="304" height="34" rx="6" fill="var(--phase1-bg)" />
+        <text x="418" y="309" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：搭得准还能享搭配宝优惠，一键加购</text>
 
         <!-- P1 Member Card 3 -->
-        <rect x="748" y="194" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <rect x="748" y="194" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
         <text x="764" y="218" font-size="14" font-weight="700" fill="var(--foreground)">3. 品牌已购电子衣橱（自动生成）</text>
-        <text x="764" y="242" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>自动把会员在本品牌商城/门店买</text>
-        <text x="764" y="260" font-size="12" fill="var(--muted-foreground)">过的衣服整理入柜，随时拿旧衣来搭商城新品</text>
-        <rect x="764" y="274" width="304" height="36" rx="6" fill="var(--phase1-bg)" />
-        <text x="774" y="297" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：免去手动拍照门槛，越买越好用</text>
+        <text x="764" y="241" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>自动把会员在本品牌商城与线下门</text>
+        <text x="764" y="259" font-size="12" fill="var(--muted-foreground)">店买过的衣服整理入柜（剔除退货），逛商城</text>
+        <text x="764" y="277" font-size="12" fill="var(--muted-foreground)">时随时拉出旧衣配新品</text>
+        <rect x="764" y="288" width="304" height="34" rx="6" fill="var(--phase1-bg)" />
+        <text x="774" y="309" font-size="12" font-weight="600" fill="var(--phase1)">体验效果：免去手动拍照门槛，越买越好用</text>
 
-        <line x1="560" y1="340" x2="560" y2="360" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="348" x2="560" y2="368" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
-        <!-- Section 3: Phase 1 Admin Management & Controls (NEW Highlighted Layer) -->
-        <rect x="20" y="362" width="1080" height="184" rx="12" fill="var(--content)" stroke="var(--warn)" stroke-width="1.8" />
-        <text x="36" y="386" font-size="13" font-weight="700" fill="var(--warn)">③ 一期配套 · 品牌运营后台配置与管控（形象可控、会员次数可控、投入产出可见）</text>
+        <!-- Section 3: Phase 1 Admin Management & Simplified Purchase Conversion -->
+        <rect x="20" y="370" width="1080" height="192" rx="12" fill="var(--content)" stroke="var(--warn)" stroke-width="1.8" />
+        <text x="36" y="394" font-size="13" font-weight="700" fill="var(--warn)">③ 一期配套 · 品牌后台配置与极简付费引导（模特一键同步、次数可控、储值直扣促转化）</text>
 
         <!-- Admin Card 1 -->
-        <rect x="36" y="400" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="424" font-size="14" font-weight="700" fill="var(--foreground)">1. 平台 AI 模特上传与管理</text>
-        <text x="52" y="448" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>上传/维护多体型模特（性别/身高/</text>
-        <text x="52" y="466" font-size="12" fill="var(--muted-foreground)">肤色/风格）、配置上下架范围、排序与默认兜底</text>
-        <rect x="52" y="480" width="304" height="36" rx="6" fill="var(--warn-bg)" />
-        <text x="62" y="503" font-size="12" font-weight="600" fill="var(--warn)">管理效果：统一品牌调性，灵活控制会员可选范围</text>
+        <rect x="36" y="408" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="432" font-size="14" font-weight="700" fill="var(--foreground)">1. 平台 AI 模特与优选推荐管理</text>
+        <text x="52" y="455" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>支持将魔柚已建数字孪生模特一键</text>
+        <text x="52" y="473" font-size="12" fill="var(--muted-foreground)">同步或后台新传；按男女分别设置「优选推荐</text>
+        <text x="52" y="491" font-size="12" fill="var(--muted-foreground)">模特」、配置可选范围、排序与上下架</text>
+        <rect x="52" y="502" width="304" height="34" rx="6" fill="var(--warn-bg)" />
+        <text x="62" y="523" font-size="12" font-weight="600" fill="var(--warn)">管理效果：复用魔柚资产不重传，调性高度统一</text>
 
         <!-- Admin Card 2 -->
-        <rect x="392" y="400" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="408" y="424" font-size="14" font-weight="700" fill="var(--foreground)">2. 会员使用次数限制与权益配置</text>
-        <text x="408" y="448" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>按会员等级配置每人每日/每月免费</text>
-        <text x="408" y="466" font-size="12" fill="var(--muted-foreground)">试穿次数上限、积分/活动加赠次数、爆款免扣次</text>
-        <rect x="408" y="480" width="304" height="36" rx="6" fill="var(--warn-bg)" />
-        <text x="418" y="503" font-size="12" font-weight="600" fill="var(--warn)">管理效果：防刷控成本，兼顾高价值会员专属特权</text>
+        <rect x="392" y="408" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="408" y="432" font-size="14" font-weight="700" fill="var(--foreground)">2. 次数限制 + 极简购买引导（储值直扣）</text>
+        <text x="408" y="455" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">免费与特权：</tspan>按普通卡/付费会员卡配免费次数</text>
+        <text x="408" y="473" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">极简加次：</tspan>超额弹 1 元体验包（优先储值余额</text>
+        <text x="408" y="491" font-size="12" fill="var(--muted-foreground)">直扣），旁置充储值送次 / 开 VIP 卡 / 下单赠次</text>
+        <rect x="408" y="502" width="304" height="34" rx="6" fill="var(--warn-bg)" />
+        <text x="418" y="523" font-size="12" font-weight="600" fill="var(--warn)">管理效果：零摩擦扣储值，顺带拉充储卖付费卡</text>
 
         <!-- Admin Card 3 -->
-        <rect x="748" y="400" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="764" y="424" font-size="14" font-weight="700" fill="var(--foreground)">3. 试穿效果与转化数据看板</text>
-        <text x="764" y="448" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>统计每日试穿人次、热门试穿商品</text>
-        <text x="764" y="466" font-size="12" fill="var(--muted-foreground)">排行、试穿后加购/成交转化率与导购跟进线索</text>
-        <rect x="764" y="480" width="304" height="36" rx="6" fill="var(--warn-bg)" />
-        <text x="774" y="503" font-size="12" font-weight="600" fill="var(--warn)">管理效果：投入产出透明可算，指导选品与运营</text>
+        <rect x="748" y="408" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="764" y="432" font-size="14" font-weight="700" fill="var(--foreground)">3. 试穿效果与导购跟进闭环</text>
+        <text x="764" y="455" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>统计试穿人次、热门试穿榜、试穿</text>
+        <text x="764" y="473" font-size="12" fill="var(--muted-foreground)">后加购/成交转化、储值与付费卡拉动情况；高</text>
+        <text x="764" y="491" font-size="12" fill="var(--muted-foreground)">意向试穿未购自动推送给会员归属导购跟进</text>
+        <rect x="764" y="502" width="304" height="34" rx="6" fill="var(--warn-bg)" />
+        <text x="774" y="523" font-size="12" font-weight="600" fill="var(--warn)">管理效果：投入产出清晰可算，线上线下全闭环</text>
 
-        <line x1="560" y1="546" x2="560" y2="566" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="562" x2="560" y2="582" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
         <!-- Section 4: Phase 2 Product Content (Scenario B) -->
-        <rect x="20" y="568" width="1080" height="184" rx="12" fill="var(--content)" stroke="var(--phase2)" stroke-width="1.8" stroke-dasharray="6 3" />
-        <text x="36" y="592" font-size="13" font-weight="700" fill="var(--phase2)">④ 二期 · 会员端扩展内容（场景 B：每日智能穿搭，把小程序变成每天打开的穿搭助手）</text>
+        <rect x="20" y="584" width="1080" height="192" rx="12" fill="var(--content)" stroke="var(--phase2)" stroke-width="1.8" stroke-dasharray="6 3" />
+        <text x="36" y="608" font-size="13" font-weight="700" fill="var(--phase2)">④ 二期 · 会员端扩展内容（场景 B：每日智能穿搭，把小程序变成每天打开的穿搭助手）</text>
 
         <!-- P2 Card 1 -->
-        <rect x="36" y="606" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="630" font-size="14" font-weight="700" fill="var(--foreground)">1. 完整版个人衣橱（拍图补录）</text>
-        <text x="52" y="654" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>除本品牌已购外，支持会员拍图/</text>
-        <text x="52" y="672" font-size="12" fill="var(--muted-foreground)">相册上传其他衣服，AI 自动去背景分类整理</text>
-        <rect x="52" y="686" width="304" height="36" rx="6" fill="var(--phase2-bg)" />
-        <text x="62" y="709" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：把真实衣柜装进手机，形成强粘性</text>
+        <rect x="36" y="622" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="646" font-size="14" font-weight="700" fill="var(--foreground)">1. 完整版个人衣橱（拍图补录）</text>
+        <text x="52" y="669" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>除本品牌已购外，支持会员拍照/</text>
+        <text x="52" y="687" font-size="12" fill="var(--muted-foreground)">相册上传其他衣服，AI 自动去背景并识别品类、</text>
+        <text x="52" y="705" font-size="12" fill="var(--muted-foreground)">颜色、厚薄与适用温度</text>
+        <rect x="52" y="716" width="304" height="34" rx="6" fill="var(--phase2-bg)" />
+        <text x="62" y="737" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：把真实衣柜装进手机，形成强粘性</text>
 
         <!-- P2 Card 2 -->
-        <rect x="392" y="606" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="408" y="630" font-size="14" font-weight="700" fill="var(--foreground)">2. 每日天气与场合智能成套搭</text>
-        <text x="408" y="654" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>自动查当地气温/温差，按通勤/约会</text>
-        <text x="408" y="672" font-size="12" fill="var(--muted-foreground)">等场合推荐 1–3 套（纯旧衣 或 旧衣+应季新品）</text>
-        <rect x="408" y="686" width="304" height="36" rx="6" fill="var(--phase2-bg)" />
-        <text x="418" y="709" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：直接给出本人上身效果图与搭配理由</text>
+        <rect x="392" y="622" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="408" y="646" font-size="14" font-weight="700" fill="var(--foreground)">2. 智能定位天气 + 每日成套搭</text>
+        <text x="408" y="669" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">天气定位：</tspan>先查定位权限 → 未开弹窗询问 → 拒</text>
+        <text x="408" y="687" font-size="12" fill="var(--muted-foreground)">绝则自动用归属店铺城市（支持手动切换）</text>
+        <text x="408" y="705" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">成套搭配：</tspan>纯旧衣 或 旧衣+应季新品 1–3 套</text>
+        <rect x="408" y="716" width="304" height="34" rx="6" fill="var(--phase2-bg)" />
+        <text x="418" y="737" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：精准应季不踩雷，直接看上身效果图</text>
 
         <!-- P2 Card 3 -->
-        <rect x="748" y="606" width="336" height="130" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="764" y="630" font-size="14" font-weight="700" fill="var(--foreground)">3. 早间推送与换季降温触达</text>
-        <text x="764" y="654" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>每天早上微信推送今日穿搭卡；</text>
-        <text x="764" y="672" font-size="12" fill="var(--muted-foreground)">降温或换季时联动企微导购发专属应季穿搭</text>
-        <rect x="764" y="686" width="304" height="36" rx="6" fill="var(--phase2-bg)" />
-        <text x="774" y="709" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：用“贴心服务”替代硬广，唤醒沉睡客</text>
+        <rect x="748" y="622" width="336" height="138" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="764" y="646" font-size="14" font-weight="700" fill="var(--foreground)">3. 早间推送与换季降温触达</text>
+        <text x="764" y="669" font-size="12" fill="var(--muted-foreground)"><tspan font-weight="600" fill="var(--foreground)">包含内容：</tspan>每天早上微信推送今日穿搭卡；</text>
+        <text x="764" y="687" font-size="12" fill="var(--muted-foreground)">降温或换季时联动营销画布与专属导购发应季</text>
+        <text x="764" y="705" font-size="12" fill="var(--muted-foreground)">穿搭方案，顺带种草应季新品</text>
+        <rect x="764" y="716" width="304" height="34" rx="6" fill="var(--phase2-bg)" />
+        <text x="774" y="737" font-size="12" font-weight="600" fill="var(--phase2)">体验效果：用贴心服务替代硬广，唤醒沉睡客</text>
 
-        <line x1="560" y1="752" x2="560" y2="772" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="776" x2="560" y2="796" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
         <!-- Section 5: Expected Business Outcomes -->
-        <rect x="20" y="774" width="1080" height="114" rx="12" fill="var(--content)" stroke="var(--border)" />
-        <text x="36" y="798" font-size="12" font-weight="700" fill="var(--rose)">⑤ 预期业务效果与闭环价值</text>
+        <rect x="20" y="798" width="1080" height="116" rx="12" fill="var(--content)" stroke="var(--border)" />
+        <text x="36" y="822" font-size="12" font-weight="700" fill="var(--rose)">⑤ 预期业务效果与综合收益</text>
 
-        <rect x="36" y="810" width="250" height="62" rx="8" fill="var(--phase1-bg)" stroke="var(--phase1)" stroke-width="1" />
-        <text x="50" y="834" font-size="13" font-weight="700" fill="var(--phase1)">1. 提升商城下单转化</text>
-        <text x="50" y="856" font-size="12" fill="var(--foreground)">边逛边试看上身，降低退货与犹豫</text>
+        <rect x="36" y="834" width="250" height="64" rx="8" fill="var(--phase1-bg)" stroke="var(--phase1)" stroke-width="1" />
+        <text x="50" y="858" font-size="13" font-weight="700" fill="var(--phase1)">1. 拉高商城转化与连带</text>
+        <text x="50" y="880" font-size="12" fill="var(--foreground)">搭配宝+联单精准混搭，降低犹豫</text>
 
-        <rect x="302" y="810" width="250" height="62" rx="8" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1" />
-        <text x="316" y="834" font-size="13" font-weight="700" fill="var(--warn)">2. 拉动连带与控本增效</text>
-        <text x="316" y="856" font-size="12" fill="var(--foreground)">旧衣搭新品促多买，配额控成本</text>
+        <rect x="302" y="834" width="250" height="64" rx="8" fill="var(--warn-bg)" stroke="var(--warn)" stroke-width="1" />
+        <text x="316" y="858" font-size="13" font-weight="700" fill="var(--warn)">2. 带动储值与付费卡销售</text>
+        <text x="316" y="880" font-size="12" fill="var(--foreground)">储值直扣+充储送次+VIP特权拉新</text>
 
-        <rect x="568" y="810" width="250" height="62" rx="8" fill="var(--phase2-bg)" stroke="var(--phase2)" stroke-width="1" />
-        <text x="582" y="834" font-size="13" font-weight="700" fill="var(--phase2)">3. 提高小程序复访留存</text>
-        <text x="582" y="856" font-size="12" fill="var(--foreground)">每日穿搭服务养成会员高频打开习惯</text>
+        <rect x="568" y="834" width="250" height="64" rx="8" fill="var(--phase2-bg)" stroke="var(--phase2)" stroke-width="1" />
+        <text x="582" y="858" font-size="13" font-weight="700" fill="var(--phase2)">3. 缩短落地周期控成本</text>
+        <text x="582" y="880" font-size="12" fill="var(--foreground)">复用魔柚 AI 引擎与数字孪生模特</text>
 
-        <rect x="834" y="810" width="250" height="62" rx="8" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="1" />
-        <text x="848" y="834" font-size="13" font-weight="700" fill="var(--rose)">4. 赋能导购精准跟进</text>
-        <text x="848" y="856" font-size="12" fill="var(--foreground)">试穿偏好成标签，试穿未购提醒跟进</text>
+        <rect x="834" y="834" width="250" height="64" rx="8" fill="var(--rose-bg)" stroke="var(--rose)" stroke-width="1" />
+        <text x="848" y="858" font-size="13" font-weight="700" fill="var(--rose)">4. 提高复访与导购精准跟进</text>
+        <text x="848" y="880" font-size="12" fill="var(--foreground)">二期每日穿搭提留存，线索直推归属导购</text>
       </svg>
     </div>
 
     <!-- Product-Focused 1-Minute Pitch Script -->
     <div class="pitch-box">
       <div class="pitch-head">
-        <h2>给领导汇报的 1 分钟产品介绍话术（可直接照着讲）</h2>
+        <h2>给领导汇报的 1 分钟产品介绍话术（v2.0 可直接照着讲）</h2>
         <button id="btnCopyPitch" class="btn">复制汇报话术</button>
       </div>
       <ol id="pitchText" class="pitch-list">
-        <li><strong>我们要做什么</strong>：在会员小程序里做一个「AI 穿搭助手」，利用会员在本品牌已经买过的衣服，把“逛商城试穿”和“每天出门穿搭”串起来，既帮会员解决穿衣纠结，又帮品牌直接拉动复购和连带。</li>
-        <li><strong>一期先做「逛商城 AI 穿衣」+「后台管控」（重点看转化与可控）</strong>：会员端包含<strong>双轨形象选择</strong>（自传照或平台 AI 模特）、<strong>商城三种试穿玩法</strong>（单品试、旧衣配新品混搭试、试衣篮多件叠穿）和<strong>自动同步已购衣橱</strong>；同时一期配套<strong>运营后台</strong>，支持品牌自主上传和管理平台 AI 模特范围、按会员等级限制每人每日/每月的 AI 试穿次数（既防刷控成本，又可作为 VIP 权益），并实时看板追踪试穿到加购成交的转化效果。</li>
-        <li><strong>二期再做「每日智能穿搭」（重点看留存）</strong>：支持拍图补充其他衣服完善个人衣橱，每天早上自动看天气给会员搭好 1–3 套衣服并生成上身效果图，通过微信订阅消息和企微降温推送把会员自然唤回小程序，同时在穿搭里顺带种草应季新品。</li>
-        <li><strong>最终业务效果</strong>：一期重点拉升<strong>商详加购率、连带率</strong>，并把“高频试穿但没买”的意向推给导购精准跟进；二期重点拉升<strong>会员复访率和沉睡召回率</strong>，让小程序从“买衣服才点开”变成“每天早上都会看”。</li>
+        <li><strong>底座复用，极速落地</strong>：我们不需要从零建设 AI 换装能力，底层直接复用公司现有的<strong>魔柚 AI 试穿引擎和数字孪生模特</strong>，同时打通晓柚现有的<strong>历史订单、搭配宝、真实联单、储值和付费会员卡</strong>，落地周期大幅缩短。</li>
+        <li><strong>一期做「逛商城 AI 穿衣 + 后台管控」（促转化、带储值与付费卡）</strong>：会员端支持自传照或平台 AI 模特（支持选性别、未填默认女，自动带入品牌设置的「优选推荐模特」）；逛商城时支持单品试穿、试衣篮叠穿、以及用「搭配宝/真实联单」精准推荐的<strong>新品×已购旧衣混搭</strong>。后台可一键同步魔柚模特、按会员等级限制免费次数；超额后用<strong>1 元体验包（优先储值余额直扣）</strong>做低门槛解锁，同时用<strong>充储值送试穿、开 VIP 卡享高额度、下单返试穿</strong>顺带拉动储值、付费卡和买衣服！</li>
+        <li><strong>二期做「每日智能穿搭」（拉复访、醒沉睡）</strong>：开放拍图补录外部衣物；天气定位优先查定位权限，未授权则弹窗询问，客户拒绝则自动用<strong>归属店铺所在城市</strong>兜底；每天早上推送本人上身的应季穿搭卡，用贴心服务养成会员每天打开小程序的习惯。</li>
       </ol>
     </div>
   </div>
@@ -297,7 +305,7 @@
       vars.forEach(v => { varMap[v] = rootStyle.getPropertyValue(v).trim() || '#888888'; });
       const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       bgRect.setAttribute('width', '1120');
-      bgRect.setAttribute('height', '910');
+      bgRect.setAttribute('height', '936');
       bgRect.setAttribute('fill', varMap['--background']);
       clone.insertBefore(bgRect, clone.firstChild);
 
@@ -307,7 +315,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'member-ai-styling-product-blueprint.svg';
+      a.download = 'member-ai-styling-product-blueprint-v2.svg';
       a.click();
       URL.revokeObjectURL(url);
     });
