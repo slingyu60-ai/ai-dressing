@@ -228,17 +228,18 @@
     <div class="side-item">搭配宝活动</div>
   </div>
   <div class="side-group">
-    <div class="side-group-title">AI 穿衣（一期 1.0）</div>
+    <div class="side-group-title">AI 穿衣（1.0 / 1.1）</div>
     <div class="side-item active" data-page="models">
       <span>平台 AI 模特管理</span>
       <span class="side-tag">1.0</span>
     </div>
     <div class="side-item" data-page="quota">
-      <span>免费额度与灰度实验</span>
-      <span class="side-tag">管控</span>
+      <span>免费额度与实验配置</span>
+      <span class="side-tag">1.0/1.1</span>
     </div>
     <div class="side-item" data-page="analytics">
       <span>Beta/对照看板与线索</span>
+      <span class="side-tag">1.1</span>
     </div>
   </div>
   <div class="side-group">
@@ -252,7 +253,7 @@
 <div class="main-wrap">
   <div class="breadcrumb">
     <div>营销 / AI 穿衣 / <strong id="crumbTitle">平台 AI 模特管理</strong></div>
-    <div style="font-size:12px;color:#6b7280;">一期 1.0 范围：同运营中心单品 AI 试穿 · 免费额度试点 · 随机对照验证</div>
+    <div style="font-size:12px;color:#6b7280;">1.0：同运营中心单品 AI 试穿 + 免费额度试点 · 1.1：Beta/随机对照验证 + 导购触达 + 商业化实验</div>
   </div>
 
   <div class="router-view-inner">
@@ -316,20 +317,20 @@
       </div>
     </section>
 
-    <!-- ==================== 页面 A2：免费额度、灰度实验与 1.1 商业化配置 ==================== -->
+    <!-- ==================== 页面 A2：免费额度（1.0）与灰度对照/商业化配置（1.1） ==================== -->
     <section id="page-quota" class="page-view">
       <div class="view-block">
-        <!-- 区块 1：发布阶段与随机对照 -->
+        <!-- 区块 1：1.0 缓存隐私 + 1.1 发布阶段与随机对照 -->
         <div class="sec-block">
-          <div class="sec-title">一、发布阶段、随机对照灰度与隐私清理（一期 1.0 必配）</div>
+          <div class="sec-title">一、防刷与隐私清理（1.0 必配）及 Beta/随机对照灰度（1.1）</div>
           <div class="form-row">
-            <div class="form-label">当前发布阶段：</div>
+            <div class="form-label">1.1 灰度与随机对照：</div>
             <div class="form-ctrl" style="display:flex;flex-wrap:wrap;gap:14px;padding-top:4px;">
               <label><input type="radio" name="releaseStage" value="beta" /> 员工与门店导购 Beta 白名单</label>
               <label><input type="radio" name="releaseStage" value="rct" checked /> <strong>会员同入口随机对照灰度（推荐）</strong></label>
               <label><input type="radio" name="releaseStage" value="all" /> 全量会员开放</label>
               <div style="width:100%;font-size:12px;color:#6b7280;">
-                随机对照比例：实验组（可见 AI 试穿）<input class="crm-input" type="number" value="50" style="width:68px;margin:0 4px;" />% vs 对照组 50%，分母自动包含未使用者（ITT 口径）。
+                随机对照比例（1.1）：实验组（可见 AI 试穿）<input class="crm-input" type="number" value="50" style="width:68px;margin:0 4px;" />% vs 对照组 50%，分母自动包含未使用者（ITT 口径）。
               </div>
             </div>
           </div>

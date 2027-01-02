@@ -99,7 +99,7 @@
           <span class="badge">AI 穿衣 · 架构图 v4.0</span>
           <h1>会员端 AI 穿搭（member-ai-styling）系统总体架构</h1>
         </div>
-        <p class="sub">【1.0】商详单品试穿 + 拍照/信任/ITT对照（免费试点） &nbsp;|&nbsp; 【1.1】商业化实验 &nbsp;|&nbsp; 【2A】多模态整套组套 &nbsp;|&nbsp; 【3A/3B】自有衣橱 &amp; 真人造型师 O2O</p>
+        <p class="sub">【1.0】商详单品试穿 + 拍照/信任/免费试点 &nbsp;|&nbsp; 【1.1】Beta 灰度/随机对照 + 导购触达 + 商业化实验 &nbsp;|&nbsp; 【2A】多模态整套组套 &nbsp;|&nbsp; 【3A/3B】自有衣橱 &amp; 真人造型师 O2O</p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
@@ -112,7 +112,7 @@
     <div class="legend">
       <span><span class="dot" style="background: var(--chart-1)"></span>接入层 / 网关与实验分流</span>
       <span><span class="dot" style="background: var(--chart-2)"></span>核心应用服务（1.0 首发）</span>
-      <span><span class="dot" style="background: var(--chart-3)"></span>魔柚 AI 底座 &amp; 二/三期演进服务</span>
+      <span><span class="dot" style="background: var(--chart-3)"></span>魔柚 AI 底座 &amp; 1.1/二三期演进服务</span>
       <span><span class="dot" style="background: var(--chart-4)"></span>数据存储与中间件</span>
       <span><span class="dot" style="background: var(--chart-5)"></span>晓柚系统解耦集成</span>
       <span style="margin-left:auto">点击任意模块查看详细职责、阶段归属与红线</span>
@@ -142,14 +142,14 @@
         <g class="arch-node" data-id="admin-client">
           <rect class="node-bg" x="536" y="48" width="304" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
           <text x="552" y="69" font-size="13" font-weight="600" fill="var(--foreground)">运营后台（crm_next 晓柚规范）</text>
-          <text x="552" y="86" font-size="12" fill="var(--muted-foreground)">优选模特 · 免费额度/Beta灰度 · 1.1实验开关 · ITT看板</text>
+          <text x="552" y="86" font-size="12" fill="var(--muted-foreground)">1.0 优选模特/免费额度 · 1.1 Beta对照与商业化</text>
         </g>
 
         <!-- Layer 2 -->
         <g class="arch-node" data-id="api-gateway">
           <rect class="node-bg" x="16" y="128" width="840" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一网关、租户隔离与随机对照分流层 [1.0 底座]</text>
-          <text x="436" y="166" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(company_id, operation_id) 隔离 · 同入口 ITT 随机分组 · 免费额度防刷 · 1.1 商业化独立分流</text>
+          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一网关、租户隔离与实验分流层 [1.0 底座 / 1.1 分流]</text>
+          <text x="436" y="166" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1.0：(company_id, operation_id) 隔离与免费额度防刷 · 1.1：同入口 ITT 随机对照与商业化分流</text>
         </g>
 
         <line x1="275" y1="96" x2="275" y2="126" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
@@ -189,9 +189,9 @@
         </g>
 
         <g class="arch-node" data-id="svc-growth">
-          <rect class="node-bg" x="306" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">实验归因与导购线索服务 [1.0]</text>
-          <text x="320" y="366" font-size="12" fill="var(--muted-foreground)">• ITT 对照漏斗 &amp; 完整退货窗口结算</text>
+          <rect class="node-bg" x="306" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">随机对照与导购线索服务 [1.1]</text>
+          <text x="320" y="366" font-size="12" fill="var(--muted-foreground)">• 员工Beta→ITT随机对照 &amp; 退货窗口结算</text>
           <text x="320" y="384" font-size="12" fill="var(--muted-foreground)">• 高意向推归属导购（人工确认触达）</text>
         </g>
 
@@ -337,7 +337,7 @@
         <span id="detailBadge" class="tag">架构说明 v4.0</span>
       </div>
       <p id="detailDesc" class="detail-desc">
-        v4.0 架构遵循「独立服务、复用魔柚、严格分期验证」原则：1.0 首发聚焦商详单品 AI 试穿（含拍照引导恢复、信任边界、轻量尺码不硬猜、免费额度试点与 ITT 随机对照）；1.1 独立验证主动选择支付的商业化实验；二期 2A 在完成数据治理后推进场合/预算/天气多模态整套组套；三期 3A 自有衣橱与 3B 真人造型师按准备度解耦落地。
+        v4.0 架构遵循「独立服务、复用魔柚、严格分期验证」原则：1.0 首发聚焦商详单品 AI 试穿（含拍照引导恢复、信任边界、轻量尺码不硬猜与免费额度试点）；1.1 推进员工/导购 Beta、会员同入口 ITT 随机对照、导购确认后线索触达及主动选择支付的商业化实验；二期 2A 在完成数据治理后推进场合/预算/天气多模态整套组套；三期 3A 自有衣橱与 3B 真人造型师按准备度解耦落地。
       </p>
       <div id="detailMeta" class="tags"></div>
     </div>
@@ -353,13 +353,13 @@
 
     const DETAILS = {
       'mp-client': { badge: '接入层 · C端', title: '会员端小程序（uni-ecshop）', desc: '1.0 首发严格聚焦商详页单品 AI 试穿（移出悬浮试衣篮、多件叠穿与三级混搭），提供本人全身照强引导与失败重试、信任横幅、轻量尺码辅助与标准 SkuPopup 必选加购；二/三期再平滑扩展整套组套、自有衣橱与真人造型师预约。', tags: ['1.0 单品试穿', '拍照引导恢复', '标准 SkuPopup 必选', '2A+ 平滑扩展'] },
-      'admin-client': { badge: '接入层 · 运营后台', title: '运营管理后台（crm_next 晓柚规范）', desc: '严格按晓柚 CRM 设计规范落地：支持一键同步魔柚模特并按男女设定品牌优选推荐模特、配置 1.0 免费额度与 Beta/随机对照阶段、管理 90 天隐私照片自动清理，以及默认关闭的 1.1 商业化实验开关（严禁默认勾选储值直扣）。', tags: ['晓柚 CRM 规范', '男女优选模特', 'Beta/ITT 灰度', '1.1 开关默认关'] },
-      'api-gateway': { badge: '网关与实验分流', title: '统一网关、租户隔离与随机对照分流层', desc: '基于 (company_id, operation_id) 严格执行同运营中心权限隔离；对同入口同资格会员实施确定性随机对照分组（ITT 口径），统一处理免费额度校验、防刷限流与 1.1 商业化独立分流。', tags: ['同运营中心隔离', 'ITT 随机分流', '免费额度校验', '防刷限流'] },
+      'admin-client': { badge: '接入层 · 运营后台', title: '运营管理后台（crm_next 晓柚规范）', desc: '严格按晓柚 CRM 设计规范落地：1.0 支持一键同步魔柚模特并按男女设定品牌优选推荐模特、配置免费额度与 90 天隐私清理；1.1 扩展员工 Beta/随机对照灰度、导购确认后线索看板以及默认关闭的商业化实验开关（严禁默认勾选储值直扣）。', tags: ['晓柚 CRM 规范', '1.0 优选模特/额度', '1.1 Beta/ITT 灰度', '1.1 商业化开关'] },
+      'api-gateway': { badge: '网关与实验分流', title: '统一网关、租户隔离与实验分流层', desc: '1.0 基于 (company_id, operation_id) 严格执行同运营中心权限隔离与免费额度防刷；1.1 扩展同入口同资格会员的确定性随机对照分组（ITT 口径）与独立商业化分流。', tags: ['1.0 同运营中心隔离', '1.0 免费额度防刷', '1.1 ITT 随机分流', '1.1 商业化分流'] },
       'svc-profile': { badge: '1.0 核心服务', title: '形象建档与拍照恢复服务', desc: '以「上传本人正面全身照」为主路径，提供清晰拍照引导（光线/全身/无遮挡）与失败原因明确提示，质检失败不扣免费次数并记入漏斗；不愿传照时可切换品牌男女优选平台模特；隐私层面明示用途、支持 90 天自动清理与一键彻底删除。', tags: ['本人照主路径', '失败重试不扣次', '平台模特备选', '90天自动清理'] },
       'svc-mall': { badge: '1.0 核心服务', title: '商详单品试穿与尺码辅助服务', desc: '聚焦单品 AI 上身效果验证，仅限同运营中心在架可购商品；结果页固定展示「AI 外观模拟不代表合身」信任提示；加购前强制拉起标准选码弹窗，并提供尺码表、版型提示与（有历史记录时的）常穿码，数据不足绝不硬猜。', tags: ['单品聚焦验证', '外观模拟声明', '轻量尺码不硬猜', '同运营中心可购'] },
       'svc-outfit': { badge: '二期 2A 服务', title: '多模态整套组套服务（验证达标后启动）', desc: '先完成商品材质/尺码/可购性数据治理，再结合场合、预算与天气（定位→询问→归属店铺三级降级）通过多模态向量检索服装+鞋+配饰完整套装；落严格可购买性门禁（原价/券后/运费预算口径、现货校验、严禁默默超预算），并承接试衣篮多件叠穿与造型师小样本美学评审。', tags: ['数据治理先行', '多模态向量整套', '预算与现货门禁', '试衣篮叠穿'] },
       'svc-tryon-orch': { badge: '1.0 / 1.1 管控服务', title: '免费额度、缓存与成本核算服务', desc: '1.0 仅做免费额度试点，命中公共/个人缓存及生图失败均不扣次，完整计量单次算力成本；1.1 开启独立商业化 A/B 实验时，支持 ¥1/5次等极简体验包、充储送次与下单返次，严禁默认勾选储值直扣（必须用户主动选择微信或储值并二次确认）。', tags: ['1.0 免费试点', '失败/缓存不扣次', '1.1 主动选支付', '全量算力计量'] },
-      'svc-growth': { badge: '1.0 评估与协同', title: '实验归因与导购线索服务', desc: '完整追踪同入口随机对照（分母包含未使用者、覆盖完整退货窗口）的净购买率、净收入与 AI 成本；高意向试穿线索仅推送至归属导购企微工作台，必须经导购人工确认后再触达，杜绝自动惊悚推送。', tags: ['ITT 全量分母', '完整退货窗口', '导购确认后触达', '不抄外部倍数'] },
+      'svc-growth': { badge: '1.1 对照与协同', title: '随机对照与导购线索服务', desc: '1.1 落地员工/导购 Beta 与会员同入口随机对照（分母包含未使用者、覆盖完整退货窗口）的净购买率、净收入与 AI 成本评估；高意向试穿线索仅推送至归属导购企微工作台，必须经导购人工确认后再触达，杜绝自动惊悚推送。', tags: ['1.1 Beta/ITT 对照', '完整退货窗口', '导购确认后触达', '不抄外部倍数'] },
       'svc-wardrobe': { badge: '三期 3A / 3B 解耦服务', title: '自有衣橱与真人造型师 O2O 服务', desc: '3A 与 3B 互不捆绑、按准备度独立推进：3A 支持用户拍图上传自有衣物并与商城单品混搭（红线：个人衣物跨源不等于放开其他运营中心售卖权益）；3B 借鉴 Omoda 落地真人造型师品味档案（四问匹配、风格测验、切换/我的造型师、预约到店同一人接待，前置明确署名归属与提成规则）。', tags: ['3A/3B 互不捆绑', '红线不跨中心售卖', 'Omoda 真人档案', '先定归属与提成'] },
       'ai-vlm': { badge: 'AI 能力层', title: '人像质检 & 视觉理解', desc: '1.0 负责上传本人照前置合规与质量检测（全身完整度、光线、遮挡）并输出具体可执行的失败恢复提示；三期 3A 扩展用于用户自有衣物自动抠图白底化与属性提取。', tags: ['拍照质检反馈', '失败原因分类', '3A 衣物抠图'] },
       'ai-vton': { badge: 'AI 能力层 · 复用魔柚', title: '魔柚虚拟试穿引擎 VTON', desc: '直接复用公司既有魔柚（fashion-copilot）视觉换装引擎与数字孪生模特资产，1.0 承载单品上身合成与主备容灾，二期 2A 扩展多品叠穿合成，并输出每次调用的精准成本。', tags: ['复用魔柚引擎', '单品→多品演进', '主备自动切换'] },
