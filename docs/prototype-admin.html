@@ -44,30 +44,36 @@
     font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px;
   }
   .logo-text { font-size: 15px; font-weight: 600; }
-  .topbar-mid { flex: 1; display: flex; align-items: center; gap: 24px; padding-left: 24px; }
-  .top-nav-item { color: var(--text-sub); font-size: 14px; padding: 20px 0; border-bottom: 2px solid transparent; }
+  .topbar-mid { flex: 1; display: flex; align-items: center; gap: 20px; padding-left: 20px; overflow-x: auto; white-space: nowrap; }
+  .top-nav-item { color: var(--text-sub); font-size: 14px; padding: 20px 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .top-nav-item:hover { color: var(--brand); }
   .top-nav-item.active { color: var(--brand); font-weight: 600; border-bottom-color: var(--brand); }
-  .topbar-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-sub); }
+  .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-sub); flex-shrink: 0; }
   .proto-link {
-    color: var(--link); text-decoration: none; font-size: 13px;
-    padding: 4px 10px; border: 1px solid #d9e8ff; background: #f0f7ff; border-radius: 4px;
+    color: var(--link); text-decoration: none; font-size: 12.5px;
+    padding: 4px 9px; border: 1px solid #d9e8ff; background: #f0f7ff; border-radius: 4px;
   }
 
   /* 224px 侧栏 */
   .sidebar {
     position: fixed; top: 64px; left: 0; bottom: 0; width: 224px;
-    background: #fff; border-right: 1px solid var(--border); padding: 16px 0; overflow-y: auto; z-index: 20;
+    background: #fff; border-right: 1px solid var(--border); padding: 14px 0; overflow-y: auto; z-index: 20;
   }
-  .side-group { padding: 0 16px 14px; margin-bottom: 14px; border-bottom: 1px solid #f0f2f5; }
+  .side-group { padding: 0 14px 12px; margin-bottom: 12px; border-bottom: 1px solid #f0f2f5; }
   .side-group:last-child { border-bottom: none; }
-  .side-group-title { font-size: 12px; color: var(--text-muted); padding: 6px 8px 8px; }
+  .side-group-title { font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 4px 8px 6px; display: flex; align-items: center; justify-content: space-between; }
+  .side-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
+  .side-mini-item { padding: 5px 8px; border-radius: 4px; font-size: 12.5px; color: var(--text-sub); cursor: pointer; }
+  .side-mini-item:hover { color: var(--brand); background: #fffaf5; }
   .side-item {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 9px 12px; border-radius: 4px; color: var(--text); font-size: 14px; cursor: pointer; margin-bottom: 2px;
+    padding: 8px 10px; border-radius: 4px; color: var(--text); font-size: 13.5px; cursor: pointer; margin-bottom: 2px;
   }
   .side-item:hover { color: var(--brand); background: #fffaf5; }
   .side-item.active { color: var(--brand); background: var(--brand-plain-bg); font-weight: 600; }
-  .side-tag { font-size: 11px; color: var(--brand); background: #ffeed9; padding: 1px 6px; border-radius: 3px; font-weight: 500; }
+  .side-item.future { color: var(--text-sub); }
+  .side-tag { font-size: 11px; color: var(--brand); background: #ffeed9; padding: 1px 6px; border-radius: 3px; font-weight: 500; flex-shrink: 0; }
+  .side-tag.future { color: #64748b; background: #f1f5f9; }
 
   .main-wrap { margin-left: 224px; padding-top: 64px; min-height: 100vh; }
 
@@ -184,6 +190,16 @@
   .kpi-sub { font-size: 12px; color: var(--text-sub); }
   .kpi-q { display: inline-flex; width: 15px; height: 15px; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 11px; align-items: center; justify-content: center; cursor: help; }
 
+  .roadmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
+  .roadmap-card { border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; background: #fff; }
+  .roadmap-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
+  .roadmap-card ul { padding-left: 18px; font-size: 13px; color: var(--text-sub); line-height: 1.7; }
+  .sync-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 14px; margin-bottom: 12px; background: #f0f7ff; border: 1px solid #cce3ff;
+    border-radius: 4px; font-size: 12.5px; color: #1e40af;
+  }
+
   .modal-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 60; display: none; align-items: center; justify-content: center; }
   .modal-mask.open { display: flex; }
   .modal-box { width: 620px; max-width: 94vw; background: #fff; border-radius: 6px; overflow: hidden; }
@@ -203,57 +219,89 @@
 <header class="topbar">
   <div class="topbar-brand">
     <div class="logo-mark">柚</div>
-    <div class="logo-text">晓柚 CRM · 运营中心</div>
+    <div class="logo-text">晓柚 ROS · 运营中心</div>
   </div>
   <nav class="topbar-mid">
-    <span class="top-nav-item">首页</span>
-    <span class="top-nav-item">会员</span>
-    <span class="top-nav-item">商品</span>
-    <span class="top-nav-item active">营销 / AI 穿衣</span>
-    <span class="top-nav-item">微商城</span>
-    <span class="top-nav-item">数据</span>
+    <span class="top-nav-item" onclick="showToast('首页概览')">首页</span>
+    <span class="top-nav-item" onclick="showToast('营销频道（含营销画布 2.0，后续接收 AI 穿搭触发事件与素材）')">营销</span>
+    <span class="top-nav-item active">商城</span>
+    <span class="top-nav-item" onclick="showToast('订单频道')">订单</span>
+    <span class="top-nav-item" onclick="showToast('会员频道（含会员旅程 2.0 与会员标签，同步试穿权益与风格偏好）')">会员</span>
+    <span class="top-nav-item" onclick="showToast('导购频道（含销售线索池与业绩管理，统一承接 1.1 高意向线索与 3B 到店预约）')">导购</span>
+    <span class="top-nav-item" onclick="showToast('数据频道')">数据</span>
+    <span class="top-nav-item" onclick="showToast('分账频道')">分账</span>
+    <span class="top-nav-item" onclick="showToast('财务频道')">财务</span>
+    <span class="top-nav-item" onclick="showToast('设置频道')">设置</span>
   </nav>
   <div class="topbar-right">
-    <a class="proto-link" href="./prototype-member.html">切换：会员端小程序原型 ↗</a>
-    <a class="proto-link" href="./prd-phase1.html">一期 PRD v4.0 ↗</a>
+    <a class="proto-link" href="./prototype-member.html">小程序原型 ↗</a>
+    <a class="proto-link" href="./prd-phase1.html">PRD v4.0 ↗</a>
     <span>华东时尚运营中心</span>
   </div>
 </header>
 
 <aside class="sidebar">
   <div class="side-group">
-    <div class="side-group-title">自动化营销</div>
-    <div class="side-item">营销画布 2.0</div>
-    <div class="side-item">会员旅程 2.0</div>
-    <div class="side-item">搭配宝活动</div>
+    <div class="side-group-title">商品管理</div>
+    <div class="side-mini-grid">
+      <div class="side-mini-item" onclick="showToast('商品列表（含商品波段；编辑页轻嵌入 AI 试穿准入状态）')">商品列表</div>
+      <div class="side-mini-item" onclick="showToast('规格属性')">规格属性</div>
+      <div class="side-mini-item" onclick="showToast('商品分组')">商品分组</div>
+      <div class="side-mini-item" onclick="showToast('商品标签')">商品标签</div>
+    </div>
   </div>
   <div class="side-group">
-    <div class="side-group-title">AI 穿衣（1.0 / 1.1）</div>
+    <div class="side-group-title">个性装修</div>
+    <div class="side-mini-grid">
+      <div class="side-mini-item" onclick="showToast('小程序装修（后续新增 AI 穿搭入口卡 / 造型师推荐组件）')">小程序装修</div>
+      <div class="side-mini-item" onclick="showToast('微页面')">微页面</div>
+      <div class="side-mini-item" onclick="showToast('种草管理')">种草管理</div>
+      <div class="side-mini-item" onclick="showToast('素材管理')">素材管理</div>
+    </div>
+  </div>
+  <div class="side-group">
+    <div class="side-group-title">商城设置</div>
+    <div class="side-mini-grid">
+      <div class="side-mini-item" onclick="showToast('基础设置')">基础设置</div>
+      <div class="side-mini-item" onclick="showToast('服务保障')">服务保障</div>
+    </div>
+  </div>
+  <div class="side-group">
+    <div class="side-group-title">
+      <span>AI 穿搭</span>
+      <span style="font-size:11px;color:var(--brand);font-weight:500;">主阵地</span>
+    </div>
     <div class="side-item active" data-page="models">
-      <span>平台 AI 模特管理</span>
+      <span>模特与形象库</span>
       <span class="side-tag">1.0</span>
     </div>
     <div class="side-item" data-page="quota">
-      <span>免费额度与实验配置</span>
+      <span>额度与商业化</span>
       <span class="side-tag">1.0/1.1</span>
     </div>
     <div class="side-item" data-page="analytics">
-      <span>Beta/对照看板与线索</span>
-      <span class="side-tag">1.1</span>
+      <span>效果与对照看板</span>
+      <span class="side-tag">1.0/1.1</span>
     </div>
-  </div>
-  <div class="side-group">
-    <div class="side-group-title">规范声明</div>
-    <div style="padding:4px 10px;font-size:12px;color:#6b7280;line-height:1.6;">
-      严格遵循《晓柚 CRM 页面设计规范》（64/224/48 骨架、#fd9026 品牌橙、32px 控件、TablePlus 表格）。
+    <div class="side-item future" data-page="outfit2a">
+      <span>组套与商品治理</span>
+      <span class="side-tag future">2A</span>
+    </div>
+    <div class="side-item future" data-page="wardrobe3a">
+      <span>衣橱与穿搭内容</span>
+      <span class="side-tag future">3A/4期</span>
+    </div>
+    <div class="side-item future" data-page="stylist3b">
+      <span>真人造型师档案</span>
+      <span class="side-tag future">3B</span>
     </div>
   </div>
 </aside>
 
 <div class="main-wrap">
   <div class="breadcrumb">
-    <div>营销 / AI 穿衣 / <strong id="crumbTitle">平台 AI 模特管理</strong></div>
-    <div style="font-size:12px;color:#6b7280;">1.0：同运营中心单品 AI 试穿 + 免费额度试点 · 1.1：Beta/随机对照验证 + 导购触达 + 商业化实验</div>
+    <div>商城 / AI 穿搭 / <strong id="crumbTitle">模特与形象库（1.0）</strong></div>
+    <div style="font-size:12px;color:#6b7280;">主阵地放商城（最多 6 菜单） · 线索/预约回流「导购」 · 标签回流「会员」 · 触达回流「营销画布」</div>
   </div>
 
   <div class="router-view-inner">
@@ -505,9 +553,13 @@
             </table>
           </div>
 
-          <!-- 高意向试穿未购线索（1.1 导购确认后触达） -->
+          <!-- 高意向试穿未购线索摘要（1.1，统一回流「导购 → 销售线索」） -->
           <div>
-            <div class="sec-title" style="margin-bottom:10px;">1.1 高意向试穿未购线索（严禁自动群发，须导购确认后触达）</div>
+            <div class="sec-title" style="margin-bottom:10px;">1.1 高意向线索摘要（回流「导购 → 销售线索」，须导购确认触达）</div>
+            <div class="sync-banner">
+              <span><strong>不重复造线索池：</strong>此处仅看近 24h 高意向摘要，明细已按来源 <code>AI 试穿高意向</code> 自动写入「导购 → 客户运营 → 销售线索」。</span>
+              <button class="btn btn-plain" style="height:26px;padding:0 10px;font-size:12px;flex-shrink:0;" onclick="showToast('已跳转：导购 → 客户运营 → 销售线索（筛选：来源=AI 试穿高意向）')">去销售线索池 ↗</button>
+            </div>
             <table class="crm-table">
               <thead>
                 <tr>
@@ -538,6 +590,99 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 终局规划预览页 4：组套与商品治理（二期 2A） ==================== -->
+    <section id="page-outfit2a" class="page-view">
+      <div class="view-block">
+        <div class="info-bar">
+          <div><strong>二期 2A 规划模块（1.0/1.1 验证通过后点亮）：</strong>组套先行，天气先作为组套筛选条件；每日早间主动推送助手单独立项，防止批量预生成空烧算力。</div>
+          <span class="side-tag future">2A 规划中</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <h4>1. 商品材质与尺码治理看板（借鉴 Zalando）</h4>
+            <ul>
+              <li>自动扫描本运营中心在架商品，定位缺失材质、厚薄、版型、品类槽位的款号。</li>
+              <li>与「商城 → 商品管理 → 商品列表」联动，一键跳商品编辑页补齐结构化字段。</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <h4>2. 多模态整套组套规则与可购买性门禁</h4>
+            <ul>
+              <li>融合购买历史、季节趋势、场合、预算与天气（定位 → 弹窗询问 → 归属店铺兜底），输出「服装 + 鞋 + 配饰」整套 Look。</li>
+              <li><strong>P0 验收硬门槛：</strong>明确预算口径（原价/券后/运费）、有尺码验现货、无尺码标待确认、严禁默默超预算与推荐售罄款。</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <h4>3. 造型师小样本美学评审（暂不做复杂量化算法）</h4>
+            <ul>
+              <li>按波段/场合抽取小样本整套方案，交品牌真人造型师打分纠偏，快速拉齐组套品味。</li>
+              <li>同步承接从一期延后的悬浮试衣篮与多件叠穿能力。</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <h4>4. 跨频道协同边界</h4>
+            <ul>
+              <li>风格、色系、预算偏好自动回写「会员 → 会员管理 → 会员标签」，反哺会员旅程 2.0。</li>
+              <li>降温/换季推荐事件与穿搭卡素材开放给「营销 → 营销活动 → 营销画布」统一编排触达。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 终局规划预览页 5：衣橱与穿搭内容（三期 3A / 四期） ==================== -->
+    <section id="page-wardrobe3a" class="page-view">
+      <div class="view-block">
+        <div class="info-bar">
+          <div><strong>三期 3A &amp; 四期规划模块（与 3B 解耦推进）：</strong>支持用户上传自有衣物跨源混搭，并为四期多端/外部 AI 分发沉淀结构化套装资产。</div>
+          <span class="side-tag future">3A / 4期 规划中</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <h4>1. 用户自有衣橱上传与混搭规则（3A）</h4>
+            <ul>
+              <li>会员拍照/相册上传外部自有衣物，自动抠图白底化与属性打标入柜。</li>
+              <li>支持「本运营中心商城新品 + 用户自有衣物」多模态混搭组套。</li>
+              <li><strong>经营红线：</strong>个人衣物跨源 ≠ 放开其他运营中心商品售卖权益，成交严格守住当前运营中心边界。</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <h4>2. 结构化套装目录与内容分发（4期）</h4>
+            <ul>
+              <li>沉淀结构化的「完整套装商品目录 + 穿搭图/短视频 + 风格指南」。</li>
+              <li>外部 AI 导购货架「提及率」仅作过程指标，观望 UCP 协议，不押单一入口（Kiko 暂不并入）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 终局规划预览页 6：真人造型师档案（三期 3B） ==================== -->
+    <section id="page-stylist3b" class="page-view">
+      <div class="view-block">
+        <div class="info-bar">
+          <div><strong>三期 3B 规划模块（借鉴 Omoda 机制，与 3A 互不捆绑）：</strong>将门店金牌导购品味资产化，形成「线上选品味 → 预约同一位真人到店接待」O2O 闭环。</div>
+          <span class="side-tag future">3B 规划中</span>
+        </div>
+        <div class="roadmap-grid">
+          <div class="roadmap-card">
+            <h4>1. 门店造型师入驻与品味档案（本页配置）</h4>
+            <ul>
+              <li>维护真人造型师人设、擅长风格、品牌偏好与推荐样板套装，用于指导线上多模态组套。</li>
+              <li>配置会员端「四问匹配造型师」「风格测验」与「切换 / 我的造型师」交互规则。</li>
+            </ul>
+          </div>
+          <div class="roadmap-card">
+            <h4>2. 前置条件与跨频道回流「导购」（严守职责分离）</h4>
+            <ul>
+              <li><strong>上线前置条件：</strong>必须先明确造型师署名、线上/到店成交归属与提成激励规则。</li>
+              <li>到店预约核销与接待任务回流「导购 → 导购工具」；业绩归属与提成结算回流「导购 → 业绩管理」，不在商城重复建业绩系统。</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -634,7 +779,14 @@
     clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  const pageTitles = { models: '平台 AI 模特管理（1.0）', quota: '免费额度与实验配置（1.0 / 1.1）', analytics: 'Beta/随机对照看板与导购线索（1.1）' };
+  const pageTitles = {
+    models: '模特与形象库（1.0）',
+    quota: '额度与商业化（1.0 / 1.1）',
+    analytics: '效果与对照看板（1.0 / 1.1）',
+    outfit2a: '组套与商品治理（二期 2A 规划）',
+    wardrobe3a: '衣橱与穿搭内容（三期 3A / 四期规划）',
+    stylist3b: '真人造型师档案（三期 3B 规划）'
+  };
   document.querySelectorAll('.side-item[data-page]').forEach(item => {
     item.addEventListener('click', () => {
       const p = item.dataset.page;
