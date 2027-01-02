@@ -3,182 +3,240 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>晓柚 CRM — AI 穿衣一期运营后台原型（v4.0 · 遵循晓柚页面设计规范）</title>
+<title>晓柚 ROS — 商城 / AI 穿搭 运营中心后台原型（v4.0）</title>
 <style>
   :root {
+    --topbar-bg: #22252a;
     --brand: #fd9026;
     --brand-hover: #e87e16;
-    --brand-plain-bg: #fff7ef;
-    --brand-plain-border: #fd9026;
+    --brand-soft: #fff5eb;
+    --brand-border: #ffd8b0;
+    --peach-bg: #fff6ef;
+    --peach-border: #ffe2cc;
     --link: #1677ff;
     --danger: #f5222d;
     --success: #07b32f;
     --page-bg: #f5f8fa;
     --surface: #ffffff;
-    --border: #e5e7eb;
+    --border: #ebeef5;
+    --ctrl-border: #dcdfe6;
     --th-bg: #fafafa;
-    --text: #1f2937;
-    --text-sub: #6b7280;
-    --text-muted: #9ca3af;
+    --text: #303133;
+    --text-sub: #606266;
+    --text-muted: #909399;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    font-size: 14px; color: var(--text); background: var(--page-bg); line-height: 1.5;
+    font-size: 13px; color: var(--text); background: var(--page-bg); line-height: 1.5;
   }
-  button, input, select { font-family: inherit; font-size: 14px; }
+  button, input, select { font-family: inherit; font-size: 13px; }
   button { cursor: pointer; }
 
-  /* 64px 顶栏 */
+  /* ==================== 顶栏（1:1 复刻晓柚 ROS 深色顶栏） ==================== */
   .topbar {
-    position: fixed; top: 0; left: 0; right: 0; height: 64px; z-index: 30;
-    background: #fff; border-bottom: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; padding: 0 24px 0 0;
+    position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 30;
+    background: var(--topbar-bg); color: #fff;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 20px 0 18px;
   }
-  .topbar-brand {
-    width: 224px; height: 64px; display: flex; align-items: center; gap: 10px;
-    padding: 0 20px; border-right: 1px solid var(--border); flex-shrink: 0;
+  .topbar-left { display: flex; align-items: center; gap: 36px; min-width: 0; }
+  .brand-wrap { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .brand-name { font-size: 17px; font-weight: 700; letter-spacing: .5px; color: #fff; }
+  .mainnav { display: flex; align-items: center; gap: 26px; overflow-x: auto; white-space: nowrap; }
+  .top-nav-item {
+    color: rgba(255,255,255,.68); font-size: 13.5px; cursor: pointer;
+    padding: 15px 2px; transition: color .15s;
   }
-  .logo-mark {
-    width: 32px; height: 32px; border-radius: 6px; background: var(--brand); color: #fff;
-    font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 15px;
+  .top-nav-item:hover { color: #fff; }
+  .top-nav-item.active { color: #fff; font-weight: 600; }
+
+  .topbar-right { display: flex; align-items: center; gap: 16px; font-size: 12.5px; color: rgba(255,255,255,.82); flex-shrink: 0; }
+  .top-tool { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; position: relative; }
+  .top-tool:hover { color: #fff; }
+  .msg-badge {
+    position: absolute; top: -6px; right: -10px; min-width: 16px; height: 16px; line-height: 16px;
+    text-align: center; border-radius: 99px; background: #f5222d; color: #fff; font-size: 10px; font-weight: 700; padding: 0 4px;
   }
-  .logo-text { font-size: 15px; font-weight: 600; }
-  .topbar-mid { flex: 1; display: flex; align-items: center; gap: 20px; padding-left: 20px; overflow-x: auto; white-space: nowrap; }
-  .top-nav-item { color: var(--text-sub); font-size: 14px; padding: 20px 0; border-bottom: 2px solid transparent; cursor: pointer; }
-  .top-nav-item:hover { color: var(--brand); }
-  .top-nav-item.active { color: var(--brand); font-weight: 600; border-bottom-color: var(--brand); }
-  .topbar-right { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-sub); flex-shrink: 0; }
-  .proto-link {
-    color: var(--link); text-decoration: none; font-size: 12.5px;
-    padding: 4px 9px; border: 1px solid #d9e8ff; background: #f0f7ff; border-radius: 4px;
+  .user-pill { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; margin-left: 4px; }
+  .user-avatar {
+    width: 24px; height: 24px; border-radius: 50%; background: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
   }
 
-  /* 224px 侧栏 */
+  /* ==================== 左侧栏（1:1 复刻真实「商城」5 分组双列网格） ==================== */
   .sidebar {
-    position: fixed; top: 64px; left: 0; bottom: 0; width: 224px;
-    background: #fff; border-right: 1px solid var(--border); padding: 14px 0; overflow-y: auto; z-index: 20;
+    position: fixed; top: 52px; left: 0; bottom: 0; width: 196px;
+    background: #fff; border-right: 1px solid #eceef2; padding: 14px 12px 24px; overflow-y: auto; z-index: 20;
   }
-  .side-group { padding: 0 14px 12px; margin-bottom: 12px; border-bottom: 1px solid #f0f2f5; }
-  .side-group:last-child { border-bottom: none; }
-  .side-group-title { font-size: 12px; font-weight: 600; color: var(--text-muted); padding: 4px 8px 6px; display: flex; align-items: center; justify-content: space-between; }
-  .side-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
-  .side-mini-item { padding: 5px 8px; border-radius: 4px; font-size: 12.5px; color: var(--text-sub); cursor: pointer; }
-  .side-mini-item:hover { color: var(--brand); background: #fffaf5; }
-  .side-item {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 10px; border-radius: 4px; color: var(--text); font-size: 13.5px; cursor: pointer; margin-bottom: 2px;
+  .side-group { padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #f2f4f7; }
+  .side-group:last-child { border-bottom: none; margin-bottom: 0; }
+  .side-group-hd {
+    display: flex; align-items: center; gap: 6px; padding: 2px 4px 8px;
+    font-size: 12.5px; color: var(--text-muted); font-weight: 500;
   }
-  .side-item:hover { color: var(--brand); background: #fffaf5; }
-  .side-item.active { color: var(--brand); background: var(--brand-plain-bg); font-weight: 600; }
-  .side-item.future { color: var(--text-sub); }
-  .side-tag { font-size: 11px; color: var(--brand); background: #ffeed9; padding: 1px 6px; border-radius: 3px; font-weight: 500; flex-shrink: 0; }
-  .side-tag.future { color: #64748b; background: #f1f5f9; }
-
-  .main-wrap { margin-left: 224px; padding-top: 64px; min-height: 100vh; }
-
-  /* 48px 面包屑 */
-  .breadcrumb {
-    height: 48px; background: #fff; border-bottom: 1px solid var(--border);
-    padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; color: var(--text-sub);
+  .side-group-hd svg { flex-shrink: 0; color: #b4b9c2; }
+  .side-group-hd.ai-hd { color: var(--text); font-weight: 600; }
+  .side-group-hd.ai-hd svg { color: var(--brand); }
+  .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
+  .nav-cell {
+    padding: 5px 4px; font-size: 12.5px; color: var(--text-sub); cursor: pointer;
+    border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .breadcrumb strong { color: var(--text); font-weight: 600; }
+  .nav-cell:hover { color: var(--brand); }
+  .nav-cell.active { color: var(--brand); font-weight: 600; }
+  .nav-cell.future { color: #8c939d; }
+  .stage-sup { font-size: 10px; color: #9ca3af; margin-left: 2px; font-weight: 400; }
+  .nav-cell.active .stage-sup { color: var(--brand); }
 
-  .router-view-inner { padding: 16px; }
-  .view-block { background: var(--surface); padding: 16px; border-radius: 4px; }
+  /* ==================== 主内容骨架 ==================== */
+  .main-wrap { margin-left: 196px; padding-top: 52px; min-height: 100vh; }
 
-  .toolbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 16px;
+  /* 顶部页面标题条（复刻 `商品列表 ?`） */
+  .page-header {
+    height: 44px; background: #fff; border-bottom: 1px solid #eef0f4;
+    padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
   }
-  .filter-group { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .action-group { display: flex; align-items: center; gap: 10px; }
+  .page-title-row { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .help-q {
+    display: inline-flex; width: 15px; height: 15px; border-radius: 50%;
+    background: #c0c4cc; color: #fff; font-size: 11px; align-items: center; justify-content: center; cursor: help;
+  }
+  .header-links { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--text-muted); }
+  .proto-link {
+    color: var(--link); text-decoration: none; font-size: 12px;
+    padding: 2px 8px; border: 1px solid #d9e8ff; background: #f0f7ff; border-radius: 3px;
+  }
+
+  .router-view-inner { padding: 14px 16px 20px; }
+  .view-block { background: var(--surface); padding: 16px 18px; border-radius: 4px; border: 1px solid #eef0f4; }
+
+  /* ==================== 筛选条 & 操作栏（复刻截图按钮与间距） ==================== */
+  .filter-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
+    padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid #f2f4f7;
+  }
+  .filter-field { display: inline-flex; align-items: center; gap: 8px; }
+  .filter-label { font-size: 13px; color: var(--text-sub); white-space: nowrap; }
 
   .crm-input, .crm-select {
-    height: 32px; padding: 0 10px; border: 1px solid #d9d9d9; border-radius: 4px;
+    height: 32px; padding: 0 10px; border: 1px solid var(--ctrl-border); border-radius: 4px;
     background: #fff; color: var(--text); font-size: 13px; outline: none;
   }
   .crm-input:focus, .crm-select:focus { border-color: var(--brand); }
-  .crm-input-w { width: 220px; }
-  .crm-select { min-width: 118px; }
+  .crm-input-w { width: 200px; }
+  .crm-select { min-width: 132px; }
+
+  .action-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .action-left, .action-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 
   .btn {
-    height: 32px; padding: 0 14px; border-radius: 4px; font-size: 13px; font-weight: 500;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid transparent;
+    height: 32px; padding: 0 15px; border-radius: 4px; font-size: 13px; font-weight: 500;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid transparent;
   }
   .btn-solid { background: var(--brand); color: #fff; border-color: var(--brand); }
   .btn-solid:hover { background: var(--brand-hover); }
-  .btn-plain { background: var(--brand-plain-bg); color: var(--brand); border-color: var(--brand-plain-border); }
-  .btn-plain:hover { background: #ffeed9; }
-  .btn-default { background: #fff; color: var(--text); border-color: #d9d9d9; }
+  .btn-plain { background: var(--brand-soft); color: var(--brand); border-color: var(--brand-border); }
+  .btn-plain:hover { background: #ffead6; }
+  .btn-default { background: #fff; color: var(--text-sub); border-color: var(--ctrl-border); }
   .btn-default:hover { color: var(--brand); border-color: var(--brand); }
 
-  .link-btn { background: none; border: none; padding: 0 4px; font-size: 13px; color: var(--link); }
-  .link-btn:hover { text-decoration: underline; }
-  .link-btn.warn { color: var(--brand); }
-  .link-btn.danger { color: var(--danger); }
-  .link-btn:disabled { color: #cbd5e1; cursor: not-allowed; text-decoration: none; }
-
-  .info-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 10px 14px; margin-bottom: 16px;
-    background: #fffaf3; border: 1px solid #ffe0b8; border-radius: 4px; font-size: 13px;
+  /* 淡桃色提示条（复刻 `已选择 0 条 数据`） */
+  .peach-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 9px 14px; margin-bottom: 14px;
+    background: var(--peach-bg); border: 1px solid var(--peach-border); border-radius: 4px;
+    font-size: 13px; color: var(--text-sub);
   }
+  .peach-bar strong { color: var(--text); }
 
+  /* 橙色下划线状态 Tab（复刻 `全部 (1329) | 上架中 (1259) | 下架中 (70)`） */
+  .status-tabs {
+    display: flex; align-items: center; gap: 28px;
+    border-bottom: 1px solid #ebeef5; margin-bottom: 12px;
+  }
+  .st-tab {
+    background: none; border: none; padding: 8px 2px 10px; font-size: 13.5px; color: var(--text-sub);
+    border-bottom: 2px solid transparent; margin-bottom: -1px; font-weight: 500;
+  }
+  .st-tab:hover { color: var(--brand); }
+  .st-tab.active { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+  /* 表格（复刻真实商城表格清爽视觉） */
   .crm-table-wrap { width: 100%; overflow-x: auto; }
-  table.crm-table { width: 100%; border-collapse: collapse; border: 1px solid var(--border); font-size: 13px; }
+  table.crm-table { width: 100%; border-collapse: collapse; font-size: 13px; border: 1px solid var(--border); }
   table.crm-table thead th {
     background: var(--th-bg); color: var(--text); font-weight: 600;
-    height: 49px; padding: 8px 12px; text-align: left; border: 1px solid var(--border); white-space: nowrap;
+    height: 44px; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap;
   }
-  table.crm-table tbody td { padding: 10px 12px; border: 1px solid var(--border); vertical-align: middle; }
+  table.crm-table tbody td {
+    padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; color: var(--text);
+  }
   table.crm-table tbody tr:hover td { background: #fffcf8; }
 
+  .op-links { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .op-sep { color: #dcdfe6; font-size: 12px; }
+  .link-btn { background: none; border: none; padding: 0; font-size: 13px; color: var(--link); }
+  .link-btn:hover { text-decoration: underline; }
+  .link-btn.danger { color: var(--danger); }
+  .link-btn:disabled { color: #c0c4cc; cursor: not-allowed; text-decoration: none; }
+
+  /* 分页栏（复刻 `共 X 条 < 1 > 20条/页 前往 [1] 页`） */
   .pagination-bar {
     min-height: 48px; display: flex; align-items: center; justify-content: flex-end;
-    gap: 10px; padding-top: 12px; font-size: 13px; color: var(--text-sub);
+    gap: 8px; padding-top: 14px; font-size: 13px; color: var(--text-sub);
   }
-  .page-num { min-width: 28px; height: 28px; border: 1px solid #d9d9d9; border-radius: 4px; background: #fff; font-size: 12px; }
-  .page-num.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .page-btn {
+    min-width: 28px; height: 28px; border: 1px solid var(--ctrl-border); border-radius: 3px;
+    background: #fff; color: var(--text-sub); font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .page-btn.active { background: var(--brand); color: #fff; border-color: var(--brand); font-weight: 600; }
 
   .status-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-  .status-dot i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+  .status-dot i { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
   .dot-on i { background: var(--success); }
   .dot-off i { background: #9ca3af; }
 
   .badge-pref {
     display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px;
-    background: var(--brand-plain-bg); color: var(--brand); border: 1px solid #ffd2a1; margin-left: 6px; font-weight: 600;
+    background: var(--brand-soft); color: var(--brand); border: 1px solid var(--brand-border); margin-left: 6px; font-weight: 600;
   }
-  .badge-src { display: inline-block; font-size: 12px; padding: 2px 7px; border-radius: 3px; background: #f0f7ff; color: var(--link); }
-  .badge-src.local { background: #f3f4f6; color: #4b5563; }
+  .badge-src { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 3px; background: #ecf5ff; color: var(--link); }
+  .badge-src.local { background: #f4f4f5; color: #606266; }
   .badge-vip { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 3px; background: #fff3e0; color: #c25e00; border: 1px solid #ffcc80; margin-left: 4px; }
-  .tag-chip { display: inline-block; font-size: 12px; padding: 1px 6px; border-radius: 3px; background: #f5f7fa; color: #4b5563; border: 1px solid #e5e7eb; margin: 2px 4px 2px 0; }
-  .model-thumb { width: 44px; height: 58px; border-radius: 4px; border: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #fff; }
+  .tag-chip { display: inline-block; font-size: 12px; padding: 1px 6px; border-radius: 3px; background: #f5f7fa; color: #606266; border: 1px solid #e4e7ed; margin: 2px 4px 2px 0; }
+  .model-thumb {
+    width: 46px; height: 60px; border-radius: 4px; border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: #fff; flex-shrink: 0;
+  }
+  .model-cell { display: flex; align-items: center; gap: 10px; }
 
+  /* 表单与配置区块 */
   .sec-block { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #f0f2f5; }
   .sec-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-  .sec-title { font-size: 15px; font-weight: 600; margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--brand); }
+  .sec-title { font-size: 14.5px; font-weight: 600; margin-bottom: 14px; padding-left: 9px; border-left: 3px solid var(--brand); }
   .form-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-  .form-label { width: 175px; text-align: right; font-size: 13px; padding-top: 6px; flex-shrink: 0; }
+  .form-label { width: 168px; text-align: right; font-size: 13px; color: var(--text-sub); padding-top: 6px; flex-shrink: 0; }
   .form-label .req { color: var(--danger); margin-right: 3px; }
   .form-ctrl { flex: 1; }
-  .form-hint { font-size: 12px; color: var(--text-sub); margin-top: 4px; }
 
   .switch { position: relative; display: inline-block; width: 40px; height: 22px; vertical-align: middle; }
   .switch input { opacity: 0; width: 0; height: 0; }
-  .slider { position: absolute; cursor: pointer; inset: 0; background: #cbd5e1; border-radius: 22px; transition: .2s; }
+  .slider { position: absolute; cursor: pointer; inset: 0; background: #dcdfe6; border-radius: 22px; transition: .2s; }
   .slider:before { content: ""; position: absolute; height: 18px; width: 18px; left: 2px; bottom: 2px; background: #fff; border-radius: 50%; transition: .2s; }
   .switch input:checked + .slider { background: var(--brand); }
   .switch input:checked + .slider:before { transform: translateX(18px); }
 
   .submit-bar {
-    margin-top: 16px; background: #fff; padding: 16px; height: 64px;
-    display: flex; align-items: center; justify-content: flex-start; gap: 10px; border-radius: 4px;
+    margin-top: 14px; background: #fff; padding: 16px 18px; height: 64px;
+    display: flex; align-items: center; justify-content: flex-start; gap: 10px;
+    border-radius: 4px; border: 1px solid #eef0f4;
   }
 
-  .config-split { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+  .config-split { display: grid; grid-template-columns: 1fr 330px; gap: 20px; align-items: start; }
   .mp-preview-box { border: 1px solid var(--border); border-radius: 6px; background: #f8fafc; padding: 14px; }
   .mp-preview-title { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; font-weight: 600; }
   .mp-modal-sim { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; }
@@ -186,29 +244,29 @@
   .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
   .kpi-card { border: 1px solid var(--border); border-radius: 4px; padding: 14px; background: #fff; }
   .kpi-name { font-size: 12.5px; color: var(--text-sub); display: flex; align-items: center; gap: 5px; }
-  .kpi-val { font-size: 22px; font-weight: 700; margin: 6px 0 4px; }
-  .kpi-sub { font-size: 12px; color: var(--text-sub); }
-  .kpi-q { display: inline-flex; width: 15px; height: 15px; border-radius: 50%; background: #f1f5f9; color: #64748b; font-size: 11px; align-items: center; justify-content: center; cursor: help; }
+  .kpi-val { font-size: 21px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi-sub { font-size: 12px; color: var(--text-muted); }
+
+  .sync-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 9px 12px; margin-bottom: 12px; background: #ecf5ff; border: 1px solid #c6e2ff;
+    border-radius: 4px; font-size: 12.5px; color: #1e40af;
+  }
 
   .roadmap-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 12px; }
   .roadmap-card { border: 1px solid var(--border); border-radius: 4px; padding: 14px 16px; background: #fff; }
   .roadmap-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--text); }
   .roadmap-card ul { padding-left: 18px; font-size: 13px; color: var(--text-sub); line-height: 1.7; }
-  .sync-banner {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 14px; margin-bottom: 12px; background: #f0f7ff; border: 1px solid #cce3ff;
-    border-radius: 4px; font-size: 12.5px; color: #1e40af;
-  }
 
   .modal-mask { position: fixed; inset: 0; background: rgba(15, 23, 42, .45); z-index: 60; display: none; align-items: center; justify-content: center; }
   .modal-mask.open { display: flex; }
   .modal-box { width: 620px; max-width: 94vw; background: #fff; border-radius: 6px; overflow: hidden; }
   .modal-hd { height: 50px; padding: 0 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; }
-  .modal-close { background: none; border: none; font-size: 20px; color: var(--text-sub); }
+  .modal-close { background: none; border: none; font-size: 20px; color: var(--text-muted); }
   .modal-bd { padding: 20px 24px; max-height: 70vh; overflow-y: auto; }
   .modal-ft { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
 
-  .toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); background: #1f2937; color: #fff; padding: 9px 18px; border-radius: 4px; font-size: 13px; z-index: 90; display: none; }
+  .toast { position: fixed; top: 66px; left: 50%; transform: translateX(-50%); background: rgba(34,37,42,.92); color: #fff; padding: 9px 18px; border-radius: 4px; font-size: 13px; z-index: 90; display: none; }
   .toast.show { display: block; }
   .page-view { display: none; }
   .page-view.active { display: block; }
@@ -216,200 +274,268 @@
 </head>
 <body>
 
+<!-- ==================== 顶栏（复刻晓柚 ROS 真实深色顶栏） ==================== -->
 <header class="topbar">
-  <div class="topbar-brand">
-    <div class="logo-mark">柚</div>
-    <div class="logo-text">晓柚 ROS · 运营中心</div>
+  <div class="topbar-left">
+    <div class="brand-wrap">
+      <svg width="24" height="24" viewBox="0 0 32 32">
+        <defs><linearGradient id="xrosG" x1="6" y1="5" x2="26" y2="27" gradientUnits="userSpaceOnUse"><stop offset=".06" stop-color="#F7CE22"/><stop offset=".5" stop-color="#F79A20"/><stop offset="1" stop-color="#EE6A1C"/></linearGradient></defs>
+        <path d="M26.1 15.8A11.2 11.2 0 1 1 19.9 6.9" fill="none" stroke="url(#xrosG)" stroke-width="4.2" stroke-linecap="round"/>
+        <path d="M19.8 7.2C20 4.4 21.9 2.6 24.7 2.7C24.7 5.6 22.8 7.4 19.8 7.2Z" fill="#46B94E"/>
+      </svg>
+      <span class="brand-name">晓柚ROS</span>
+    </div>
+    <nav class="mainnav">
+      <span class="top-nav-item" onclick="showToast('首页概览')">首页</span>
+      <span class="top-nav-item" onclick="showToast('营销频道（含营销画布 2.0，后续接收 AI 穿搭触发事件与穿搭卡素材）')">营销</span>
+      <span class="top-nav-item active">商城</span>
+      <span class="top-nav-item" onclick="showToast('订单频道')">订单</span>
+      <span class="top-nav-item" onclick="showToast('会员频道（含会员旅程 2.0 与会员标签，同步试穿权益与风格偏好）')">会员</span>
+      <span class="top-nav-item" onclick="showToast('导购频道（含销售线索与业绩管理，统一承接 1.1 高意向线索与 3B 到店预约）')">导购</span>
+      <span class="top-nav-item" onclick="showToast('数据频道')">数据</span>
+      <span class="top-nav-item" onclick="showToast('分账频道')">分账</span>
+      <span class="top-nav-item" onclick="showToast('财务频道')">财务</span>
+      <span class="top-nav-item" onclick="showToast('设置频道')">设置</span>
+    </nav>
   </div>
-  <nav class="topbar-mid">
-    <span class="top-nav-item" onclick="showToast('首页概览')">首页</span>
-    <span class="top-nav-item" onclick="showToast('营销频道（含营销画布 2.0，后续接收 AI 穿搭触发事件与素材）')">营销</span>
-    <span class="top-nav-item active">商城</span>
-    <span class="top-nav-item" onclick="showToast('订单频道')">订单</span>
-    <span class="top-nav-item" onclick="showToast('会员频道（含会员旅程 2.0 与会员标签，同步试穿权益与风格偏好）')">会员</span>
-    <span class="top-nav-item" onclick="showToast('导购频道（含销售线索池与业绩管理，统一承接 1.1 高意向线索与 3B 到店预约）')">导购</span>
-    <span class="top-nav-item" onclick="showToast('数据频道')">数据</span>
-    <span class="top-nav-item" onclick="showToast('分账频道')">分账</span>
-    <span class="top-nav-item" onclick="showToast('财务频道')">财务</span>
-    <span class="top-nav-item" onclick="showToast('设置频道')">设置</span>
-  </nav>
   <div class="topbar-right">
-    <a class="proto-link" href="./prototype-member.html">小程序原型 ↗</a>
-    <a class="proto-link" href="./prd-phase1.html">PRD v4.0 ↗</a>
-    <span>华东时尚运营中心</span>
+    <span class="top-tool" onclick="showToast('帮助中心')">帮助中心</span>
+    <span class="top-tool" onclick="showToast('消息中心（1 条未读）')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      消息中心<span class="msg-badge">1</span>
+    </span>
+    <span class="user-pill" onclick="showToast('当前运营中心：捷釉信息')">
+      <span class="user-avatar">
+        <svg width="16" height="16" viewBox="0 0 32 32"><path d="M25 16A10 10 0 1 1 19 7" fill="none" stroke="#FD9026" stroke-width="4.2" stroke-linecap="round"/><path d="M19 7.2C19.2 4.6 21 3 23.6 3.1C23.6 5.7 21.8 7.4 19 7.2Z" fill="#46B94E"/></svg>
+      </span>
+      <span>超级管理员，捷釉信息 ⌄</span>
+    </span>
   </div>
 </header>
 
+<!-- ==================== 左侧栏（1:1 对照截图：原有 4 分组 + 新增第 5 分组 AI 穿搭） ==================== -->
 <aside class="sidebar">
   <div class="side-group">
-    <div class="side-group-title">商品管理</div>
-    <div class="side-mini-grid">
-      <div class="side-mini-item" onclick="showToast('商品列表（含商品波段；编辑页轻嵌入 AI 试穿准入状态）')">商品列表</div>
-      <div class="side-mini-item" onclick="showToast('规格属性')">规格属性</div>
-      <div class="side-mini-item" onclick="showToast('商品分组')">商品分组</div>
-      <div class="side-mini-item" onclick="showToast('商品标签')">商品标签</div>
+    <div class="side-group-hd">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+      <span>商品管理</span>
+    </div>
+    <div class="nav-grid">
+      <div class="nav-cell" onclick="showToast('商品列表（含商品波段；编辑页轻嵌入 AI 试穿准入状态）')">商品列表</div>
+      <div class="nav-cell" onclick="showToast('规格属性')">规格属性</div>
+      <div class="nav-cell" onclick="showToast('商品列表新')">商品列表新</div>
+      <div class="nav-cell" onclick="showToast('商品分组')">商品分组</div>
+      <div class="nav-cell" onclick="showToast('品牌管理')">品牌管理</div>
+      <div class="nav-cell" onclick="showToast('商品标签')">商品标签</div>
+      <div class="nav-cell" onclick="showToast('门店商品')">门店商品</div>
+      <div class="nav-cell" onclick="showToast('保养信息')">保养信息</div>
+      <div class="nav-cell" onclick="showToast('供应商管理')">供应商管理</div>
+      <div class="nav-cell" onclick="showToast('商品页模板')">商品页模板</div>
     </div>
   </div>
+
   <div class="side-group">
-    <div class="side-group-title">个性装修</div>
-    <div class="side-mini-grid">
-      <div class="side-mini-item" onclick="showToast('小程序装修（后续新增 AI 穿搭入口卡 / 造型师推荐组件）')">小程序装修</div>
-      <div class="side-mini-item" onclick="showToast('微页面')">微页面</div>
-      <div class="side-mini-item" onclick="showToast('种草管理')">种草管理</div>
-      <div class="side-mini-item" onclick="showToast('素材管理')">素材管理</div>
+    <div class="side-group-hd">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+      <span>个性装修</span>
+    </div>
+    <div class="nav-grid">
+      <div class="nav-cell" onclick="showToast('地址大全')">地址大全</div>
+      <div class="nav-cell" onclick="showToast('系统页面')">系统页面</div>
+      <div class="nav-cell" onclick="showToast('小程序装修（后续新增 AI 穿搭入口卡组件）')">小程序装修</div>
+      <div class="nav-cell" onclick="showToast('微页面')">微页面</div>
+      <div class="nav-cell" onclick="showToast('图片管理')">图片管理</div>
+      <div class="nav-cell" onclick="showToast('视频管理')">视频管理</div>
+      <div class="nav-cell" onclick="showToast('会员端内容')">会员端内容</div>
+      <div class="nav-cell" onclick="showToast('微信图文')">微信图文</div>
+      <div class="nav-cell" onclick="showToast('协议管理')">协议管理</div>
+      <div class="nav-cell" onclick="showToast('种草管理')">种草管理</div>
+      <div class="nav-cell" onclick="showToast('素材管理')">素材管理</div>
+      <div class="nav-cell" onclick="showToast('H5商城装修')">H5商城装修</div>
     </div>
   </div>
+
   <div class="side-group">
-    <div class="side-group-title">商城设置</div>
-    <div class="side-mini-grid">
-      <div class="side-mini-item" onclick="showToast('基础设置')">基础设置</div>
-      <div class="side-mini-item" onclick="showToast('服务保障')">服务保障</div>
+    <div class="side-group-hd">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.2a1.7 1.7 0 0 0 1 1.5h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.5 1h.2a2 2 0 1 1 0 4h-.2a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>商城设置</span>
+    </div>
+    <div class="nav-grid">
+      <div class="nav-cell" onclick="showToast('基础设置')">基础设置</div>
+      <div class="nav-cell" onclick="showToast('服务保障')">服务保障</div>
     </div>
   </div>
+
   <div class="side-group">
-    <div class="side-group-title">
+    <div class="side-group-hd">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5V12m0 0-4.5 4m4.5-4 4.5 4"/></svg>
+      <span>微分销</span>
+    </div>
+    <div class="nav-grid">
+      <div class="nav-cell" onclick="showToast('分销提现管理')">分销提现管理</div>
+      <div class="nav-cell" onclick="showToast('分销员管理')">分销员管理</div>
+      <div class="nav-cell" onclick="showToast('分销设置')">分销设置</div>
+      <div class="nav-cell" onclick="showToast('分销异常管理')">分销异常管理</div>
+      <div class="nav-cell" onclick="showToast('分销合同模板')">分销合同模板</div>
+    </div>
+  </div>
+
+  <!-- 新增第 5 分组：AI 穿搭（与上方 4 组完全统一的 2 列网格风格） -->
+  <div class="side-group">
+    <div class="side-group-hd ai-hd">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
       <span>AI 穿搭</span>
-      <span style="font-size:11px;color:var(--brand);font-weight:500;">主阵地</span>
     </div>
-    <div class="side-item active" data-page="models">
-      <span>模特与形象库</span>
-      <span class="side-tag">1.0</span>
-    </div>
-    <div class="side-item" data-page="quota">
-      <span>额度与商业化</span>
-      <span class="side-tag">1.0/1.1</span>
-    </div>
-    <div class="side-item" data-page="analytics">
-      <span>效果与对照看板</span>
-      <span class="side-tag">1.0/1.1</span>
-    </div>
-    <div class="side-item future" data-page="outfit2a">
-      <span>组套与商品治理</span>
-      <span class="side-tag future">2A</span>
-    </div>
-    <div class="side-item future" data-page="wardrobe3a">
-      <span>衣橱与穿搭内容</span>
-      <span class="side-tag future">3A/4期</span>
-    </div>
-    <div class="side-item future" data-page="stylist3b">
-      <span>真人造型师档案</span>
-      <span class="side-tag future">3B</span>
+    <div class="nav-grid">
+      <div class="nav-cell active" data-page="models" title="一期 1.0：魔柚同步、男女品牌优选推荐模特">模特与形象库</div>
+      <div class="nav-cell" data-page="quota" title="1.0 免费额度/隐私清理 + 1.1 灰度对照与商业化实验开关">额度与商业化</div>
+      <div class="nav-cell" data-page="analytics" title="1.0 拍照漏斗/成本 + 1.1 随机对照与线索摘要">效果与对照看板</div>
+      <div class="nav-cell future" data-page="outfit2a" title="二期 2A 规划：商品数据治理 + 多模态完整组套">组套与治理<span class="stage-sup">2A</span></div>
+      <div class="nav-cell future" data-page="wardrobe3a" title="三期 3A / 四期规划：自有衣橱跨源混搭 + 结构化分发">衣橱与内容<span class="stage-sup">3A</span></div>
+      <div class="nav-cell future" data-page="stylist3b" title="三期 3B 规划：Omoda 机制真人造型师品味档案">真人造型师<span class="stage-sup">3B</span></div>
     </div>
   </div>
 </aside>
 
+<!-- ==================== 右侧工作区 ==================== -->
 <div class="main-wrap">
-  <div class="breadcrumb">
-    <div>商城 / AI 穿搭 / <strong id="crumbTitle">模特与形象库（1.0）</strong></div>
-    <div style="font-size:12px;color:#6b7280;">主阵地放商城（最多 6 菜单） · 线索/预约回流「导购」 · 标签回流「会员」 · 触达回流「营销画布」</div>
+  <div class="page-header">
+    <div class="page-title-row">
+      <span id="pageTitle">模特与形象库</span>
+      <span class="help-q" id="pageHelp" title="1.0 首发能力：管理会员端免传照备选的平台 AI 模特，支持一键同步魔柚数字孪生分身并按男女设定品牌优选推荐模特">?</span>
+    </div>
+    <div class="header-links">
+      <span>商城 / AI 穿搭</span>
+      <a class="proto-link" href="./prototype-member.html">小程序原型 ↗</a>
+      <a class="proto-link" href="./prd-phase1.html">PRD v4.0 ↗</a>
+      <a class="proto-link" href="./index.html">门户首页</a>
+    </div>
   </div>
 
   <div class="router-view-inner">
 
-    <!-- ==================== 页面 A1：平台 AI 模特管理 ==================== -->
+    <!-- ==================== 页面 1：模特与形象库（1.0） ==================== -->
     <section id="page-models" class="page-view active">
       <div class="view-block">
-        <div class="toolbar">
-          <div class="filter-group">
-            <input id="fKeyword" class="crm-input crm-input-w" placeholder="搜索模特名称 / 编号" />
+        <!-- 筛选条（1:1 复刻截图筛选与搜索/重置样式） -->
+        <div class="filter-bar">
+          <div class="filter-field">
+            <span class="filter-label">模特名称：</span>
+            <input id="fKeyword" class="crm-input crm-input-w" placeholder="请输入模特名称或编号" />
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">模特性别：</span>
             <select id="fGender" class="crm-select">
-              <option value="">性别：全部</option>
+              <option value="">请选择</option>
               <option value="2">女装模特</option>
               <option value="1">男装模特</option>
             </select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">模特来源：</span>
             <select id="fSource" class="crm-select">
-              <option value="">来源：全部</option>
+              <option value="">请选择</option>
               <option value="moyoo">魔柚同步</option>
               <option value="local">本地上传</option>
             </select>
-            <select id="fStatus" class="crm-select">
-              <option value="">状态：全部</option>
-              <option value="1">已上架</option>
-              <option value="0">已下架</option>
-            </select>
-            <button class="btn btn-plain" onclick="renderModels()">查询</button>
-            <button class="btn btn-default" onclick="resetModelFilters()">重置</button>
           </div>
-          <div class="action-group">
+          <button class="btn btn-plain" onclick="renderModels()">搜索</button>
+          <button class="btn btn-default" onclick="resetModelFilters()">重置</button>
+        </div>
+
+        <!-- 操作工具栏（左浅橙辅助按钮，右实心橙主新增） -->
+        <div class="action-bar">
+          <div class="action-left">
             <button class="btn btn-plain" onclick="openMoyooModal()">从魔柚同步模特</button>
-            <button class="btn btn-solid" onclick="openUploadModal()">+ 上传新模特</button>
+            <button class="btn btn-default" onclick="showToast('已按排序权重刷新会员端展示顺序')">刷新排序</button>
+          </div>
+          <div class="action-right">
+            <button class="btn btn-solid" onclick="openUploadModal()">新增模特</button>
           </div>
         </div>
 
-        <div class="info-bar" id="preferredBar"></div>
+        <!-- 淡桃色当前优选推荐摘要条 -->
+        <div class="peach-bar" id="preferredBar"></div>
 
+        <!-- 橙色下划线状态 Tab（1:1 复刻 `全部 / 上架中 / 下架中`） -->
+        <div class="status-tabs" id="statusTabs"></div>
+
+        <!-- 数据表 -->
         <div class="crm-table-wrap">
           <table class="crm-table">
             <thead>
               <tr>
-                <th style="width:74px;">预览图</th>
-                <th>模特名称 / 编号</th>
-                <th style="width:86px;">性别</th>
+                <th>模特信息</th>
+                <th style="width:90px;">性别</th>
                 <th>身高 / 体型 / 风格标签</th>
-                <th style="width:108px;">来源</th>
-                <th style="width:78px;">排序</th>
-                <th style="width:104px;">累计试穿</th>
-                <th style="width:94px;">状态</th>
-                <th style="width:210px;">操作</th>
+                <th style="width:110px;">来源</th>
+                <th style="width:110px;">累计试穿</th>
+                <th style="width:96px;">状态</th>
+                <th style="width:80px;">序号</th>
+                <th style="width:190px;">操作</th>
               </tr>
             </thead>
             <tbody id="modelTbody"></tbody>
           </table>
         </div>
 
+        <!-- 底部分页条 -->
         <div class="pagination-bar">
-          <span id="modelCountText">共 0 条记录</span>
-          <button class="page-num active">1</button>
-          <span>每页 20 条</span>
+          <span id="modelCountText">共 0 条</span>
+          <button class="page-btn" disabled>&lt;</button>
+          <button class="page-btn active">1</button>
+          <button class="page-btn" disabled>&gt;</button>
+          <select class="crm-select" style="min-width:86px;height:28px;font-size:12px;"><option>20条/页</option><option>10条/页</option></select>
+          <span>前往</span>
+          <input class="crm-input" value="1" style="width:42px;height:28px;text-align:center;" />
+          <span>页</span>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 页面 A2：免费额度（1.0）与灰度对照/商业化配置（1.1） ==================== -->
+    <!-- ==================== 页面 2：额度与商业化（1.0 / 1.1） ==================== -->
     <section id="page-quota" class="page-view">
       <div class="view-block">
-        <!-- 区块 1：1.0 缓存隐私 + 1.1 发布阶段与随机对照 -->
         <div class="sec-block">
-          <div class="sec-title">一、防刷与隐私清理（1.0 必配）及 Beta/随机对照灰度（1.1）</div>
-          <div class="form-row">
-            <div class="form-label">1.1 灰度与随机对照：</div>
-            <div class="form-ctrl" style="display:flex;flex-wrap:wrap;gap:14px;padding-top:4px;">
-              <label><input type="radio" name="releaseStage" value="beta" /> 员工与门店导购 Beta 白名单</label>
-              <label><input type="radio" name="releaseStage" value="rct" checked /> <strong>会员同入口随机对照灰度（推荐）</strong></label>
-              <label><input type="radio" name="releaseStage" value="all" /> 全量会员开放</label>
-              <div style="width:100%;font-size:12px;color:#6b7280;">
-                随机对照比例（1.1）：实验组（可见 AI 试穿）<input class="crm-input" type="number" value="50" style="width:68px;margin:0 4px;" />% vs 对照组 50%，分母自动包含未使用者（ITT 口径）。
-              </div>
-            </div>
-          </div>
+          <div class="sec-title">一、缓存免扣、防刷上限与隐私清理（1.0 必配）及 Beta/随机对照灰度（1.1）</div>
           <div class="form-row">
             <div class="form-label">热门款缓存免扣次数：</div>
             <div class="form-ctrl">
               <label class="switch"><input type="checkbox" id="cfgCacheFree" checked /><span class="slider"></span></label>
-              <span style="margin-left:8px;font-size:13px;">命中公共预渲染/私有缓存秒出效果图时，不扣减会员免费额度（生图/质检失败亦自动退回不扣次）</span>
+              <span style="margin-left:8px;">命中公共预渲染/私有缓存秒出效果图时，不扣减会员免费额度（生图/质检失败亦自动退回不扣次）</span>
             </div>
           </div>
           <div class="form-row">
             <div class="form-label">防刷与隐私保存期：</div>
             <div class="form-ctrl" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
-              <span>单日防刷硬上限 <input class="crm-input" type="number" value="30" style="width:76px;margin:0 4px;" /> 次/人/天</span>
-              <span>用户自传照片未活跃 <input class="crm-input" type="number" value="90" style="width:76px;margin:0 4px;" /> 天自动清理（支持随时一键彻底删除）</span>
+              <span>单日防刷硬上限 <input class="crm-input" type="number" value="30" style="width:72px;margin:0 4px;" /> 次/人/天</span>
+              <span>用户本人照未活跃 <input class="crm-input" type="number" value="90" style="width:72px;margin:0 4px;" /> 天自动清理（支持随时一键彻底删除）</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label">1.1 灰度与随机对照：</div>
+            <div class="form-ctrl" style="display:flex;flex-wrap:wrap;gap:14px;padding-top:5px;">
+              <label><input type="radio" name="releaseStage" value="beta" /> 员工与门店导购 Beta 白名单</label>
+              <label><input type="radio" name="releaseStage" value="rct" checked /> <strong>会员同入口随机对照灰度（推荐）</strong></label>
+              <label><input type="radio" name="releaseStage" value="all" /> 全量会员开放</label>
+              <div style="width:100%;font-size:12px;color:var(--text-muted);">
+                随机对照比例（1.1）：实验组（可见 AI 试穿）<input class="crm-input" type="number" value="50" style="width:64px;height:28px;margin:0 4px;" />% vs 对照组 50%，分母自动包含未使用者（ITT 口径）。
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 区块 2：免费额度 -->
         <div class="sec-block">
-          <div class="sec-title">二、会员等级免费试穿额度（1.0 纯免费试点，不弹付费墙）</div>
+          <div class="sec-title">二、会员等级免费试穿额度（1.0 纯免费试点 · 同步透出至「会员 → 权益管理」）</div>
           <div class="crm-table-wrap">
             <table class="crm-table">
               <thead>
                 <tr>
                   <th>会员等级名称</th>
                   <th style="width:120px;">卡类型</th>
-                  <th style="width:100px;">允许使用</th>
-                  <th style="width:150px;">每日免费次数</th>
-                  <th style="width:150px;">每月免费上限（0不限）</th>
+                  <th style="width:96px;">允许使用</th>
+                  <th style="width:146px;">每日免费次数</th>
+                  <th style="width:154px;">每月免费上限（0不限）</th>
                   <th>等级权益展示文案</th>
                 </tr>
               </thead>
@@ -418,11 +544,10 @@
           </div>
         </div>
 
-        <!-- 区块 3：1.1 独立商业化实验 -->
         <div class="sec-block">
-          <div class="sec-title">三、一期 1.1 独立商业化实验开关（1.0 首发验证期默认关闭）</div>
-          <div class="info-bar" style="background:#f8fafc;border-color:#e2e8f0;color:#475569;">
-            <span><strong>实验隔离说明：</strong>1.0 首发阶段保持关闭，先用免费额度纯净验证单品试穿是否提升购买；待 1.0 验证通过后再开启 1.1 商业化实验，且<strong>严禁默认勾选储值直扣</strong>（须由用户主动选择支付方式并二次确认）。</span>
+          <div class="sec-title">三、一期 1.1 独立商业化实验开关（默认关闭，对照验证通过后再开）</div>
+          <div class="peach-bar" style="margin-bottom:14px;">
+            <span><strong>合规红线：</strong>1.0 首发与 1.1A 对照期保持关闭；开启 1.1B 商业化实验后<strong>严禁默认勾选储值直扣</strong>，必须由用户主动选择「微信支付」或「储值余额扣减」并二次确认。</span>
           </div>
           <div class="config-split">
             <div>
@@ -430,7 +555,7 @@
                 <div class="form-label">开启 1.1 商业化实验：</div>
                 <div class="form-ctrl">
                   <label class="switch"><input type="checkbox" id="cfgEnable11" onchange="updateUnlockPreview()" /><span class="slider"></span></label>
-                  <span id="status11Text" style="margin-left:8px;font-size:13px;font-weight:600;color:#6b7280;">当前已关闭（1.0 免费试点模式）</span>
+                  <span id="status11Text" style="margin-left:8px;font-weight:600;color:var(--text-muted);">当前已关闭（1.0 免费试点模式）</span>
                 </div>
               </div>
               <div id="block11Config" style="opacity:.45;pointer-events:none;">
@@ -438,14 +563,14 @@
                   <div class="form-label">允许储值余额扣减：</div>
                   <div class="form-ctrl">
                     <label class="switch"><input type="checkbox" id="cfgBalanceOpt" checked onchange="updateUnlockPreview()" /><span class="slider"></span></label>
-                    <span style="margin-left:8px;font-size:12px;color:#b45309;font-weight:600;">合规硬红线：仅作可选支付项，严禁默认勾选，须用户主动点选并二次确认</span>
+                    <span style="margin-left:8px;font-size:12px;color:#b45309;font-weight:600;">仅作可选支付项，严禁默认勾选，须用户主动点选并二次确认</span>
                   </div>
                 </div>
                 <div class="form-row">
                   <div class="form-label">加次体验包配置：</div>
                   <div class="form-ctrl">
-                    售价 <input id="pkg1Price" class="crm-input" type="number" step="0.1" value="1" style="width:76px;margin:0 4px;" oninput="updateUnlockPreview()" /> 元 /
-                    <input id="pkg1Times" class="crm-input" type="number" value="5" style="width:76px;margin:0 4px;" oninput="updateUnlockPreview()" /> 次（30 天有效）
+                    售价 <input id="pkg1Price" class="crm-input" type="number" step="0.1" value="1" style="width:72px;margin:0 4px;" oninput="updateUnlockPreview()" /> 元 /
+                    <input id="pkg1Times" class="crm-input" type="number" value="5" style="width:72px;margin:0 4px;" oninput="updateUnlockPreview()" /> 次（30 天有效）
                   </div>
                 </div>
                 <div class="form-row">
@@ -479,67 +604,67 @@
       </div>
     </section>
 
-    <!-- ==================== 页面 A3：Beta 质量、随机对照看板与导购线索 ==================== -->
+    <!-- ==================== 页面 3：效果与对照看板（1.0 / 1.1） ==================== -->
     <section id="page-analytics" class="page-view">
       <div class="view-block">
-        <div class="toolbar">
-          <div class="filter-group">
+        <div class="filter-bar">
+          <div class="filter-field">
+            <span class="filter-label">统计周期：</span>
             <select class="crm-select">
-              <option>实验期：近 15 天（覆盖完整退货窗口）</option>
-              <option>员工/导购 Beta 期</option>
+              <option>近 15 天（覆盖完整退货窗口）</option>
+              <option>1.1 员工/导购 Beta 期</option>
               <option>近 30 天</option>
             </select>
+          </div>
+          <div class="filter-field">
+            <span class="filter-label">归属门店：</span>
             <select class="crm-select">
               <option>全部门店</option>
               <option>上海静安旗舰店</option>
               <option>杭州西湖银泰店</option>
             </select>
-            <button class="btn btn-plain" onclick="showToast('已刷新随机对照与质量看板')">查询</button>
           </div>
-          <div class="action-group">
-            <button class="btn btn-default" onclick="showToast('已提交异步导出（含手机号脱敏）')">导出实验报表</button>
-          </div>
+          <button class="btn btn-plain" onclick="showToast('已刷新看板数据')">搜索</button>
+          <button class="btn btn-default" style="margin-left:auto;" onclick="showToast('已提交异步导出（含手机号脱敏）')">导出报表</button>
         </div>
 
-        <!-- 严格随机对照 5 指标卡 -->
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-name">商详入口使用率(ITT) <span class="kpi-q" title="实验组中点击AI试穿人数 ÷ 实验组商详访客总人数（分母含未使用者）">?</span></div>
+            <div class="kpi-name">商详入口使用率(ITT) <span class="help-q" title="实验组中点击AI试穿人数 ÷ 实验组商详访客总人数（分母含未使用者）">?</span></div>
             <div class="kpi-val">18.6%</div>
             <div class="kpi-sub">本人照占比 <strong>62.4%</strong> · 平台模 37.6%</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-name">拍照质检通过率 <span class="kpi-q" title="上传照片质检通过次数 ÷ 发起上传总次数">?</span></div>
-            <div class="kpi-val" style="color:#07b32f;">84.2%</div>
+            <div class="kpi-name">拍照质检通过率 <span class="help-q" title="上传照片质检通过次数 ÷ 发起上传总次数">?</span></div>
+            <div class="kpi-val" style="color:var(--success);">84.2%</div>
             <div class="kpi-sub">主因：光线暗(7.1%) / 遮挡(5.4%)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-name">24h 加购率(先行指标) <span class="kpi-q" title="同入口同资格随机对照，分母包含未使用者；加购仅作先行过程指标">?</span></div>
+            <div class="kpi-name">24h 加购率(先行指标) <span class="help-q" title="1.1 同入口同资格随机对照，分母含未使用者；加购仅作先行指标">?</span></div>
             <div class="kpi-val" style="color:var(--brand);">实验 14.8%</div>
             <div class="kpi-sub">对照组 13.5%（净差 +1.3pp）</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-name">退货期后净成交/退货率 <span class="kpi-q" title="覆盖签收后15天完整退货窗口；试穿不承诺降退货或合身">?</span></div>
+            <div class="kpi-name">退货期后净成交/退货率 <span class="help-q" title="覆盖签收后15天完整退货窗口；试穿不承诺降退货或合身">?</span></div>
             <div class="kpi-val">统计中…</div>
-            <div class="kpi-sub">需满 15 天完整退货窗口后定案</div>
+            <div class="kpi-sub">满 15 天完整退货窗口后定案</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-name">单次成本 &amp; 成图质检 <span class="kpi-q" title="单次非缓存生图均摊成本及成图无变形质检通过率">?</span></div>
+            <div class="kpi-name">单次成本 &amp; 成图质检 <span class="help-q" title="单次非缓存生图均摊成本及成图无变形质检通过率">?</span></div>
             <div class="kpi-val">¥0.18 / 次</div>
             <div class="kpi-sub">缓存命中 48.5% · 质检合格 96.4%</div>
           </div>
         </div>
 
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
-          <!-- 拍照与试穿漏斗 + 性别误选监控 -->
           <div>
             <div class="sec-title" style="margin-bottom:10px;">拍照与试穿全链路漏斗（1.0 基础漏斗 / 1.1 随机对照分母）</div>
             <table class="crm-table">
               <thead>
                 <tr>
                   <th>漏斗环节</th>
-                  <th style="width:90px;">人数/人次</th>
-                  <th style="width:90px;">转化/通过率</th>
+                  <th style="width:92px;">人数/人次</th>
+                  <th style="width:86px;">通过率</th>
                   <th>异常监控备注</th>
                 </tr>
               </thead>
@@ -553,11 +678,10 @@
             </table>
           </div>
 
-          <!-- 高意向试穿未购线索摘要（1.1，统一回流「导购 → 销售线索」） -->
           <div>
             <div class="sec-title" style="margin-bottom:10px;">1.1 高意向线索摘要（回流「导购 → 销售线索」，须导购确认触达）</div>
             <div class="sync-banner">
-              <span><strong>不重复造线索池：</strong>此处仅看近 24h 高意向摘要，明细已按来源 <code>AI 试穿高意向</code> 自动写入「导购 → 客户运营 → 销售线索」。</span>
+              <span><strong>不重复造线索池：</strong>明细已按来源 <code>AI 试穿高意向</code> 自动写入「导购 → 客户运营 → 销售线索」。</span>
               <button class="btn btn-plain" style="height:26px;padding:0 10px;font-size:12px;flex-shrink:0;" onclick="showToast('已跳转：导购 → 客户运营 → 销售线索（筛选：来源=AI 试穿高意向）')">去销售线索池 ↗</button>
             </div>
             <table class="crm-table">
@@ -565,8 +689,8 @@
                 <tr>
                   <th>会员 / 等级</th>
                   <th>24h 单品试穿记录</th>
-                  <th style="width:96px;">归属导购</th>
-                  <th style="width:120px;">确认状态</th>
+                  <th style="width:94px;">归属导购</th>
+                  <th style="width:118px;">确认状态</th>
                 </tr>
               </thead>
               <tbody>
@@ -586,7 +710,7 @@
                   <td>李先生 <span class="tag-chip">银卡</span></td>
                   <td>商务休闲夹克（试穿 3 次，未选码）</td>
                   <td>静安店-王导购</td>
-                  <td><span style="color:#07b32f;font-size:12px;">导购已确认触达 ✓</span></td>
+                  <td><span style="color:var(--success);font-size:12px;">导购已确认触达 ✓</span></td>
                 </tr>
               </tbody>
             </table>
@@ -595,52 +719,52 @@
       </div>
     </section>
 
-    <!-- ==================== 终局规划预览页 4：组套与商品治理（二期 2A） ==================== -->
+    <!-- ==================== 终局规划页 4：组套与商品治理（2A） ==================== -->
     <section id="page-outfit2a" class="page-view">
       <div class="view-block">
-        <div class="info-bar">
-          <div><strong>二期 2A 规划模块（1.0/1.1 验证通过后点亮）：</strong>组套先行，天气先作为组套筛选条件；每日早间主动推送助手单独立项，防止批量预生成空烧算力。</div>
-          <span class="side-tag future">2A 规划中</span>
+        <div class="peach-bar">
+          <span><strong>二期 2A 规划模块（1.0/1.1 验证通过后点亮）：</strong>组套先行，天气先作组套筛选条件；每日早间主动推送助手单独立项防空烧算力。</span>
+          <span class="tag-chip">2A 规划中</span>
         </div>
         <div class="roadmap-grid">
           <div class="roadmap-card">
-            <h4>1. 商品材质与尺码治理看板（借鉴 Zalando）</h4>
+            <h4>1. 商品材质与尺码治理看板（联动商品列表）</h4>
             <ul>
-              <li>自动扫描本运营中心在架商品，定位缺失材质、厚薄、版型、品类槽位的款号。</li>
-              <li>与「商城 → 商品管理 → 商品列表」联动，一键跳商品编辑页补齐结构化字段。</li>
+              <li>扫描本运营中心在架商品，定位缺失材质、厚薄、版型、品类槽位的款号。</li>
+              <li>与左侧「商品管理 → 商品列表」一键互通，直接在商品编辑页补齐字段。</li>
             </ul>
           </div>
           <div class="roadmap-card">
             <h4>2. 多模态整套组套规则与可购买性门禁</h4>
             <ul>
               <li>融合购买历史、季节趋势、场合、预算与天气（定位 → 弹窗询问 → 归属店铺兜底），输出「服装 + 鞋 + 配饰」整套 Look。</li>
-              <li><strong>P0 验收硬门槛：</strong>明确预算口径（原价/券后/运费）、有尺码验现货、无尺码标待确认、严禁默默超预算与推荐售罄款。</li>
+              <li><strong>P0 验收门槛：</strong>明确预算口径（原价/券后/运费）、有尺码验现货、无尺码标待确认、严禁默默超预算或推售罄款。</li>
             </ul>
           </div>
           <div class="roadmap-card">
-            <h4>3. 造型师小样本美学评审（暂不做复杂量化算法）</h4>
+            <h4>3. 造型师小样本美学评审 &amp; 试衣篮承接</h4>
             <ul>
-              <li>按波段/场合抽取小样本整套方案，交品牌真人造型师打分纠偏，快速拉齐组套品味。</li>
+              <li>暂不做复杂量化美学算法，先由品牌真人造型师抽样评审校准组套品味。</li>
               <li>同步承接从一期延后的悬浮试衣篮与多件叠穿能力。</li>
             </ul>
           </div>
           <div class="roadmap-card">
-            <h4>4. 跨频道协同边界</h4>
+            <h4>4. 自动化营销跨频道协同</h4>
             <ul>
-              <li>风格、色系、预算偏好自动回写「会员 → 会员管理 → 会员标签」，反哺会员旅程 2.0。</li>
-              <li>降温/换季推荐事件与穿搭卡素材开放给「营销 → 营销活动 → 营销画布」统一编排触达。</li>
+              <li>风格、色系、预算偏好自动回写「会员 → 会员标签」，反哺会员旅程 2.0。</li>
+              <li>降温/换季推荐事件与穿搭卡素材开放给「营销 → 营销画布」统一编排触达。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 终局规划预览页 5：衣橱与穿搭内容（三期 3A / 四期） ==================== -->
+    <!-- ==================== 终局规划页 5：衣橱与穿搭内容（3A / 4期） ==================== -->
     <section id="page-wardrobe3a" class="page-view">
       <div class="view-block">
-        <div class="info-bar">
-          <div><strong>三期 3A &amp; 四期规划模块（与 3B 解耦推进）：</strong>支持用户上传自有衣物跨源混搭，并为四期多端/外部 AI 分发沉淀结构化套装资产。</div>
-          <span class="side-tag future">3A / 4期 规划中</span>
+        <div class="peach-bar">
+          <span><strong>三期 3A &amp; 四期规划模块（与 3B 解耦推进）：</strong>支持用户上传自有衣物跨源混搭，并为四期多端分发沉淀结构化套装资产。</span>
+          <span class="tag-chip">3A / 4期 规划中</span>
         </div>
         <div class="roadmap-grid">
           <div class="roadmap-card">
@@ -648,37 +772,37 @@
             <ul>
               <li>会员拍照/相册上传外部自有衣物，自动抠图白底化与属性打标入柜。</li>
               <li>支持「本运营中心商城新品 + 用户自有衣物」多模态混搭组套。</li>
-              <li><strong>经营红线：</strong>个人衣物跨源 ≠ 放开其他运营中心商品售卖权益，成交严格守住当前运营中心边界。</li>
+              <li><strong>经营红线：</strong>个人衣物跨源 ≠ 放开其他运营中心商品售卖权益，严格守住当前运营中心结算边界。</li>
             </ul>
           </div>
           <div class="roadmap-card">
             <h4>2. 结构化套装目录与内容分发（4期）</h4>
             <ul>
               <li>沉淀结构化的「完整套装商品目录 + 穿搭图/短视频 + 风格指南」。</li>
-              <li>外部 AI 导购货架「提及率」仅作过程指标，观望 UCP 协议，不押单一入口（Kiko 暂不并入）。</li>
+              <li>外部 AI 导购货架「提及率」仅作过程指标，观望 UCP 协议（Kiko 暂不并入）。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 终局规划预览页 6：真人造型师档案（三期 3B） ==================== -->
+    <!-- ==================== 终局规划页 6：真人造型师档案（3B） ==================== -->
     <section id="page-stylist3b" class="page-view">
       <div class="view-block">
-        <div class="info-bar">
-          <div><strong>三期 3B 规划模块（借鉴 Omoda 机制，与 3A 互不捆绑）：</strong>将门店金牌导购品味资产化，形成「线上选品味 → 预约同一位真人到店接待」O2O 闭环。</div>
-          <span class="side-tag future">3B 规划中</span>
+        <div class="peach-bar">
+          <span><strong>三期 3B 规划模块（借鉴 Omoda 机制，与 3A 互不捆绑）：</strong>将门店金牌导购品味资产化，形成「线上选品味 → 预约同一人到店接待」O2O 闭环。</span>
+          <span class="tag-chip">3B 规划中</span>
         </div>
         <div class="roadmap-grid">
           <div class="roadmap-card">
             <h4>1. 门店造型师入驻与品味档案（本页配置）</h4>
             <ul>
-              <li>维护真人造型师人设、擅长风格、品牌偏好与推荐样板套装，用于指导线上多模态组套。</li>
+              <li>维护真人造型师人设、擅长风格、品牌偏好与推荐样板套装，指导线上多模态组套。</li>
               <li>配置会员端「四问匹配造型师」「风格测验」与「切换 / 我的造型师」交互规则。</li>
             </ul>
           </div>
           <div class="roadmap-card">
-            <h4>2. 前置条件与跨频道回流「导购」（严守职责分离）</h4>
+            <h4>2. 前置条件与跨频道回流「导购」</h4>
             <ul>
               <li><strong>上线前置条件：</strong>必须先明确造型师署名、线上/到店成交归属与提成激励规则。</li>
               <li>到店预约核销与接待任务回流「导购 → 导购工具」；业绩归属与提成结算回流「导购 → 业绩管理」，不在商城重复建业绩系统。</li>
@@ -687,6 +811,7 @@
         </div>
       </div>
     </section>
+
   </div>
 </div>
 
@@ -698,9 +823,9 @@
       <button class="modal-close" onclick="closeModal('moyooModal')">×</button>
     </div>
     <div class="modal-bd">
-      <div style="font-size:13px;color:#6b7280;margin-bottom:12px;">仅拉取当前租户状态为「可用（ACTIVE）」的分身，已同步项置灰防重复：</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">仅拉取当前租户状态为「可用（ACTIVE）」的分身，已同步项置灰防重复：</div>
       <table class="crm-table">
-        <thead><tr><th style="width:44px;text-align:center;">选</th><th>魔柚分身名称</th><th style="width:72px;">性别</th><th>体型 / 风格</th><th style="width:94px;">状态</th></tr></thead>
+        <thead><tr><th style="width:44px;text-align:center;">选</th><th>魔柚分身名称</th><th style="width:72px;">性别</th><th>体型 / 风格</th><th style="width:90px;">状态</th></tr></thead>
         <tbody id="moyooSyncTbody"></tbody>
       </table>
     </div>
@@ -711,11 +836,11 @@
   </div>
 </div>
 
-<!-- 弹窗 2：上传新模特 -->
+<!-- 弹窗 2：新增模特 -->
 <div class="modal-mask" id="uploadModal">
   <div class="modal-box">
     <div class="modal-hd">
-      <span>上传平台 AI 模特</span>
+      <span>新增平台 AI 模特</span>
       <button class="modal-close" onclick="closeModal('uploadModal')">×</button>
     </div>
     <div class="modal-bd">
@@ -725,7 +850,7 @@
       </div>
       <div class="form-row">
         <div class="form-label"><span class="req">*</span>性别：</div>
-        <div class="form-ctrl">
+        <div class="form-ctrl" style="padding-top:6px;">
           <label style="margin-right:16px;"><input type="radio" name="upGender" value="2" checked /> 女装模特</label>
           <label><input type="radio" name="upGender" value="1" /> 男装模特</label>
         </div>
@@ -741,12 +866,12 @@
         <div class="form-label">设为优选推荐：</div>
         <div class="form-ctrl">
           <label class="switch"><input type="checkbox" id="upPreferred" /><span class="slider"></span></label>
-          <span style="margin-left:8px;font-size:12px;color:#6b7280;">开启后将替换该性别当前默认「优选推荐模特」</span>
+          <span style="margin-left:8px;font-size:12px;color:var(--text-muted);">开启后将替换该性别当前默认「优选推荐模特」</span>
         </div>
       </div>
     </div>
     <div class="modal-ft">
-      <button class="btn btn-solid" onclick="confirmUploadModel()">确认上传并上架</button>
+      <button class="btn btn-solid" onclick="confirmUploadModel()">确认新增并上架</button>
       <button class="btn btn-default" onclick="closeModal('uploadModal')">取消</button>
     </div>
   </div>
@@ -759,8 +884,11 @@
     { id: 'M001', name: '林溪（法式通勤）', gender: '2', height: '165-170cm', body: '标准匀称', tags: ['通勤', '优雅'], source: 'moyoo', sort: 1, tryons: 4820, status: 1, preferred: true, color: '#d97757' },
     { id: 'M002', name: '苏禾（小个子甜酷）', gender: '2', height: '155-160cm', body: '纤细苗条', tags: ['休闲', '少女'], source: 'moyoo', sort: 2, tryons: 2130, status: 1, preferred: false, color: '#b4697a' },
     { id: 'M003', name: '安娜（梨形显瘦）', gender: '2', height: '160-165cm', body: '梨形微胖', tags: ['显瘦', '日常'], source: 'local', sort: 3, tryons: 1690, status: 1, preferred: false, color: '#7c6a96' },
-    { id: 'M004', name: '陆沉（都市商务）', gender: '1', height: '175-180cm', body: '标准匀称', tags: ['商务', '极简'], source: 'moyoo', sort: 1, tryons: 1180, status: 1, preferred: true, color: '#476b8c' }
+    { id: 'M004', name: '陆沉（都市商务）', gender: '1', height: '175-180cm', body: '标准匀称', tags: ['商务', '极简'], source: 'moyoo', sort: 1, tryons: 1180, status: 1, preferred: true, color: '#476b8c' },
+    { id: 'M005', name: '若晴（秋冬轻熟）', gender: '2', height: '165-170cm', body: '标准匀称', tags: ['轻熟', '复古'], source: 'local', sort: 4, tryons: 640, status: 0, preferred: false, color: '#8d6e63' }
   ];
+  let currentStatusTab = 'all'; // all | 1 | 0
+
   const moyooCandidates = [
     { id: 'MY-101', name: '林溪（法式通勤）', gender: '2', desc: '165-170cm / 标准匀称 / 通勤', synced: true },
     { id: 'MY-105', name: '温妮（大码松弛感）', gender: '2', desc: '165-170cm / 微胖大码 / 优雅', synced: false, height: '165-170cm', body: '微胖大码', tags: ['大码', '松弛感'], color: '#9a6b54' },
@@ -773,74 +901,102 @@
     { name: '黑金付费 VIP 卡', type: '付费会员卡', enabled: true, daily: 20, monthly: 0, text: 'VIP 专属：每日享 20 次免费 AI 试穿' }
   ];
 
+  const pageMeta = {
+    models: { title: '模特与形象库', help: '一期 1.0：管理平台预置 AI 模特，支持一键同步魔柚分身并按男女设定品牌优选推荐模特。' },
+    quota: { title: '额度与商业化', help: '1.0 配置免费额度/缓存免扣/90天隐私清理；1.1 配置 Beta/随机对照灰度及严禁默认扣储值的独立商业化实验。' },
+    analytics: { title: '效果与对照看板', help: '1.0 监控拍照漏斗与生图成本；1.1 跟踪 ITT 随机对照指标，高意向线索统一回流「导购 → 销售线索」。' },
+    outfit2a: { title: '组套与商品治理（二期 2A 规划）', help: '二期 2A：商品材质/尺码治理 + 场合/预算/天气多模态完整组套规则与造型师小样本评审。' },
+    wardrobe3a: { title: '衣橱与穿搭内容（三期 3A / 四期规划）', help: '三期 3A 用户自有衣橱混搭（严守当前运营中心售卖权）与四期结构化套装资产分发。' },
+    stylist3b: { title: '真人造型师档案（三期 3B 规划）', help: '三期 3B Omoda 机制：门店造型师品味档案配置，到店预约与提成回流「导购」频道。' }
+  };
+
   function showToast(msg) {
     const el = document.getElementById('toast');
     el.textContent = msg; el.classList.add('show');
     clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  const pageTitles = {
-    models: '模特与形象库（1.0）',
-    quota: '额度与商业化（1.0 / 1.1）',
-    analytics: '效果与对照看板（1.0 / 1.1）',
-    outfit2a: '组套与商品治理（二期 2A 规划）',
-    wardrobe3a: '衣橱与穿搭内容（三期 3A / 四期规划）',
-    stylist3b: '真人造型师档案（三期 3B 规划）'
-  };
-  document.querySelectorAll('.side-item[data-page]').forEach(item => {
+  document.querySelectorAll('.nav-cell[data-page]').forEach(item => {
     item.addEventListener('click', () => {
       const p = item.dataset.page;
-      document.querySelectorAll('.side-item[data-page]').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.nav-cell[data-page]').forEach(x => x.classList.remove('active'));
       item.classList.add('active');
       document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
       document.getElementById(`page-${p}`).classList.add('active');
-      document.getElementById('crumbTitle').textContent = pageTitles[p];
+      document.getElementById('pageTitle').textContent = pageMeta[p].title;
+      document.getElementById('pageHelp').title = pageMeta[p].help;
     });
   });
+
+  function setStatusTab(tab) {
+    currentStatusTab = tab;
+    renderModels();
+  }
 
   function renderModels() {
     const kw = document.getElementById('fKeyword').value.trim().toLowerCase();
     const g = document.getElementById('fGender').value;
     const s = document.getElementById('fSource').value;
-    const st = document.getElementById('fStatus').value;
-    const list = models.filter(m => {
+    const baseList = models.filter(m => {
       if (kw && !m.name.toLowerCase().includes(kw) && !m.id.toLowerCase().includes(kw)) return false;
       if (g && m.gender !== g) return false;
       if (s && m.source !== s) return false;
-      if (st !== '' && String(m.status) !== st) return false;
       return true;
-    }).sort((a, b) => (b.preferred ? 1 : 0) - (a.preferred ? 1 : 0) || a.sort - b.sort);
+    });
+
+    const cntAll = baseList.length;
+    const cntOn = baseList.filter(m => m.status === 1).length;
+    const cntOff = baseList.filter(m => m.status === 0).length;
+    document.getElementById('statusTabs').innerHTML = `
+      <button class="st-tab ${currentStatusTab==='all'?'active':''}" onclick="setStatusTab('all')">全部 (${cntAll})</button>
+      <button class="st-tab ${currentStatusTab==='1'?'active':''}" onclick="setStatusTab('1')">上架中 (${cntOn})</button>
+      <button class="st-tab ${currentStatusTab==='0'?'active':''}" onclick="setStatusTab('0')">下架中 (${cntOff})</button>
+    `;
+
+    const list = baseList.filter(m => currentStatusTab === 'all' || String(m.status) === currentStatusTab)
+      .sort((a, b) => (b.preferred ? 1 : 0) - (a.preferred ? 1 : 0) || a.sort - b.sort);
 
     const prefF = models.find(m => m.gender === '2' && m.preferred && m.status === 1);
     const prefM = models.find(m => m.gender === '1' && m.preferred && m.status === 1);
     document.getElementById('preferredBar').innerHTML = `
       <div>
-        <span style="margin-right:16px;"><strong>女装优选推荐（备选默认）：</strong>${prefF ? `<span style="color:var(--brand);font-weight:600;">${prefF.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</span>
-        <span><strong>男装优选推荐：</strong>${prefM ? `<span style="color:var(--brand);font-weight:600;">${prefM.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</span>
+        <span style="margin-right:18px;">女装品牌优选推荐：<strong>${prefF ? `<span style="color:var(--brand);">${prefF.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</strong></span>
+        <span>男装品牌优选推荐：<strong>${prefM ? `<span style="color:var(--brand);">${prefM.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</strong></span>
       </div>
-      <div style="font-size:12px;color:#6b7280;">匹配顺序：商品性别 → 会员性别 → 均未填默认女（1.1 Beta 阶段监控误选率）</div>
+      <span style="font-size:12px;color:var(--text-muted);">性别匹配顺序：商品性别 → 会员性别 → 默认女（1.1 Beta 监控误选率）</span>
     `;
-    document.getElementById('modelCountText').textContent = `共 ${list.length} 条记录`;
+    document.getElementById('modelCountText').textContent = `共 ${list.length} 条`;
     document.getElementById('modelTbody').innerHTML = list.map(m => `
       <tr>
-        <td><div class="model-thumb" style="background:${m.color};"><span>${m.gender==='2'?'女模':'男模'}</span><span style="font-size:10px;opacity:.85;">3:4</span></div></td>
-        <td><div style="font-weight:600;">${m.name}${m.preferred?'<span class="badge-pref">品牌优选推荐</span>':''}</div><div style="font-size:12px;color:#9ca3af;">编号：${m.id}</div></td>
+        <td>
+          <div class="model-cell">
+            <div class="model-thumb" style="background:${m.color};"><span>${m.gender==='2'?'女模':'男模'}</span><span style="font-size:10px;opacity:.85;">3:4</span></div>
+            <div>
+              <div style="font-weight:600;color:var(--link);">${m.name}${m.preferred?'<span class="badge-pref">优选推荐</span>':''}</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${m.id}</div>
+            </div>
+          </div>
+        </td>
         <td>${m.gender==='2'?'女装':'男装'}</td>
         <td><div>${m.height} · ${m.body}</div><div>${m.tags.map(t=>`<span class="tag-chip">${t}</span>`).join('')}</div></td>
         <td><span class="badge-src ${m.source==='local'?'local':''}">${m.source==='moyoo'?'魔柚同步':'本地上传'}</span></td>
-        <td>${m.sort}</td>
         <td>${m.tryons.toLocaleString()}</td>
-        <td><span class="status-dot ${m.status===1?'dot-on':'dot-off'}"><i></i>${m.status===1?'已上架':'已下架'}</span></td>
+        <td><span class="status-dot ${m.status===1?'dot-on':'dot-off'}"><i></i>${m.status===1?'上架中':'已下架'}</span></td>
+        <td>${m.sort}</td>
         <td>
-          <button class="link-btn warn" ${m.preferred||m.status===0?'disabled':''} onclick="setPreferred('${m.id}')">设为优选</button>
-          <button class="link-btn" onclick="toggleStatus('${m.id}')">${m.status===1?'下架':'上架'}</button>
-          <button class="link-btn danger" ${m.status===1?'disabled':''} onclick="deleteModel('${m.id}')">删除</button>
+          <div class="op-links">
+            <button class="link-btn" ${m.preferred||m.status===0?'disabled':''} onclick="setPreferred('${m.id}')">设为优选</button>
+            <span class="op-sep">|</span>
+            <button class="link-btn" onclick="toggleStatus('${m.id}')">${m.status===1?'下架':'上架'}</button>
+            <span class="op-sep">|</span>
+            <button class="link-btn danger" ${m.status===1?'disabled':''} onclick="deleteModel('${m.id}')">删除</button>
+          </div>
         </td>
       </tr>
     `).join('');
   }
 
-  function resetModelFilters() { ['fKeyword','fGender','fSource','fStatus'].forEach(id=>document.getElementById(id).value=''); renderModels(); }
+  function resetModelFilters() { ['fKeyword','fGender','fSource'].forEach(id=>document.getElementById(id).value=''); currentStatusTab='all'; renderModels(); }
   function setPreferred(id) {
     const t = models.find(m=>m.id===id); if(!t) return;
     models.forEach(m=>{ if(m.gender===t.gender) m.preferred=(m.id===id); });
@@ -866,8 +1022,8 @@
       <tr>
         <td style="text-align:center;"><input type="checkbox" class="moyoo-chk" value="${c.id}" ${c.synced?'disabled checked':''}/></td>
         <td style="font-weight:500;">${c.name}</td><td>${c.gender==='2'?'女装':'男装'}</td>
-        <td style="color:#6b7280;">${c.desc}</td>
-        <td>${c.synced?'<span style="color:#9ca3af;">已同步</span>':'<span style="color:#07b32f;">可同步</span>'}</td>
+        <td style="color:var(--text-muted);">${c.desc}</td>
+        <td>${c.synced?'<span style="color:#9ca3af;">已同步</span>':'<span style="color:var(--success);">可同步</span>'}</td>
       </tr>`).join('');
     document.getElementById('moyooModal').classList.add('open');
   }
@@ -887,7 +1043,7 @@
     const isPref = document.getElementById('upPreferred').checked;
     if(isPref) models.forEach(m=>{ if(m.gender===gender) m.preferred=false; });
     models.push({ id:'M00'+(models.length+1), name, gender, height:document.getElementById('upHeight').value, body:document.getElementById('upBody').value, tags:['新上传'], source:'local', sort:models.length+1, tryons:0, status:1, preferred:isPref, color:gender==='2'?'#c86d51':'#3d5a80' });
-    closeModal('uploadModal'); renderModels(); showToast(`已上传并上架「${name}」`);
+    closeModal('uploadModal'); renderModels(); showToast(`已新增并上架「${name}」`);
   }
   function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
@@ -897,8 +1053,8 @@
         <td style="font-weight:500;">${g.name}</td>
         <td>${g.type==='付费会员卡'?'<span class="badge-vip">付费会员卡</span>':'<span class="tag-chip">普通会员卡</span>'}</td>
         <td><label class="switch"><input type="checkbox" ${g.enabled?'checked':''}/><span class="slider"></span></label></td>
-        <td><input class="crm-input" type="number" value="${g.daily}" style="width:90px;"/> 次/天</td>
-        <td><input class="crm-input" type="number" value="${g.monthly}" style="width:90px;"/> 次/月</td>
+        <td><input class="crm-input" type="number" value="${g.daily}" style="width:84px;"/> 次/天</td>
+        <td><input class="crm-input" type="number" value="${g.monthly}" style="width:84px;"/> 次/月</td>
         <td><input class="crm-input" value="${g.text}" style="width:100%;"/></td>
       </tr>`).join('');
   }
@@ -906,7 +1062,7 @@
   function updateUnlockPreview() {
     const on11 = document.getElementById('cfgEnable11').checked;
     document.getElementById('status11Text').textContent = on11 ? '已开启（1.1 独立商业化 A/B 实验）' : '当前已关闭（1.0 免费试点模式）';
-    document.getElementById('status11Text').style.color = on11 ? '#fd9026' : '#6b7280';
+    document.getElementById('status11Text').style.color = on11 ? '#fd9026' : '#909399';
     const blk = document.getElementById('block11Config');
     blk.style.opacity = on11 ? '1' : '.45';
     blk.style.pointerEvents = on11 ? 'auto' : 'none';
@@ -915,8 +1071,8 @@
     if (!on11) {
       box.innerHTML = `
         <div style="font-size:13px;font-weight:700;margin-bottom:6px;">今日免费试穿次数已用完</div>
-        <div style="font-size:12px;color:#6b7280;line-height:1.6;">明日 0 点自动刷新免费额度；你今天已试穿过的款式可随时免费回看。</div>
-        <div style="margin-top:10px;padding:7px;text-align:center;border-radius:4px;background:#f3f4f6;color:#4b5563;font-size:12px;font-weight:600;">1.0 免费试点态（不弹付费墙）</div>
+        <div style="font-size:12px;color:#606266;line-height:1.6;">明日 0 点自动刷新免费额度；你今天已试穿过的款式可随时免费回看。</div>
+        <div style="margin-top:10px;padding:7px;text-align:center;border-radius:4px;background:#f4f4f5;color:#606266;font-size:12px;font-weight:600;">1.0 免费试点态（不弹付费墙）</div>
       `;
       return;
     }
@@ -926,13 +1082,13 @@
     const anchor = document.querySelector('input[name="anchorType"]:checked').value;
     box.innerHTML = `
       <div style="font-size:13px;font-weight:700;margin-bottom:4px;">1.1 实验弹窗 · 主动选择支付方式</div>
-      <div style="font-size:12px;color:#6b7280;margin-bottom:8px;">超值体验包（${t} 次）· <strong style="color:var(--brand);">¥${p}</strong></div>
-      <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;padding:8px;border:1px solid #e5e7eb;border-radius:6px;margin-bottom:8px;">
-        <label style="color:#374151;"><input type="radio" disabled /> 微信支付 ¥${p}（需主动点选）</label>
-        ${balOpt ? `<label style="color:#374151;"><input type="radio" disabled /> 储值余额扣减 ¥${p}（余¥380 · 不默认勾选）</label>` : ''}
+      <div style="font-size:12px;color:#606266;margin-bottom:8px;">超值体验包（${t} 次）· <strong style="color:var(--brand);">¥${p}</strong></div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;padding:8px;border:1px solid #ebeef5;border-radius:6px;margin-bottom:8px;">
+        <label style="color:#303133;"><input type="radio" disabled /> 微信支付 ¥${p}（需主动点选）</label>
+        ${balOpt ? `<label style="color:#303133;"><input type="radio" disabled /> 储值余额扣减 ¥${p}（余¥380 · 不默认勾选）</label>` : ''}
       </div>
       <div style="background:var(--brand);color:#fff;text-align:center;padding:6px;border-radius:4px;font-size:12px;font-weight:600;">选择方式后二次确认解锁</div>
-      <div style="margin-top:8px;padding:8px;border-radius:6px;background:#fff7ef;border:1px solid #ffd4a3;font-size:11.5px;color:#c25e00;">
+      <div style="margin-top:8px;padding:8px;border-radius:6px;background:#fff5eb;border:1px solid #ffd8b0;font-size:11.5px;color:#c25e00;">
         ${anchor==='prepaid'?'对比推荐：储值满 ¥200 立送 50 次 AI 试穿':'对比推荐：开通付费 VIP 卡享每日 20 次免费试穿'}
       </div>
     `;
@@ -940,7 +1096,7 @@
 
   function confirmGuideTouch(btn, name) {
     if (!confirm(`确认由归属导购「${name}」以人工自然话术跟进？（系统不会自动群发试穿窥探消息）`)) return;
-    btn.outerHTML = `<span style="color:#07b32f;font-size:12px;">导购已确认触达 ✓</span>`;
+    btn.outerHTML = `<span style="color:var(--success);font-size:12px;">导购已确认触达 ✓</span>`;
     showToast(`已标记由「${name}」人工确认跟进`);
   }
 
