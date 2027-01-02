@@ -3,386 +3,353 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>会员端小程序 — 一期 1.0 单品 AI 试穿交互原型（v4.0）</title>
+<title>会员端小程序 — AI 试穿</title>
 <style>
   :root {
     --brand: #fd9026;
     --brand-soft: #fff7ef;
     --text: #1f2937;
     --sub: #6b7280;
-    --border: #e5e7eb;
+    --muted: #9ca3af;
+    --border: #ebeef5;
     --danger: #f5222d;
     --success: #07b32f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #eef2f6; color: var(--text); min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; padding: 16px;
+    background: #f0f2f5; color: var(--text); min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px;
+    gap: 12px;
   }
   button { font-family: inherit; cursor: pointer; }
 
-  .demo-bar {
-    width: 100%; max-width: 1120px; background: #fff; border: 1px solid var(--border);
-    border-radius: 10px; padding: 12px 16px; margin-bottom: 18px;
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  /* 顶部极简切换条（仅用于体验不同场景，不在手机内显示） */
+  .sim-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12px; color: var(--sub);
   }
-  .demo-bar-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
-  .demo-pill {
-    padding: 5px 10px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; color: var(--text);
+  .sim-btn {
+    padding: 4px 10px; border-radius: 14px; border: 1px solid #d9d9d9; background: #fff;
+    font-size: 12px; color: var(--sub);
   }
-  .demo-pill:hover { border-color: var(--brand); color: var(--brand); }
-  .demo-pill.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
-  .demo-link {
-    font-size: 12px; color: #1677ff; text-decoration: none; padding: 5px 10px;
-    border: 1px solid #dbeafe; background: #eff6ff; border-radius: 6px;
-  }
+  .sim-btn:hover { border-color: var(--brand); color: var(--brand); }
+  .sim-btn.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .sim-link { color: var(--sub); text-decoration: none; margin-left: 8px; }
+  .sim-link:hover { color: var(--brand); }
 
-  .stage { width: 100%; max-width: 1120px; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
-
+  /* 真实 390x812 手机容器 */
   .phone-shell {
     width: 390px; height: 812px; background: #fff; border-radius: 38px;
-    border: 10px solid #18181b; box-shadow: 0 20px 50px rgba(15, 23, 42, .18);
-    overflow: hidden; position: relative; display: flex; flex-direction: column; flex-shrink: 0;
+    border: 10px solid #1c1c1e; box-shadow: 0 22px 54px rgba(15, 23, 42, .16);
+    overflow: hidden; position: relative; display: flex; flex-direction: column;
   }
-  .status-bar { height: 36px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; background: #fff; flex-shrink: 0; }
-  .wx-capsule { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(0,0,0,.15); border-radius: 14px; padding: 2px 10px; font-size: 11px; color: #333; }
+  .status-bar { height: 38px; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 600; background: #fff; flex-shrink: 0; }
+  .wx-capsule { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(0,0,0,.14); border-radius: 14px; padding: 2px 10px; font-size: 11px; color: #333; }
 
   .mp-screen { display: none; flex: 1; flex-direction: column; overflow: hidden; background: #f7f8fa; }
   .mp-screen.active { display: flex; }
   .mp-scroll { flex: 1; overflow-y: auto; }
 
-  .nav-header { height: 44px; padding: 0 14px; background: #fff; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; }
+  .nav-header { height: 42px; padding: 0 14px; background: #fff; border-bottom: 1px solid #f2f3f5; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; flex-shrink: 0; }
+
+  /* 商详页 */
   .hero-box {
-    position: relative; height: 390px;
-    background: linear-gradient(160deg, #f3e8df 0%, #e5cfc0 55%, #d6b69d 100%);
+    position: relative; height: 400px;
+    background: linear-gradient(160deg, #f3e8df 0%, #e6d1c2 55%, #d6b69d 100%);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
   }
-  .garment-visual {
-    width: 190px; height: 256px; border-radius: 16px; background: rgba(255,255,255,.8);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 16px;
-    box-shadow: 0 10px 24px rgba(120, 72, 42, .12);
+  .garment-card {
+    width: 204px; height: 274px; border-radius: 16px; background: rgba(255,255,255,.84);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px;
+    box-shadow: 0 12px 26px rgba(120, 72, 42, .12);
   }
+  .img-dots { position: absolute; left: 14px; bottom: 16px; background: rgba(0,0,0,.38); color: #fff; font-size: 11px; padding: 2px 9px; border-radius: 10px; }
   .ai-entry-btn {
-    position: absolute; right: 14px; bottom: 16px;
-    background: linear-gradient(135deg, #18181b 0%, #374151 100%);
-    color: #fff; border: 1.5px solid #fdba74; border-radius: 24px;
-    padding: 8px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px;
+    position: absolute; right: 14px; bottom: 14px;
+    background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+    color: #fff; border: 1.5px solid #fdba74; border-radius: 22px;
+    padding: 8px 15px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 5px;
     box-shadow: 0 8px 20px rgba(0,0,0,.22);
   }
   .detail-card { background: #fff; padding: 14px 16px; margin-bottom: 8px; }
-  .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+  .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 6px; }
   .price-now { font-size: 24px; font-weight: 700; color: #e11d48; }
-  .price-tag { font-size: 13px; color: #9ca3af; text-decoration: line-through; }
-  .goods-title { font-size: 15px; font-weight: 600; line-height: 1.45; }
+  .price-tag { font-size: 13px; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+  .goods-title { font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); }
+  .spec-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; background: #fff; margin-bottom: 8px; font-size: 13px; cursor: pointer; }
+  .spec-k { color: var(--muted); margin-right: 12px; }
+  .service-tags { display: flex; gap: 12px; font-size: 11.5px; color: var(--sub); margin-top: 8px; }
 
   .mp-bottom-bar { height: 60px; background: #fff; border-top: 1px solid #f0f0f0; padding: 8px 12px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .icon-mini { width: 44px; text-align: center; font-size: 10px; color: var(--sub); background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .btn-cart { flex: 1; height: 40px; border-radius: 20px; border: 1px solid var(--brand); background: var(--brand-soft); color: var(--brand); font-size: 13px; font-weight: 600; }
-  .btn-buy { flex: 1; height: 40px; border-radius: 20px; border: none; background: var(--brand); color: #fff; font-size: 13px; font-weight: 600; }
+  .icon-mini { width: 42px; text-align: center; font-size: 10px; color: var(--sub); background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .btn-cart { flex: 1; height: 40px; border-radius: 20px; border: 1px solid var(--brand); background: var(--brand-soft); color: var(--brand); font-size: 13.5px; font-weight: 600; }
+  .btn-buy { flex: 1; height: 40px; border-radius: 20px; border: none; background: var(--brand); color: #fff; font-size: 13.5px; font-weight: 600; }
 
-  /* 单品 AI 试穿页 */
-  .tryon-top { padding: 8px 12px; background: #fff; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
-  .avatar-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; background: #f3f4f6; border-radius: 16px; font-size: 12px; font-weight: 600; border: none; }
-  .quota-chip { padding: 4px 9px; border-radius: 14px; font-size: 11px; font-weight: 600; background: var(--brand-soft); color: #c25e00; border: 1px solid #ffd8a8; }
+  /* AI 试穿页 */
+  .tryon-top { padding: 8px 12px; background: #fff; border-bottom: 1px solid #f2f3f5; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+  .avatar-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; background: #f3f4f6; border-radius: 16px; font-size: 12.5px; font-weight: 600; border: none; color: var(--text); }
+  .quota-chip { padding: 4px 10px; border-radius: 14px; font-size: 11.5px; font-weight: 500; background: var(--brand-soft); color: #c25e00; border: 1px solid #ffd8a8; }
 
   .tryon-stage {
-    position: relative; height: 375px; margin: 10px 12px 8px; border-radius: 14px;
+    position: relative; flex: 1; min-height: 360px; margin: 10px 12px 8px; border-radius: 16px;
     overflow: hidden; background: linear-gradient(175deg, #f8f4f0 0%, #eadfd4 100%);
-    border: 1px solid #e7ddd3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    border: 1px solid #e7ddd3; display: flex; align-items: center; justify-content: center;
   }
   .model-figure {
-    width: 200px; height: 300px; border-radius: 14px; background: #fff;
+    width: 210px; height: 312px; border-radius: 16px; background: #fff;
     border: 1px solid rgba(0,0,0,.06); display: flex; flex-direction: column;
     align-items: center; justify-content: space-between; padding: 14px 12px;
-    box-shadow: 0 10px 26px rgba(0,0,0,.08); text-align: center;
+    box-shadow: 0 10px 28px rgba(0,0,0,.08); text-align: center;
   }
-  .trust-banner {
-    position: absolute; left: 8px; right: 8px; bottom: 8px; font-size: 10.5px; text-align: center;
-    background: rgba(24,24,27,.72); color: #fff; padding: 4px 8px; border-radius: 6px;
+  .ai-note {
+    position: absolute; left: 10px; right: 10px; bottom: 8px; font-size: 10.5px; text-align: center;
+    background: rgba(24,24,27,.62); color: rgba(255,255,255,.92); padding: 4px 8px; border-radius: 6px;
   }
-  .cache-tag { position: absolute; left: 10px; top: 10px; font-size: 11px; background: rgba(7,179,47,.9); color: #fff; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
   .loading-mask {
-    position: absolute; inset: 0; background: rgba(24,24,27,.72); color: #fff;
-    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 5; font-size: 13px;
+    position: absolute; inset: 0; background: rgba(24,24,27,.68); color: #fff;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 5; font-size: 13px;
   }
   .loading-mask.show { display: flex; }
 
-  .color-row { padding: 4px 12px 8px; display: flex; gap: 8px; overflow-x: auto; flex-shrink: 0; }
+  .color-row { padding: 2px 12px 8px; display: flex; gap: 8px; flex-shrink: 0; }
   .color-chip {
-    flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 8px;
-    padding: 8px; text-align: center; font-size: 12px; cursor: pointer;
+    flex: 1; background: #fff; border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 8px 6px; display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 12.5px; cursor: pointer;
   }
-  .color-chip.active { border-color: var(--brand); background: #fffaf5; font-weight: 600; }
+  .color-chip.active { border-color: var(--brand); background: #fffaf5; font-weight: 600; color: var(--brand); }
+  .color-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.1); }
 
   .size-assist-bar {
-    margin: 0 12px 8px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid var(--border);
-    display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; flex-shrink: 0;
+    margin: 0 12px 8px; padding: 8px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; font-size: 12px; flex-shrink: 0;
   }
 
   .tryon-footer { background: #fff; border-top: 1px solid #f0f0f0; padding: 10px 12px; flex-shrink: 0; }
 
-  /* 抽屉浮层 */
-  .sheet-mask { position: absolute; inset: 0; background: rgba(0,0,0,.5); z-index: 40; display: none; align-items: flex-end; justify-content: center; }
+  /* 底部抽屉 */
+  .sheet-mask { position: absolute; inset: 0; background: rgba(0,0,0,.48); z-index: 40; display: none; align-items: flex-end; justify-content: center; }
   .sheet-mask.open { display: flex; }
-  .sheet-body { width: 100%; background: #fff; border-radius: 16px 16px 0 0; padding: 16px; max-height: 84%; overflow-y: auto; }
+  .sheet-body { width: 100%; background: #fff; border-radius: 16px 16px 0 0; padding: 16px; max-height: 82%; overflow-y: auto; }
   .sheet-hd { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; margin-bottom: 12px; }
   .photo-guide-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 10px; }
-  .pg-item { background: #fff; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 10.5px; color: #7c2d12; }
-  .fail-box { display: none; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 9px 10px; margin-top: 8px; font-size: 11.5px; color: #be123c; }
+  .pg-item { background: #fff; border: 1px solid #fed7aa; border-radius: 6px; padding: 6px 4px; text-align: center; font-size: 11px; color: #7c2d12; }
+  .fail-box { display: none; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 8px; padding: 10px; margin-top: 8px; font-size: 12px; color: #be123c; }
   .fail-box.show { display: block; }
 
   .gender-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .gender-btn { height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 12px; font-weight: 600; color: var(--sub); }
-  .gender-btn.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .gender-btn { height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-size: 12.5px; font-weight: 500; color: var(--sub); }
+  .gender-btn.active { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
   .model-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .m-card { border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 5px; text-align: center; font-size: 11px; cursor: pointer; position: relative; }
+  .m-card { border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 5px; text-align: center; font-size: 11.5px; cursor: pointer; position: relative; }
   .m-card.active { border-color: var(--brand); background: #fffaf5; }
   .m-pref { position: absolute; top: 4px; left: 4px; font-size: 9px; background: var(--brand); color: #fff; padding: 1px 4px; border-radius: 3px; }
 
   .sku-grid { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px; }
-  .sku-btn { padding: 6px 14px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; font-size: 12px; }
-  .sku-btn.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); font-weight: 700; }
-  .sku-btn:disabled { background: #f3f4f6; color: #9ca3af; text-decoration: line-through; cursor: not-allowed; }
+  .sku-btn { padding: 7px 16px; border-radius: 6px; border: 1px solid #d1d5db; background: #fff; font-size: 12.5px; position: relative; }
+  .sku-btn.active { border-color: var(--brand); background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  .sku-btn:disabled { background: #f3f4f6; color: #9ca3af; cursor: not-allowed; }
+  .usual-tag { font-size: 10px; color: #059669; background: #ecfdf5; padding: 0 4px; border-radius: 3px; margin-left: 4px; }
 
   .pay-opt {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 10px; border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 12.5px; cursor: pointer;
+    padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 8px; font-size: 13px; cursor: pointer;
   }
   .pay-opt.picked { border-color: var(--brand); background: #fffaf5; }
 
-  .guide-panel { flex: 1; min-width: 300px; max-width: 660px; display: flex; flex-direction: column; gap: 14px; }
-  .guide-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-  .guide-card h2 { font-size: 15px; margin-bottom: 8px; }
-  .guide-card ul { padding-left: 18px; font-size: 13px; color: var(--sub); line-height: 1.75; }
-  .guide-card strong { color: var(--text); }
-  .state-kv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 12px; }
-  .kv-item { background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 10px; }
-
-  .mp-toast { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); background: rgba(24,24,27,.9); color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 12px; z-index: 80; display: none; white-space: nowrap; }
+  .mp-toast { position: absolute; top: 88px; left: 50%; transform: translateX(-50%); background: rgba(24,24,27,.88); color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 12px; z-index: 80; display: none; white-space: nowrap; }
   .mp-toast.show { display: block; }
 </style>
 </head>
 <body>
 
-<div class="demo-bar">
-  <div class="demo-bar-left">
-    <strong>评审演练预设：</strong>
-    <button class="demo-pill active" onclick="applyPreset('v10', this)">① 一期 1.0 免费试点（正常）</button>
-    <button class="demo-pill" onclick="applyPreset('photoFail', this)">② 测拍照质检失败与重试（不扣次）</button>
-    <button class="demo-pill" onclick="applyPreset('noSizeHist', this)">③ 无常穿码新客（不硬猜尺码）</button>
-    <button class="demo-pill" onclick="applyPreset('exp11', this)">④ 一期 1.1 商业化实验（主动选储值）</button>
-  </div>
-  <div style="display:flex;gap:8px;">
-    <a class="demo-link" href="./prototype-admin.html">打开运营后台原型 ↗</a>
-    <a class="demo-link" href="./prd-phase1.html">一期 PRD v4.0 ↗</a>
-    <a class="demo-link" href="./index.html">门户首页</a>
-  </div>
+<div class="sim-bar">
+  <button class="sim-btn active" onclick="applyPreset('v10', this)">商品详情</button>
+  <button class="sim-btn" onclick="applyPreset('photoFail', this)">照片未通过态</button>
+  <button class="sim-btn" onclick="applyPreset('noSizeHist', this)">无常穿码态</button>
+  <button class="sim-btn" onclick="applyPreset('exp11', this)">加次购买态</button>
+  <a class="sim-link" href="./prototype-admin.html">运营后台 ↗</a>
 </div>
 
-<div class="stage">
-  <div class="phone-shell">
-    <div class="status-bar">
-      <span>09:41</span>
-      <span class="wx-capsule">··· | ◉</span>
+<div class="phone-shell">
+  <div class="status-bar">
+    <span>09:41</span>
+    <span class="wx-capsule">··· | ◉</span>
+  </div>
+
+  <!-- ==================== 屏幕 1：商品详情页 ==================== -->
+  <div id="screen-detail" class="mp-screen active">
+    <div class="nav-header">
+      <span style="font-size:18px;font-weight:400;">‹</span>
+      <span>商品详情</span>
+      <span style="font-size:15px;color:#6b7280;" onclick="mpToast('已分享商品')">↗</span>
     </div>
-
-    <!-- ==================== 屏幕 1：商详页（极简克制，仅单品 AI 试穿入口） ==================== -->
-    <div id="screen-detail" class="mp-screen active">
-      <div class="nav-header">
-        <span>←</span>
-        <span>商品详情</span>
-        <span id="detailModeBadge" style="font-size:11px;color:#07b32f;">1.0 免费试点</span>
-      </div>
-      <div class="mp-scroll">
-        <div class="hero-box">
-          <div class="garment-visual">
-            <div style="font-size:12px;color:#9a3412;font-weight:600;margin-bottom:8px;">2026 早冬新品 · 女装</div>
-            <div style="width:110px;height:130px;border-radius:12px;background:#b45309;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;padding:8px;">法式焦糖色<br/>短款羊毛外套</div>
-            <div style="font-size:11px;color:#6b7280;margin-top:10px;">焦糖棕 / 燕麦白 / 经典黑</div>
-          </div>
-          <button class="ai-entry-btn" onclick="openSingleTryOn()">
-            <span style="color:#fd9026;">✦</span> AI 试穿
-          </button>
+    <div class="mp-scroll">
+      <div class="hero-box">
+        <div class="garment-card">
+          <div style="font-size:11.5px;color:#9a3412;margin-bottom:8px;">2026 早冬新品</div>
+          <div style="width:120px;height:148px;border-radius:12px;background:#b45309;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:600;padding:10px;line-height:1.4;">法式焦糖色<br/>短款羊毛外套</div>
+          <div style="font-size:11px;color:#6b7280;margin-top:10px;">焦糖棕 · 燕麦白 · 经典黑</div>
         </div>
-
-        <div class="detail-card">
-          <div class="price-row">
-            <span class="price-now">¥899</span>
-            <span class="price-tag">¥1,299</span>
-          </div>
-          <div class="goods-title">【早冬新品】法式焦糖色双面羊毛短款外套 显高通勤百搭</div>
-          <div style="margin-top:8px;font-size:12px;color:#6b7280;">版型：标准微宽松 · 尺码：S / M / L（XL 暂缺）</div>
-        </div>
-
-        <div class="detail-card" style="font-size:12px;color:#6b7280;line-height:1.7;">
-          <div style="font-weight:600;color:var(--text);margin-bottom:4px;">一期 1.0 聚焦验证范围说明</div>
-          <div>• 商详页干净克制：不加悬浮试衣篮，不做多件叠穿/混搭</div>
-          <div>• 仅同运营中心在架有库存且有权限商品露出「✦ AI 试穿」</div>
-        </div>
-      </div>
-
-      <div class="mp-bottom-bar">
-        <button class="icon-mini" onclick="mpToast('已返回首页')"><span>🏠</span><span>首页</span></button>
-        <button class="icon-mini" onclick="mpToast('购物车当前 0 件')"><span>🛒</span><span>购物车</span></button>
-        <button class="btn-cart" onclick="openSkuSheet('cart')">加入购物车</button>
-        <button class="btn-buy" onclick="openSkuSheet('buy')">立即购买</button>
-      </div>
-    </div>
-
-    <!-- ==================== 屏幕 2：单品 AI 试穿页 ==================== -->
-    <div id="screen-tryon" class="mp-screen">
-      <div class="tryon-top">
-        <button style="background:none;border:none;font-size:16px;" onclick="goScreen('detail')">←</button>
-        <button class="avatar-chip" onclick="openAvatarSheet()">
-          <span id="activeAvatarDot" style="width:16px;height:16px;border-radius:50%;background:#0f766e;display:inline-block;"></span>
-          <span id="activeAvatarLabel">上传本人照看上身</span>
-          <span style="font-size:10px;color:#6b7280;">▼</span>
+        <div class="img-dots">1 / 5</div>
+        <button class="ai-entry-btn" onclick="openSingleTryOn()">
+          <span style="color:#fd9026;">✦</span> AI 试穿
         </button>
-        <button class="quota-chip" id="quotaChip" onclick="handleQuotaClick()">今日余 1 次</button>
       </div>
 
-      <!-- 主效果图区 -->
-      <div class="tryon-stage">
-        <div class="cache-tag" id="cacheTag">爆款缓存秒出 · 免扣次</div>
-        <div class="model-figure">
-          <div style="font-size:11px;color:#6b7280;" id="figModelInfo">平台优选备选 · 林溪（女装）</div>
-          <div id="figTop" style="width:100%;padding:28px 10px;border-radius:10px;background:#b45309;color:#fff;font-size:13px;font-weight:700;">法式焦糖羊毛外套<div style="font-size:11px;font-weight:400;margin-top:4px;opacity:.9;">单品上身模拟图</div></div>
-          <button style="height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:600;" onclick="openAvatarSheet()">
-            <span id="mainCtaBtnText">📷 拍/传本人照看真实上身</span>
-          </button>
+      <div class="detail-card">
+        <div class="price-row">
+          <div><span class="price-now">¥899</span><span class="price-tag">¥1,299</span></div>
+          <span style="font-size:12px;color:var(--muted);">已售 326 件</span>
         </div>
-        <div class="trust-banner">AI 外观效果模拟，仅供参考，不代表真实版型与尺码合身度</div>
-        <div class="loading-mask" id="tryonLoading">
-          <div>✦ 魔柚单品试穿生成中...</div>
-          <div style="font-size:11px;opacity:.85;">如遇生成失败将自动退回次数</div>
+        <div class="goods-title">法式焦糖色双面羊毛短款外套 显高通勤百搭</div>
+        <div class="service-tags">
+          <span>✓ 正品保障</span>
+          <span>✓ 7天无理由退换</span>
+          <span>✓ 顺丰包邮</span>
         </div>
       </div>
 
-      <!-- 同款换色（一期仅单品换色） -->
-      <div class="color-row">
-        <div class="color-chip active" onclick="tryColor('法式焦糖羊毛外套','#b45309',true,this)">
-          焦糖棕<div style="font-size:10px;color:#059669;margin-top:2px;">缓存免扣</div>
-        </div>
-        <div class="color-chip" onclick="tryColor('法式燕麦白羊毛外套','#c9bfb3',false,this)">
-          燕麦白<div style="font-size:10px;color:#6b7280;margin-top:2px;">扣 1 次</div>
-        </div>
-        <div class="color-chip" onclick="tryColor('法式经典黑羊毛外套','#27272a',false,this)">
-          经典黑<div style="font-size:10px;color:#6b7280;margin-top:2px;">扣 1 次</div>
-        </div>
+      <div class="spec-row" onclick="openSkuSheet('cart')">
+        <div><span class="spec-k">选择</span><span>焦糖棕 · S / M / L</span></div>
+        <span style="color:var(--muted);">›</span>
       </div>
 
-      <!-- 轻量尺码辅助条 -->
-      <div class="size-assist-bar">
-        <span id="sizeAssistText" style="color:#374151;">📏 你历史常穿 <strong>M 码</strong> · 本款版型标准</span>
-        <button style="background:none;border:none;color:#1677ff;font-size:11.5px;font-weight:600;" onclick="openSkuSheet('cart')">看尺码表 &gt;</button>
-      </div>
-
-      <!-- 底部加购条（强制经 SkuPopup 选码） -->
-      <div class="tryon-footer">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <div>
-            <div style="font-size:11px;color:#6b7280;">选码后加购/购买</div>
-            <div style="font-size:18px;font-weight:700;color:#e11d48;">¥899</div>
-          </div>
-          <button class="btn-cart" style="flex:0 0 110px;" onclick="openSkuSheet('cart')">选码加购</button>
-          <button class="btn-buy" style="flex:0 0 110px;" onclick="openSkuSheet('buy')">选码购买</button>
+      <div class="detail-card">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">商品参数</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:12px;color:var(--sub);">
+          <div>材质：100% 绵羊毛</div>
+          <div>版型：标准微宽松</div>
+          <div>厚薄：秋冬适中</div>
+          <div>风格：法式通勤</div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 抽屉 M3：本人拍照引导（主路径）+ 平台模特备选 ==================== -->
-    <div class="sheet-mask" id="avatarSheet">
-      <div class="sheet-body">
-        <div class="sheet-hd">
-          <span>试穿形象设置</span>
-          <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('avatarSheet')">×</button>
-        </div>
-
-        <!-- 主路径：本人照片 + 拍照引导 + 失败恢复 -->
-        <div style="border:1.5px solid var(--brand);background:#fffaf5;border-radius:10px;padding:12px;margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13.5px;color:#9a3412;">主推 · 拍/传本人正面照（真实上身）</strong>
-            <button id="btnDelSelf" style="display:none;background:none;border:none;color:var(--danger);font-size:11px;font-weight:600;" onclick="deleteSelfPhoto()">一键彻底删除</button>
-          </div>
-          <div class="photo-guide-grid">
-            <div class="pg-item">🧍<br/>正面全身/大半身</div>
-            <div class="pg-item">☀️<br/>光线明亮均匀</div>
-            <div class="pg-item">👤<br/>单人无遮挡</div>
-          </div>
-          <label style="display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#6b7280;margin-bottom:10px;line-height:1.45;">
-            <input type="checkbox" id="consentChk" style="margin-top:2px;" />
-            <span>同意《AI 试穿人像隐私协议》：照片仅用于本人 AI 试穿，未活跃 90 天自动清理，随时可一键彻底删除（底层供应商不留存不训练）。</span>
-          </label>
-          <div style="display:flex;gap:8px;">
-            <button style="flex:1;height:34px;border-radius:8px;border:none;background:var(--brand);color:#fff;font-size:12.5px;font-weight:600;" onclick="uploadSelfPhoto(false)">上传合规照片</button>
-            <button style="flex:1;height:34px;border-radius:8px;border:1px solid #fda4af;background:#fff;color:#e11d48;font-size:12px;" onclick="uploadSelfPhoto(true)">模拟质检失败</button>
-          </div>
-          <div class="fail-box" id="photoFailBox">
-            <strong>质检未通过：光线过暗且手臂遮挡腰线</strong>（本次未扣次数）<br/>
-            请移步明亮处正面站立重拍，或先选用下方平台模特试穿。
-            <div style="margin-top:6px;display:flex;gap:8px;">
-              <button style="padding:3px 10px;border-radius:4px;border:none;background:#e11d48;color:#fff;font-size:11px;" onclick="uploadSelfPhoto(false)">一键重拍/重选</button>
-              <button style="padding:3px 10px;border-radius:4px;border:1px solid #d1d5db;background:#fff;color:#374151;font-size:11px;" onclick="document.getElementById('photoFailBox').classList.remove('show')">先用平台模特</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 备选：平台 AI 模特 -->
-        <div style="font-size:12px;font-weight:600;color:#4b5563;margin-bottom:8px;">暂不传照？选用平台 AI 模特（品牌优选备选）：</div>
-        <div class="gender-seg">
-          <button class="gender-btn active" id="gBtn2" onclick="selectGender('2')">女装模特</button>
-          <button class="gender-btn" id="gBtn1" onclick="selectGender('1')">男装模特</button>
-        </div>
-        <div class="model-grid" id="avatarGrid"></div>
-      </div>
-    </div>
-
-    <!-- ==================== 弹窗 M4：加购前必选尺码（轻量尺码辅助，不硬猜） ==================== -->
-    <div class="sheet-mask" id="skuSheet">
-      <div class="sheet-body">
-        <div class="sheet-hd">
-          <span>选择尺码规格（加购前必选）</span>
-          <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('skuSheet')">×</button>
-        </div>
-        <div id="skuSizeGuideBox" style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:10px;font-size:12px;margin-bottom:10px;"></div>
-        <div style="font-size:12px;font-weight:600;margin-bottom:6px;">请选择尺码（售罄码已自动置灰拦截）：</div>
-        <div class="sku-grid" id="skuBtns">
-          <button class="sku-btn" onclick="pickSku('S',this)">S 码（有货）</button>
-          <button class="sku-btn" onclick="pickSku('M',this)">M 码（有货）</button>
-          <button class="sku-btn" onclick="pickSku('L',this)">L 码（有货）</button>
-          <button class="sku-btn" disabled>XL 码（已售罄）</button>
-        </div>
-        <div style="font-size:11px;color:#6b7280;margin-bottom:12px;">温馨提示：AI 试穿仅模拟外观，请结合尺码表确认合身度后再下单。</div>
-        <button style="width:100%;height:40px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13.5px;font-weight:700;" onclick="confirmSkuAdd()">确认尺码并提交</button>
-      </div>
-    </div>
-
-    <!-- ==================== 弹窗 M5：额度用完提示（1.0 免费试点 vs 1.1 主动选储值实验） ==================== -->
-    <div class="sheet-mask" id="quotaSheet">
-      <div class="sheet-body" id="quotaSheetBody"></div>
-    </div>
-
-    <div class="mp-toast" id="mpToast"></div>
-  </div>
-
-  <!-- 右侧实时状态与验收指引 -->
-  <div class="guide-panel">
-    <div class="guide-card">
-      <h2>当前模拟会员与实验实时状态</h2>
-      <div class="state-kv" id="stateMonitor"></div>
-    </div>
-
-    <div class="guide-card">
-      <h2>一期 1.0 聚焦验证要点（对照 Codex 评审逐项可测）</h2>
-      <ul>
-        <li><strong>只做商详单品试穿</strong>：已移除悬浮试衣篮、多件叠穿与混搭推荐，商详页只保留克制的「✦ AI 试穿」单品入口。</li>
-        <li><strong>本人拍照主路径 + 失败不扣次</strong>：在试穿页点「📷 拍/传本人照」，可体验全身/光线/无遮挡指引、隐私协议（用途+90天自动清理+一键彻底删除），并可点<strong>「模拟质检失败」</strong>验证明确原因提示、一键重试且<strong>不扣免费次数</strong>。</li>
-        <li><strong>信任边界 + 轻量尺码辅助（不硬猜）</strong>：效果图固定展示「AI 外观效果模拟，不代表真实版型与尺码合身度」；点加购/购买强制弹尺码选择；切顶部预设③可看“无历史购买记录时不硬猜尺码，直接引导尺码表”。</li>
-        <li><strong>1.0 免费试点 vs 1.1 主动选储值实验</strong>：默认预设①额度归零后温和提示明日刷新（不弹付费墙）；切顶部预设④可演练 1.1 商业化实验——<strong>支付方式绝不默认勾选储值直扣</strong>，必须由用户主动点选储值或微信并二次确认。</li>
-      </ul>
+    <div class="mp-bottom-bar">
+      <button class="icon-mini" onclick="mpToast('首页')"><span>🏠</span><span>首页</span></button>
+      <button class="icon-mini" onclick="mpToast('购物车')"><span>🛒</span><span>购物车</span></button>
+      <button class="btn-cart" onclick="openSkuSheet('cart')">加入购物车</button>
+      <button class="btn-buy" onclick="openSkuSheet('buy')">立即购买</button>
     </div>
   </div>
+
+  <!-- ==================== 屏幕 2：AI 试穿页 ==================== -->
+  <div id="screen-tryon" class="mp-screen">
+    <div class="tryon-top">
+      <button style="background:none;border:none;font-size:20px;padding:0 4px;" onclick="goScreen('detail')">‹</button>
+      <button class="avatar-chip" onclick="openAvatarSheet()">
+        <span id="activeAvatarDot" style="width:16px;height:16px;border-radius:50%;background:#d97757;display:inline-block;"></span>
+        <span id="activeAvatarLabel">林溪 · 平台模特</span>
+        <span style="font-size:10px;color:#6b7280;">▼</span>
+      </button>
+      <button class="quota-chip" id="quotaChip" onclick="openQuotaSheet()">今日余 1 次</button>
+    </div>
+
+    <div class="tryon-stage">
+      <div class="model-figure">
+        <div style="font-size:11.5px;color:#6b7280;" id="figModelInfo">林溪 · 女装模特</div>
+        <div id="figTop" style="width:100%;padding:32px 10px;border-radius:12px;background:#b45309;color:#fff;font-size:13.5px;font-weight:600;line-height:1.45;">法式焦糖羊毛外套<div style="font-size:11px;font-weight:400;margin-top:4px;opacity:.88;">上身效果图</div></div>
+        <button style="height:28px;padding:0 12px;border-radius:14px;border:1px solid var(--brand);background:var(--brand-soft);color:var(--brand);font-size:11.5px;font-weight:600;" onclick="openAvatarSheet()">
+          <span id="mainCtaBtnText">📷 拍/传本人照试穿</span>
+        </button>
+      </div>
+      <div class="ai-note">AI 试穿效果仅供参考，实际版型与合身度请参照尺码表</div>
+      <div class="loading-mask" id="tryonLoading">
+        <div>✦ 正在为您生成试穿效果...</div>
+      </div>
+    </div>
+
+    <div class="color-row">
+      <div class="color-chip active" onclick="tryColor('法式焦糖羊毛外套','#b45309',true,this)">
+        <span class="color-dot" style="background:#b45309;"></span>焦糖棕
+      </div>
+      <div class="color-chip" onclick="tryColor('法式燕麦白羊毛外套','#c9bfb3',false,this)">
+        <span class="color-dot" style="background:#c9bfb3;"></span>燕麦白
+      </div>
+      <div class="color-chip" onclick="tryColor('法式经典黑羊毛外套','#27272a',false,this)">
+        <span class="color-dot" style="background:#27272a;"></span>经典黑
+      </div>
+    </div>
+
+    <div class="size-assist-bar" onclick="openSkuSheet('cart')" style="cursor:pointer;">
+      <span id="sizeAssistText" style="color:#374151;">历史常穿 <strong>M 码</strong> · 版型标准</span>
+      <span style="color:#1677ff;font-weight:500;">尺码表 ›</span>
+    </div>
+
+    <div class="tryon-footer">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div>
+          <div style="font-size:19px;font-weight:700;color:#e11d48;">¥899</div>
+        </div>
+        <button class="btn-cart" style="flex:0 0 116px;" onclick="openSkuSheet('cart')">加入购物车</button>
+        <button class="btn-buy" style="flex:0 0 116px;" onclick="openSkuSheet('buy')">立即购买</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 抽屉：切换试穿形象 ==================== -->
+  <div class="sheet-mask" id="avatarSheet">
+    <div class="sheet-body">
+      <div class="sheet-hd">
+        <span>切换试穿形象</span>
+        <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('avatarSheet')">×</button>
+      </div>
+
+      <div style="border:1.5px solid var(--brand);background:#fffaf5;border-radius:10px;padding:12px;margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-size:13.5px;color:#9a3412;">上传本人照试穿</strong>
+          <button id="btnDelSelf" style="display:none;background:none;border:none;color:var(--danger);font-size:11.5px;" onclick="deleteSelfPhoto()">删除本人照</button>
+        </div>
+        <div class="photo-guide-grid">
+          <div class="pg-item">🧍<br/>正面全身/半身</div>
+          <div class="pg-item">☀️<br/>光线明亮</div>
+          <div class="pg-item">👤<br/>单人无遮挡</div>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:6px;font-size:11px;color:#6b7280;margin-bottom:10px;line-height:1.45;">
+          <input type="checkbox" id="consentChk" style="margin-top:2px;" />
+          <span>同意《人像使用说明》：仅用于本人 AI 试穿，未活跃 90 天自动清理，随时可彻底删除。</span>
+        </label>
+        <button style="width:100%;height:36px;border-radius:18px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;" onclick="uploadSelfPhoto(false)">拍照 / 从相册选择</button>
+        <div class="fail-box" id="photoFailBox">
+          <strong>照片未通过：光线较暗或人物有遮挡</strong>（未扣次数）<br/>
+          请移步明亮处正面站立重拍，或先用下方模特试穿。
+          <div style="margin-top:8px;display:flex;gap:8px;">
+            <button style="padding:4px 12px;border-radius:12px;border:none;background:#e11d48;color:#fff;font-size:11.5px;" onclick="uploadSelfPhoto(false)">重新拍摄</button>
+            <button style="padding:4px 12px;border-radius:12px;border:1px solid #d1d5db;background:#fff;color:#374151;font-size:11.5px;" onclick="document.getElementById('photoFailBox').classList.remove('show')">先用模特</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="font-size:12.5px;font-weight:600;color:#4b5563;margin-bottom:8px;">或选择平台模特</div>
+      <div class="gender-seg">
+        <button class="gender-btn active" id="gBtn2" onclick="selectGender('2')">女装模特</button>
+        <button class="gender-btn" id="gBtn1" onclick="selectGender('1')">男装模特</button>
+      </div>
+      <div class="model-grid" id="avatarGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：选择尺码 ==================== -->
+  <div class="sheet-mask" id="skuSheet">
+    <div class="sheet-body">
+      <div class="sheet-hd">
+        <span>选择尺码</span>
+        <button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('skuSheet')">×</button>
+      </div>
+      <div id="skuSizeGuideBox" style="background:#f8fafc;border:1px solid #ebeef5;border-radius:8px;padding:10px;font-size:12px;margin-bottom:10px;"></div>
+      <div class="sku-grid" id="skuBtns"></div>
+      <button id="skuConfirmBtn" style="width:100%;height:40px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;" onclick="confirmSkuAdd()">确定</button>
+    </div>
+  </div>
+
+  <!-- ==================== 弹窗：试穿次数 ==================== -->
+  <div class="sheet-mask" id="quotaSheet">
+    <div class="sheet-body" id="quotaSheetBody"></div>
+  </div>
+
+  <div class="mp-toast" id="mpToast"></div>
 </div>
 
 <script>
@@ -398,11 +365,11 @@
   };
 
   const state = {
-    mode: 'v10', // v10 (free pilot) or exp11 (commercialization experiment)
+    mode: 'v10',
     gender: '2',
     avatarType: 'platform',
     avatarId: 'M001',
-    avatarName: '平台优选 · 林溪',
+    avatarName: '林溪 · 平台模特',
     avatarColor: '#d97757',
     hasSelfPhoto: false,
     freeTimes: 1,
@@ -411,47 +378,37 @@
     usualSize: 'M',
     selectedSku: '',
     skuAction: 'cart',
-    pickedPayChannel: '', // STRICTLY EMPTY BY DEFAULT (never pre-check balance!)
-    failCount: 0,
+    pickedPayChannel: '',
     pendingAction: null
   };
 
   function mpToast(msg) {
     const el = document.getElementById('mpToast');
     el.textContent = msg; el.classList.add('show');
-    clearTimeout(window._mpt); window._mpt = setTimeout(() => el.classList.remove('show'), 2300);
+    clearTimeout(window._mpt); window._mpt = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
   function syncUI() {
-    document.getElementById('detailModeBadge').textContent = state.mode === 'v10' ? '1.0 免费试点' : '1.1 实验组';
     document.getElementById('quotaChip').textContent = state.freeTimes > 0 ? `今日余 ${state.freeTimes} 次` : '今日余 0 次';
     document.getElementById('activeAvatarLabel').textContent = state.avatarName;
     document.getElementById('activeAvatarDot').style.background = state.avatarColor;
     document.getElementById('figModelInfo').textContent = state.avatarType === 'user'
-      ? '本人照片底模 · 仅本人可见'
-      : `${state.gender==='2'?'女装':'男装'} · ${state.avatarName}（免传照备选）`;
-    document.getElementById('mainCtaBtnText').textContent = state.hasSelfPhoto ? '📷 替换/删除本人照' : '📷 拍/传本人照看真实上身';
+      ? '我的本人形象'
+      : `${state.avatarName}`;
+    document.getElementById('mainCtaBtnText').textContent = state.hasSelfPhoto ? '📷 更换 / 删除本人照' : '📷 拍/传本人照试穿';
     document.getElementById('btnDelSelf').style.display = state.hasSelfPhoto ? 'inline-block' : 'none';
-
     document.getElementById('sizeAssistText').innerHTML = state.hasSizeHistory
-      ? `📏 你历史常穿 <strong>${state.usualSize} 码</strong> · 本款版型标准`
-      : `📏 本款版型标准（暂无历史尺码，请参照尺码表）`;
-
-    document.getElementById('stateMonitor').innerHTML = `
-      <div class="kv-item"><div style="color:#6b7280;">当前模式</div><strong>${state.mode==='v10'?'1.0 免费额度试点':'1.1 商业化实验组'}</strong></div>
-      <div class="kv-item"><div style="color:#6b7280;">当前生效形象</div><strong>${state.avatarName}</strong></div>
-      <div class="kv-item"><div style="color:#6b7280;">剩余免费/可用次数</div><strong style="color:${state.freeTimes>0?'#07b32f':'#f5222d'};">${state.freeTimes} 次</strong></div>
-      <div class="kv-item"><div style="color:#6b7280;">储值余额 / 质检失败</div><strong>¥${state.balance.toFixed(0)} · 失败 ${state.failCount} 次(未扣次)</strong></div>
-    `;
+      ? `历史常穿 <strong>${state.usualSize} 码</strong> · 版型标准`
+      : `版型标准 · 参照尺码表选码`;
   }
 
   function applyPreset(key, btn) {
-    document.querySelectorAll('.demo-pill').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    state.failCount = 0;
+    ['avatarSheet','skuSheet','quotaSheet'].forEach(closeSheet);
     state.pickedPayChannel = '';
     if (key === 'v10') {
-      state.mode = 'v10'; state.freeTimes = 1; state.balance = 380; state.hasSizeHistory = true;
+      state.mode = 'v10'; state.freeTimes = 1; state.hasSizeHistory = true;
       goScreen('detail');
     } else if (key === 'photoFail') {
       state.mode = 'v10'; state.freeTimes = 2; state.hasSizeHistory = true;
@@ -462,7 +419,7 @@
       state.mode = 'v10'; state.freeTimes = 2; state.hasSizeHistory = false;
       goScreen('tryon'); openSkuSheet('cart');
     } else if (key === 'exp11') {
-      state.mode = 'exp11'; state.freeTimes = 0; state.balance = 380; state.hasSizeHistory = true;
+      state.mode = 'exp11'; state.freeTimes = 0; state.hasSizeHistory = true;
       goScreen('tryon'); openQuotaSheet();
     }
     syncUI();
@@ -473,91 +430,51 @@
     document.getElementById(`screen-${id}`).classList.add('active');
   }
 
-  function openSingleTryOn() {
-    goScreen('tryon');
-    syncUI();
-    mpToast('已进入单品 AI 试穿（主推本人照，也可用平台优选模特）');
-  }
+  function openSingleTryOn() { goScreen('tryon'); syncUI(); }
 
   function tryColor(name, color, cached, el) {
     document.querySelectorAll('.color-chip').forEach(c => c.classList.remove('active'));
     if (el) el.classList.add('active');
     const apply = () => {
-      document.getElementById('figTop').innerHTML = `${name}<div style="font-size:11px;font-weight:400;margin-top:4px;opacity:.9;">单品上身模拟图</div>`;
+      document.getElementById('figTop').innerHTML = `${name}<div style="font-size:11px;font-weight:400;margin-top:4px;opacity:.88;">上身效果图</div>`;
       document.getElementById('figTop').style.background = color;
     };
-    if (cached) {
-      apply();
-      document.getElementById('cacheTag').style.display = 'block';
-      mpToast('命中公共缓存 · 秒出免扣次');
-      return;
-    }
-    if (state.freeTimes <= 0) {
-      state.pendingAction = apply;
-      openQuotaSheet();
-      return;
-    }
+    if (cached) { apply(); return; }
+    if (state.freeTimes <= 0) { state.pendingAction = apply; openQuotaSheet(); return; }
     state.freeTimes -= 1;
     syncUI();
-    document.getElementById('cacheTag').style.display = 'none';
     const mask = document.getElementById('tryonLoading');
     mask.classList.add('show');
-    setTimeout(() => {
-      mask.classList.remove('show');
-      apply();
-      syncUI();
-      mpToast(`单品试穿成功（扣 1 次，余 ${state.freeTimes} 次）`);
-    }, 800);
+    setTimeout(() => { mask.classList.remove('show'); apply(); syncUI(); }, 750);
   }
 
-  function openAvatarSheet() {
-    selectGender(state.gender, true);
-    document.getElementById('avatarSheet').classList.add('open');
-  }
+  function openAvatarSheet() { selectGender(state.gender); document.getElementById('avatarSheet').classList.add('open'); }
 
   function uploadSelfPhoto(simulateFail) {
-    if (!document.getElementById('consentChk').checked) {
-      mpToast('请先勾选《AI 试穿人像隐私协议》');
-      return;
-    }
-    if (simulateFail) {
-      state.failCount += 1;
-      document.getElementById('photoFailBox').classList.add('show');
-      syncUI();
-      mpToast('照片质检未通过（未扣次数，可一键重拍）');
-      return;
-    }
+    if (!document.getElementById('consentChk').checked) { mpToast('请先同意《人像使用说明》'); return; }
+    if (simulateFail) { document.getElementById('photoFailBox').classList.add('show'); return; }
     document.getElementById('photoFailBox').classList.remove('show');
-    state.hasSelfPhoto = true;
-    state.avatarType = 'user';
-    state.avatarName = '我的本人形象';
-    state.avatarColor = '#0f766e';
-    closeSheet('avatarSheet');
-    syncUI();
-    mpToast('本人照片质检通过！已设为当前试穿底模');
+    state.hasSelfPhoto = true; state.avatarType = 'user'; state.avatarName = '我的形象'; state.avatarColor = '#0f766e';
+    closeSheet('avatarSheet'); syncUI(); mpToast('已切换为本人形象');
   }
 
   function deleteSelfPhoto() {
-    state.hasSelfPhoto = false;
-    state.avatarType = 'platform';
+    state.hasSelfPhoto = false; state.avatarType = 'platform';
     const pref = platformModels[state.gender][0];
-    state.avatarId = pref.id; state.avatarName = `${pref.preferred ? '平台优选' : '平台模特'} · ${pref.name}`; state.avatarColor = pref.color;
-    closeSheet('avatarSheet');
-    syncUI();
-    mpToast('已彻底删除本人照及私有试穿图，已回落平台优选模特');
+    state.avatarId = pref.id; state.avatarName = `${pref.name} · 平台模特`; state.avatarColor = pref.color;
+    closeSheet('avatarSheet'); syncUI(); mpToast('已删除本人照');
   }
 
-  function selectGender(g, silent) {
+  function selectGender(g) {
     state.gender = g;
     document.getElementById('gBtn2').classList.toggle('active', g === '2');
     document.getElementById('gBtn1').classList.toggle('active', g === '1');
-    const list = platformModels[g];
-    document.getElementById('avatarGrid').innerHTML = list.map(m => `
+    document.getElementById('avatarGrid').innerHTML = platformModels[g].map(m => `
       <div class="m-card ${state.avatarType==='platform'&&state.avatarId===m.id?'active':''}" onclick="pickPlatformModel('${g}','${m.id}')">
-        ${m.preferred?'<span class="m-pref">优选</span>':''}
-        <div style="height:56px;border-radius:6px;background:${m.color};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:4px;">${m.name}</div>
+        ${m.preferred?'<span class="m-pref">推荐</span>':''}
+        <div style="height:56px;border-radius:6px;background:${m.color};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:4px;">${m.name}</div>
         <div style="font-weight:600;">${m.name}</div>
-        <div style="color:#6b7280;font-size:10px;">${m.meta}</div>
+        <div style="color:#9ca3af;font-size:10px;">${m.meta}</div>
       </div>
     `).join('');
   }
@@ -565,20 +482,24 @@
   function pickPlatformModel(g, id) {
     const m = platformModels[g].find(x => x.id === id); if (!m) return;
     state.avatarType = 'platform'; state.avatarId = m.id;
-    state.avatarName = `${m.preferred ? '平台优选' : '平台模特'} · ${m.name}`; state.avatarColor = m.color;
+    state.avatarName = `${m.name} · 平台模特`; state.avatarColor = m.color;
     closeSheet('avatarSheet'); syncUI();
-    mpToast(`已切换为${m.preferred ? '品牌优选' : '平台'}模特「${m.name}」`);
   }
 
   function openSkuSheet(action) {
     state.skuAction = action === 'buy' ? 'buy' : 'cart';
     state.selectedSku = '';
-    document.querySelectorAll('#skuBtns .sku-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('skuSizeGuideBox').innerHTML = state.hasSizeHistory
-      ? `<div style="font-weight:600;color:#0f766e;">✓ 历史常穿码参考：${state.usualSize} 码（基于你过往订单）</div><div style="color:#6b7280;margin-top:4px;">本款版型：标准微宽松 · S(155/80A) / M(160/84A) / L(165/88A)</div>`
-      : `<div style="font-weight:600;color:#374151;">商品标准尺码表（暂无历史尺码，不做猜测推荐）</div><div style="color:#6b7280;margin-top:4px;">本款版型：标准微宽松 · S(155/80A) / M(160/84A) / L(165/88A)</div>`;
-    const btn = document.querySelector('#skuSheet button[onclick="confirmSkuAdd()"]');
-    if (btn) btn.textContent = state.skuAction === 'buy' ? '确认尺码并立即购买' : '确认尺码并加入购物车';
+    document.getElementById('skuSizeGuideBox').innerHTML = `
+      <div style="font-weight:600;color:#374151;margin-bottom:4px;">尺码参考 · 版型标准微宽松</div>
+      <div style="color:#6b7280;">S (155/80A) &nbsp;|&nbsp; M (160/84A) &nbsp;|&nbsp; L (165/88A)</div>
+    `;
+    const sizes = ['S','M','L','XL'];
+    document.getElementById('skuBtns').innerHTML = sizes.map(sz => {
+      if (sz === 'XL') return `<button class="sku-btn" disabled>XL（缺货）</button>`;
+      const tag = state.hasSizeHistory && sz === state.usualSize ? `<span class="usual-tag">常穿</span>` : '';
+      return `<button class="sku-btn" onclick="pickSku('${sz}',this)">${sz} 码${tag}</button>`;
+    }).join('');
+    document.getElementById('skuConfirmBtn').textContent = state.skuAction === 'buy' ? '立即购买' : '加入购物车';
     document.getElementById('skuSheet').classList.add('open');
   }
 
@@ -589,41 +510,36 @@
   }
 
   function confirmSkuAdd() {
-    if (!state.selectedSku) { mpToast('请先选择有效尺码'); return; }
+    if (!state.selectedSku) { mpToast('请选择尺码'); return; }
     closeSheet('skuSheet');
-    mpToast(state.skuAction === 'buy'
-      ? `已选 ${state.selectedSku} 码，正在进入确认订单页 ✓`
-      : `已选 ${state.selectedSku} 码并加入购物车 ✓`);
+    mpToast(state.skuAction === 'buy' ? `已选 ${state.selectedSku} 码，进入结算` : `已加入购物车（${state.selectedSku} 码）`);
   }
 
-  function handleQuotaClick() { openQuotaSheet(); }
-
   function openQuotaSheet() {
-    state.pickedPayChannel = ''; // 严禁默认勾选储值直扣
+    state.pickedPayChannel = '';
     const body = document.getElementById('quotaSheetBody');
     if (state.mode === 'v10') {
       body.innerHTML = `
-        <div class="sheet-hd"><span>今日免费体验次数说明</span><button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('quotaSheet')">×</button></div>
+        <div class="sheet-hd"><span>试穿次数</span><button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('quotaSheet')">×</button></div>
         <div style="background:#f8fafc;border-radius:10px;padding:14px;font-size:13px;color:#374151;line-height:1.7;margin-bottom:14px;">
-          ${state.freeTimes>0?`当前剩余 <strong>${state.freeTimes} 次</strong>免费单品 AI 试穿（缓存命中与生图失败均不扣次）。`:`今日免费试穿次数已用完，<strong>明日 0 点自动刷新</strong>。今日已试穿过的款式可随时免费回看。`}
+          ${state.freeTimes>0?`今日剩余 <strong>${state.freeTimes} 次</strong>免费试穿，已试穿款式可随时回看。`:`今日免费试穿次数已用完，明日 0 点自动刷新。`}
         </div>
         <button style="width:100%;height:38px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:600;" onclick="closeSheet('quotaSheet')">知道了</button>
       `;
     } else {
       body.innerHTML = `
-        <div class="sheet-hd"><span>1.1 实验 · 选择加次方式</span><button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('quotaSheet')">×</button></div>
-        <div style="font-size:12px;color:#6b7280;margin-bottom:10px;">超值体验包（5 次试穿 · 30天有效）：<strong style="color:var(--brand);font-size:16px;">¥1</strong></div>
-        <div style="font-size:11.5px;color:#b45309;margin-bottom:8px;font-weight:600;">请主动选择支付方式（系统不默认勾选储值扣减）：</div>
+        <div class="sheet-hd"><span>今日试穿次数已用完</span><button style="background:none;border:none;font-size:20px;color:#6b7280;" onclick="closeSheet('quotaSheet')">×</button></div>
+        <div style="font-size:13px;color:#4b5563;margin-bottom:12px;">体验加次包（5 次 · 30天有效）<strong style="color:var(--brand);font-size:18px;margin-left:6px;">¥1</strong></div>
         <div class="pay-opt" id="optWx" onclick="pickPay('wx')">
-          <span>💚 微信支付 ¥1</span><span id="chkWx">○</span>
+          <span>微信支付</span><span id="chkWx">○</span>
         </div>
         <div class="pay-opt" id="optBal" onclick="pickPay('bal')">
-          <span>💳 储值余额扣减 ¥1（当前余 ¥${state.balance.toFixed(0)}）</span><span id="chkBal">○</span>
+          <span>储值余额支付（可用 ¥${state.balance.toFixed(0)}）</span><span id="chkBal">○</span>
         </div>
-        <button style="width:100%;height:38px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13px;font-weight:700;margin-top:4px;" onclick="confirmExp11Pay()">确认支付 ¥1 并解锁 5 次</button>
-        <div style="margin-top:10px;padding:10px;border-radius:8px;background:#fff7ef;border:1px solid #ffd8a8;font-size:11.5px;color:#c25e00;display:flex;justify-content:space-between;align-items:center;">
-          <span>对比推荐：储值满 ¥200 立送 50 次试穿</span>
-          <button style="padding:3px 10px;border-radius:12px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:11px;font-weight:600;" onclick="mpToast('已跳转品牌储值充值页')">去充储</button>
+        <button style="width:100%;height:40px;border-radius:20px;border:none;background:var(--brand);color:#fff;font-size:13.5px;font-weight:600;margin-top:6px;" onclick="confirmExp11Pay()">确认支付 ¥1</button>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:#fff7ef;font-size:12px;color:#c25e00;display:flex;justify-content:space-between;align-items:center;">
+          <span>储值满 ¥200 赠 50 次试穿</span>
+          <button style="padding:3px 10px;border-radius:12px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-size:11.5px;font-weight:600;" onclick="mpToast('前往储值页')">去充值</button>
         </div>
       `;
     }
@@ -639,21 +555,17 @@
   }
 
   function confirmExp11Pay() {
-    if (!state.pickedPayChannel) { mpToast('请先主动选择微信支付或储值余额扣减'); return; }
+    if (!state.pickedPayChannel) { mpToast('请选择支付方式'); return; }
     if (state.pickedPayChannel === 'bal') {
-      if (!confirm('二次确认：是否确认从你的会员储值余额中扣减 ¥1 购买 5 次 AI 试穿？')) return;
+      if (!confirm('确认从储值余额扣减 ¥1？')) return;
       state.balance -= 1;
-      mpToast('已确认扣减储值 ¥1，解锁 5 次试穿');
-    } else {
-      mpToast('微信支付 ¥1 成功，解锁 5 次试穿');
     }
     state.freeTimes += 5;
-    closeSheet('quotaSheet'); syncUI();
+    closeSheet('quotaSheet'); syncUI(); mpToast('已增加 5 次试穿');
     if (state.pendingAction) { const fn = state.pendingAction; state.pendingAction = null; fn(); }
   }
 
   function closeSheet(id) { document.getElementById(id).classList.remove('open'); }
-
   syncUI();
 </script>
 </body>
