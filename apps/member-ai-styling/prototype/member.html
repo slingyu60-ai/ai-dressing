@@ -192,7 +192,7 @@
       <div class="nav-header">
         <span>←</span>
         <span>商品详情</span>
-        <span style="font-size:11px;color:#07b32f;">实验组</span>
+        <span id="detailModeBadge" style="font-size:11px;color:#07b32f;">1.0 免费试点</span>
       </div>
       <div class="mp-scroll">
         <div class="hero-box">
@@ -410,6 +410,7 @@
     hasSizeHistory: true,
     usualSize: 'M',
     selectedSku: '',
+    skuAction: 'cart',
     pickedPayChannel: '', // STRICTLY EMPTY BY DEFAULT (never pre-check balance!)
     failCount: 0,
     pendingAction: null
@@ -422,6 +423,7 @@
   }
 
   function syncUI() {
+    document.getElementById('detailModeBadge').textContent = state.mode === 'v10' ? '1.0 免费试点' : '1.1 实验组';
     document.getElementById('quotaChip').textContent = state.freeTimes > 0 ? `今日余 ${state.freeTimes} 次` : '今日余 0 次';
     document.getElementById('activeAvatarLabel').textContent = state.avatarName;
     document.getElementById('activeAvatarDot').style.background = state.avatarColor;
@@ -436,7 +438,7 @@
       : `📏 本款版型标准（暂无历史尺码，请参照尺码表）`;
 
     document.getElementById('stateMonitor').innerHTML = `
-      <div class="kv-item"><div style="color:#6b7280;">当前模式</div><strong>${state.mode==='v10'?'1.0 免费额度试点':'1.1 独立商业化实验'}</strong></div>
+      <div class="kv-item"><div style="color:#6b7280;">当前模式</div><strong>${state.mode==='v10'?'1.0 免费额度试点':'1.1 商业化实验组'}</strong></div>
       <div class="kv-item"><div style="color:#6b7280;">当前生效形象</div><strong>${state.avatarName}</strong></div>
       <div class="kv-item"><div style="color:#6b7280;">剩余免费/可用次数</div><strong style="color:${state.freeTimes>0?'#07b32f':'#f5222d'};">${state.freeTimes} 次</strong></div>
       <div class="kv-item"><div style="color:#6b7280;">储值余额 / 质检失败</div><strong>¥${state.balance.toFixed(0)} · 失败 ${state.failCount} 次(未扣次)</strong></div>
@@ -539,7 +541,7 @@
     state.hasSelfPhoto = false;
     state.avatarType = 'platform';
     const pref = platformModels[state.gender][0];
-    state.avatarId = pref.id; state.avatarName = `平台优选 · ${pref.name}`; state.avatarColor = pref.color;
+    state.avatarId = pref.id; state.avatarName = `${pref.preferred ? '平台优选' : '平台模特'} · ${pref.name}`; state.avatarColor = pref.color;
     closeSheet('avatarSheet');
     syncUI();
     mpToast('已彻底删除本人照及私有试穿图，已回落平台优选模特');
@@ -563,17 +565,20 @@
   function pickPlatformModel(g, id) {
     const m = platformModels[g].find(x => x.id === id); if (!m) return;
     state.avatarType = 'platform'; state.avatarId = m.id;
-    state.avatarName = `平台优选 · ${m.name}`; state.avatarColor = m.color;
+    state.avatarName = `${m.preferred ? '平台优选' : '平台模特'} · ${m.name}`; state.avatarColor = m.color;
     closeSheet('avatarSheet'); syncUI();
-    mpToast(`已切换为平台模特「${m.name}」`);
+    mpToast(`已切换为${m.preferred ? '品牌优选' : '平台'}模特「${m.name}」`);
   }
 
-  function openSkuSheet() {
+  function openSkuSheet(action) {
+    state.skuAction = action === 'buy' ? 'buy' : 'cart';
     state.selectedSku = '';
     document.querySelectorAll('#skuBtns .sku-btn').forEach(b => b.classList.remove('active'));
     document.getElementById('skuSizeGuideBox').innerHTML = state.hasSizeHistory
       ? `<div style="font-weight:600;color:#0f766e;">✓ 历史常穿码参考：${state.usualSize} 码（基于你过往订单）</div><div style="color:#6b7280;margin-top:4px;">本款版型：标准微宽松 · S(155/80A) / M(160/84A) / L(165/88A)</div>`
       : `<div style="font-weight:600;color:#374151;">商品标准尺码表（暂无历史尺码，不做猜测推荐）</div><div style="color:#6b7280;margin-top:4px;">本款版型：标准微宽松 · S(155/80A) / M(160/84A) / L(165/88A)</div>`;
+    const btn = document.querySelector('#skuSheet button[onclick="confirmSkuAdd()"]');
+    if (btn) btn.textContent = state.skuAction === 'buy' ? '确认尺码并立即购买' : '确认尺码并加入购物车';
     document.getElementById('skuSheet').classList.add('open');
   }
 
@@ -586,7 +591,9 @@
   function confirmSkuAdd() {
     if (!state.selectedSku) { mpToast('请先选择有效尺码'); return; }
     closeSheet('skuSheet');
-    mpToast(`已选 ${state.selectedSku} 码并加入购物车 ✓`);
+    mpToast(state.skuAction === 'buy'
+      ? `已选 ${state.selectedSku} 码，正在进入确认订单页 ✓`
+      : `已选 ${state.selectedSku} 码并加入购物车 ✓`);
   }
 
   function handleQuotaClick() { openQuotaSheet(); }

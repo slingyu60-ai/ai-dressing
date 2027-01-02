@@ -485,7 +485,7 @@
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
           <!-- 拍照与试穿漏斗 + 性别误选监控 -->
           <div>
-            <div class="sec-title" style="margin-bottom:10px;">一期拍照与试穿全链路漏斗（Beta / 灰度质检）</div>
+            <div class="sec-title" style="margin-bottom:10px;">拍照与试穿全链路漏斗（1.0 基础漏斗 / 1.1 随机对照分母）</div>
             <table class="crm-table">
               <thead>
                 <tr>
@@ -496,7 +496,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>1. 实验组进入商详（含未使用者）</td><td>26,400</td><td>100%</td><td>随机对照基准分母</td></tr>
+                <tr><td>1. 实验组进入商详（含未使用者）</td><td>26,400</td><td>100%</td><td>1.1 随机对照基准分母</td></tr>
                 <tr><td>2. 点击「✦ AI 试穿」入口</td><td>4,910</td><td>18.6%</td><td>男装商品误切性别率 1.8%</td></tr>
                 <tr><td>3. 本人拍照/上传质检通过</td><td>2,580 / 3,064</td><td>84.2%</td><td>失败均未扣次，重试成功率 61%</td></tr>
                 <tr><td>4. 魔柚引擎单品试穿出图成功</td><td>4,692</td><td>95.6%</td><td>超时/失败已自动退回次数</td></tr>
@@ -505,9 +505,9 @@
             </table>
           </div>
 
-          <!-- 高意向试穿未购线索（导购确认后触达） -->
+          <!-- 高意向试穿未购线索（1.1 导购确认后触达） -->
           <div>
-            <div class="sec-title" style="margin-bottom:10px;">高意向试穿未购线索（严禁自动群发，须导购确认后触达）</div>
+            <div class="sec-title" style="margin-bottom:10px;">1.1 高意向试穿未购线索（严禁自动群发，须导购确认后触达）</div>
             <table class="crm-table">
               <thead>
                 <tr>
@@ -634,7 +634,7 @@
     clearTimeout(window._t); window._t = setTimeout(() => el.classList.remove('show'), 2400);
   }
 
-  const pageTitles = { models: '平台 AI 模特管理', quota: '免费额度与灰度实验配置', analytics: 'Beta/随机对照看板与导购线索' };
+  const pageTitles = { models: '平台 AI 模特管理（1.0）', quota: '免费额度与实验配置（1.0 / 1.1）', analytics: 'Beta/随机对照看板与导购线索（1.1）' };
   document.querySelectorAll('.side-item[data-page]').forEach(item => {
     item.addEventListener('click', () => {
       const p = item.dataset.page;
@@ -666,7 +666,7 @@
         <span style="margin-right:16px;"><strong>女装优选推荐（备选默认）：</strong>${prefF ? `<span style="color:var(--brand);font-weight:600;">${prefF.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</span>
         <span><strong>男装优选推荐：</strong>${prefM ? `<span style="color:var(--brand);font-weight:600;">${prefM.name}</span>` : '<span style="color:var(--danger);">未设置</span>'}</span>
       </div>
-      <div style="font-size:12px;color:#6b7280;">匹配顺序：商品性别 → 会员性别 → 均未填默认女（Beta 阶段监控误选率）</div>
+      <div style="font-size:12px;color:#6b7280;">匹配顺序：商品性别 → 会员性别 → 均未填默认女（1.1 Beta 阶段监控误选率）</div>
     `;
     document.getElementById('modelCountText').textContent = `共 ${list.length} 条记录`;
     document.getElementById('modelTbody').innerHTML = list.map(m => `
