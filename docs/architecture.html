@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>会员端 AI 穿搭 — 系统总体架构图</title>
+  <title>会员端 AI 穿搭 — 系统总体架构图 v4.0</title>
   <style>
     :root {
       --background: #f8fafc;
@@ -96,10 +96,10 @@
     <div class="header">
       <div>
         <div class="title-row">
-          <span class="badge">AI 穿衣 · 架构图</span>
+          <span class="badge">AI 穿衣 · 架构图 v4.0</span>
           <h1>会员端 AI 穿搭（member-ai-styling）系统总体架构</h1>
         </div>
-        <p class="sub">【一期】场景 A：浏览商城 AI 穿衣 + 形象双轨后台配置 + 已购衣橱与三级缓存底座 &nbsp;|&nbsp; 【二期】场景 B：每日天气智能穿搭 + 早间触达与画布联动</p>
+        <p class="sub">【1.0】商详单品试穿 + 拍照/信任/ITT对照（免费试点） &nbsp;|&nbsp; 【1.1】商业化实验 &nbsp;|&nbsp; 【2A】多模态整套组套 &nbsp;|&nbsp; 【3A/3B】自有衣橱 &amp; 真人造型师 O2O</p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
@@ -110,12 +110,12 @@
     </div>
 
     <div class="legend">
-      <span><span class="dot" style="background: var(--chart-1)"></span>接入层 / 网关</span>
-      <span><span class="dot" style="background: var(--chart-2)"></span>核心应用服务</span>
-      <span><span class="dot" style="background: var(--chart-3)"></span>AI 能力抽象层</span>
-      <span><span class="dot" style="background: var(--chart-4)"></span>数据与中间件</span>
-      <span><span class="dot" style="background: var(--chart-5)"></span>外部系统集成（只读/事件）</span>
-      <span style="margin-left:auto">点击任意模块可查看职责与核心表</span>
+      <span><span class="dot" style="background: var(--chart-1)"></span>接入层 / 网关与实验分流</span>
+      <span><span class="dot" style="background: var(--chart-2)"></span>核心应用服务（1.0 首发）</span>
+      <span><span class="dot" style="background: var(--chart-3)"></span>魔柚 AI 底座 &amp; 二/三期演进服务</span>
+      <span><span class="dot" style="background: var(--chart-4)"></span>数据存储与中间件</span>
+      <span><span class="dot" style="background: var(--chart-5)"></span>晓柚系统解耦集成</span>
+      <span style="margin-left:auto">点击任意模块查看详细职责、阶段归属与红线</span>
     </div>
 
     <div class="card">
@@ -131,25 +131,25 @@
 
         <!-- Layer 1 -->
         <rect x="16" y="16" width="840" height="92" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1" />
-        <text x="30" y="38" font-size="12" font-weight="600" fill="var(--muted-foreground)">接入层（多端客户端）</text>
+        <text x="30" y="38" font-size="12" font-weight="600" fill="var(--muted-foreground)">接入层（多端客户端 · 复用 uni-ecshop 与 crm_next）</text>
 
         <g class="arch-node" data-id="mp-client">
           <rect class="node-bg" x="30" y="48" width="490" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="46" y="69" font-size="13" font-weight="600" fill="var(--foreground)">会员端小程序 / H5</text>
-          <text x="46" y="86" font-size="12" fill="var(--muted-foreground)">一期：商详试穿/试衣篮/双轨形象/已购衣橱 · 二期：每日穿搭/拍图入柜</text>
+          <text x="46" y="69" font-size="13" font-weight="600" fill="var(--foreground)">会员端小程序（uni-ecshop）</text>
+          <text x="46" y="86" font-size="12" fill="var(--muted-foreground)">1.0：商详单品试穿/拍照恢复/轻量尺码/选码加购 · 2A+：整套组套/衣橱/造型师</text>
         </g>
 
         <g class="arch-node" data-id="admin-client">
           <rect class="node-bg" x="536" y="48" width="304" height="48" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="552" y="69" font-size="13" font-weight="600" fill="var(--foreground)">运营管理后台 [一期]</text>
-          <text x="552" y="86" font-size="12" fill="var(--muted-foreground)">平台AI形象库配置 · 爆款预渲染 · 配额看板</text>
+          <text x="552" y="69" font-size="13" font-weight="600" fill="var(--foreground)">运营后台（crm_next 晓柚规范）</text>
+          <text x="552" y="86" font-size="12" fill="var(--muted-foreground)">优选模特 · 免费额度/Beta灰度 · 1.1实验开关 · ITT看板</text>
         </g>
 
         <!-- Layer 2 -->
         <g class="arch-node" data-id="api-gateway">
           <rect class="node-bg" x="16" y="128" width="840" height="46" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一 API 网关与风控层 [一期底座]</text>
-          <text x="436" y="166" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">会员态鉴权 · 租户隔离 (brand_id) · 每日试穿配额校验 · 防刷限流 · 灰度路由</text>
+          <text x="436" y="150" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">统一网关、租户隔离与随机对照分流层 [1.0 底座]</text>
+          <text x="436" y="166" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(company_id, operation_id) 隔离 · 同入口 ITT 随机分组 · 免费额度防刷 · 1.1 商业化独立分流</text>
         </g>
 
         <line x1="275" y1="96" x2="275" y2="126" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
@@ -158,48 +158,48 @@
 
         <!-- Layer 3 -->
         <rect x="16" y="198" width="840" height="218" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1" />
-        <text x="30" y="220" font-size="12" font-weight="600" fill="var(--muted-foreground)">核心应用服务层（ai-dressing 独立服务群）</text>
+        <text x="30" y="220" font-size="12" font-weight="600" fill="var(--muted-foreground)">核心应用服务层（1.0 实线落地 · 1.1 / 2A / 3A / 3B 虚线分批演进）</text>
 
         <g class="arch-node" data-id="svc-profile">
           <rect class="node-bg" x="30" y="232" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="44" y="255" font-size="13" font-weight="600" fill="var(--foreground)">形象与优选模特服务 [一期]</text>
-          <text x="44" y="274" font-size="12" fill="var(--muted-foreground)">• 自传照/选性别(未填默认女)</text>
-          <text x="44" y="292" font-size="12" fill="var(--muted-foreground)">• 同步魔柚分身 / 品牌优选推荐模特</text>
+          <text x="44" y="255" font-size="13" font-weight="600" fill="var(--foreground)">形象建档与拍照恢复服务 [1.0]</text>
+          <text x="44" y="274" font-size="12" fill="var(--muted-foreground)">• 本人照主路径+失败引导重试(不扣次)</text>
+          <text x="44" y="292" font-size="12" fill="var(--muted-foreground)">• 平台优选模特备选 · 90天清理/删除证明</text>
         </g>
 
         <g class="arch-node" data-id="svc-mall">
           <rect class="node-bg" x="306" y="232" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="320" y="255" font-size="13" font-weight="600" fill="var(--foreground)">浏览商城 AI 穿衣服务 [一期]</text>
-          <text x="320" y="274" font-size="12" fill="var(--muted-foreground)">• 单品试穿 · 试衣篮多品叠穿</text>
-          <text x="320" y="292" font-size="12" fill="var(--muted-foreground)">• 三级混搭(搭配宝→真实联单→AI)</text>
+          <text x="320" y="255" font-size="13" font-weight="600" fill="var(--foreground)">商详单品试穿与尺码辅助 [1.0]</text>
+          <text x="320" y="274" font-size="12" fill="var(--muted-foreground)">• 同运营中心单品试穿 · 信任横幅</text>
+          <text x="320" y="292" font-size="12" fill="var(--muted-foreground)">• 轻量尺码(不硬猜) + 必调 SkuPopup</text>
         </g>
 
         <g class="arch-node" data-id="svc-outfit">
           <rect class="node-bg" x="582" y="232" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3" />
-          <text x="596" y="255" font-size="13" font-weight="600" fill="var(--foreground)">每日智能穿搭编排服务 [二期]</text>
-          <text x="596" y="274" font-size="12" fill="var(--muted-foreground)">• 定位→询问→归属店铺城市兜底</text>
-          <text x="596" y="292" font-size="12" fill="var(--muted-foreground)">• 纯旧衣 / 旧衣+应季新品成套搭</text>
-        </g>
-
-        <g class="arch-node" data-id="svc-wardrobe">
-          <rect class="node-bg" x="30" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="44" y="347" font-size="13" font-weight="600" fill="var(--foreground)">个人电子衣橱服务 [一/二期]</text>
-          <text x="44" y="366" font-size="12" fill="var(--muted-foreground)">• 一期：三渠道已购订单自动入柜</text>
-          <text x="44" y="384" font-size="12" fill="var(--muted-foreground)">• 二期：外部衣物拍图抠图自动建档</text>
+          <text x="596" y="255" font-size="13" font-weight="600" fill="var(--foreground)">多模态整套组套服务 [二期 2A]</text>
+          <text x="596" y="274" font-size="12" fill="var(--muted-foreground)">• 场合+预算+天气条件 · 衣+鞋+配饰</text>
+          <text x="596" y="292" font-size="12" fill="var(--muted-foreground)">• 可购买性门禁 + 试衣篮多件叠穿</text>
         </g>
 
         <g class="arch-node" data-id="svc-tryon-orch">
-          <rect class="node-bg" x="306" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">次数管控与极简转化 [一期]</text>
-          <text x="320" y="366" font-size="12" fill="var(--muted-foreground)">• 等级/付费卡免费次数 + 三级缓存</text>
-          <text x="320" y="384" font-size="12" fill="var(--muted-foreground)">• 储值直扣加次 / 充储送次 / 下单赠次</text>
+          <rect class="node-bg" x="30" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+          <text x="44" y="347" font-size="13" font-weight="600" fill="var(--foreground)">免费额度、缓存与成本核算 [1.0/1.1]</text>
+          <text x="44" y="366" font-size="12" fill="var(--muted-foreground)">• 1.0：免费试点 + 缓存/失败不扣次</text>
+          <text x="44" y="384" font-size="12" fill="var(--muted-foreground)">• 1.1：主动选微信/储值实验(默认关)</text>
         </g>
 
         <g class="arch-node" data-id="svc-growth">
-          <rect class="node-bg" x="582" y="324" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-          <text x="596" y="347" font-size="13" font-weight="600" fill="var(--foreground)">触达与转化归因服务 [一/二期]</text>
-          <text x="596" y="366" font-size="12" fill="var(--muted-foreground)">• 一期：加购归因 &amp; 线索推归属导购</text>
-          <text x="596" y="384" font-size="12" fill="var(--muted-foreground)">• 二期：早间订阅 &amp; 降温画布触发</text>
+          <rect class="node-bg" x="306" y="324" width="260" height="78" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+          <text x="320" y="347" font-size="13" font-weight="600" fill="var(--foreground)">实验归因与导购线索服务 [1.0]</text>
+          <text x="320" y="366" font-size="12" fill="var(--muted-foreground)">• ITT 对照漏斗 &amp; 完整退货窗口结算</text>
+          <text x="320" y="384" font-size="12" fill="var(--muted-foreground)">• 高意向推归属导购（人工确认触达）</text>
+        </g>
+
+        <g class="arch-node" data-id="svc-wardrobe">
+          <rect class="node-bg" x="582" y="324" width="258" height="78" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="596" y="347" font-size="13" font-weight="600" fill="var(--foreground)">自有衣橱与真人造型师 [3A / 3B]</text>
+          <text x="596" y="366" font-size="12" fill="var(--muted-foreground)">• 3A：自有衣混搭(不跨运营中心售卖)</text>
+          <text x="596" y="384" font-size="12" fill="var(--muted-foreground)">• 3B：品味档案/四问/到店同一人接待</text>
         </g>
 
         <line x1="220" y1="416" x2="220" y2="442" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
@@ -208,120 +208,120 @@
 
         <!-- Layer 4 -->
         <rect x="16" y="444" width="840" height="122" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1" />
-        <text x="30" y="466" font-size="12" font-weight="600" fill="var(--muted-foreground)">复用公司既有 AI 底座：魔柚（fashion-copilot — 视觉换装引擎 / 数字孪生模特 / 模型路由 / 成本计量）</text>
+        <text x="30" y="466" font-size="12" font-weight="600" fill="var(--muted-foreground)">复用公司既有 AI 底座：魔柚（fashion-copilot — 视觉换装引擎 / 数字孪生模特 / 算力计量 / 隐私擦除契约）</text>
 
         <g class="arch-node" data-id="ai-vlm">
           <rect class="node-bg" x="30" y="478" width="194" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-          <text x="44" y="500" font-size="13" font-weight="600" fill="var(--foreground)">视觉理解 & 抠图</text>
-          <text x="44" y="519" font-size="12" fill="var(--muted-foreground)">衣物分割白底化</text>
-          <text x="44" y="537" font-size="12" fill="var(--muted-foreground)">色系/厚薄/人像质检</text>
-        </g>
-
-        <g class="arch-node" data-id="ai-llm">
-          <rect class="node-bg" x="236" y="478" width="194" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-          <text x="250" y="500" font-size="13" font-weight="600" fill="var(--foreground)">穿搭推荐大模型</text>
-          <text x="250" y="519" font-size="12" fill="var(--muted-foreground)">温度/三色/廓形推理</text>
-          <text x="250" y="537" font-size="12" fill="var(--muted-foreground)">结构化方案 + 推荐理由</text>
+          <text x="44" y="500" font-size="13" font-weight="600" fill="var(--foreground)">人像质检 &amp; 视觉理解</text>
+          <text x="44" y="519" font-size="12" fill="var(--muted-foreground)">1.0：全身/光线/遮挡质检</text>
+          <text x="44" y="537" font-size="12" fill="var(--muted-foreground)">3A：外部衣物自动抠图</text>
         </g>
 
         <g class="arch-node" data-id="ai-vton">
-          <rect class="node-bg" x="442" y="478" width="194" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-          <text x="456" y="500" font-size="13" font-weight="600" fill="var(--foreground)">虚拟试穿引擎 VTON</text>
-          <text x="456" y="519" font-size="12" fill="var(--muted-foreground)">单品/多品叠穿上身</text>
-          <text x="456" y="537" font-size="12" fill="var(--muted-foreground)">主备模型自动切换</text>
+          <rect class="node-bg" x="236" y="478" width="194" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
+          <text x="250" y="500" font-size="13" font-weight="600" fill="var(--foreground)">魔柚试穿引擎 VTON</text>
+          <text x="250" y="519" font-size="12" fill="var(--muted-foreground)">1.0：单品上身合成</text>
+          <text x="250" y="537" font-size="12" fill="var(--muted-foreground)">2A：多品叠穿 · 主备容灾</text>
+        </g>
+
+        <g class="arch-node" data-id="ai-llm">
+          <rect class="node-bg" x="442" y="478" width="194" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="456" y="500" font-size="13" font-weight="600" fill="var(--foreground)">多模态向量组套 [2A+]</text>
+          <text x="456" y="519" font-size="12" fill="var(--muted-foreground)">向量搜索衣+鞋+配饰整套</text>
+          <text x="456" y="537" font-size="12" fill="var(--muted-foreground)">同会话细化 + 品牌偏好层</text>
         </g>
 
         <g class="arch-node" data-id="ai-safety">
           <rect class="node-bg" x="648" y="478" width="192" height="74" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-          <text x="662" y="500" font-size="13" font-weight="600" fill="var(--foreground)">内容安全与合规审核</text>
-          <text x="662" y="519" font-size="12" fill="var(--muted-foreground)">上传人像合规校验</text>
-          <text x="662" y="537" font-size="12" fill="var(--muted-foreground)">生成图过滤 + AI角标</text>
+          <text x="662" y="500" font-size="13" font-weight="600" fill="var(--foreground)">安全合规与删除证明</text>
+          <text x="662" y="519" font-size="12" fill="var(--muted-foreground)">人像/成图安全过滤</text>
+          <text x="662" y="537" font-size="12" fill="var(--muted-foreground)">AI 标识 + 供应商不留存</text>
         </g>
 
         <line x1="436" y1="566" x2="436" y2="590" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arrow)" />
 
         <!-- Layer 5 -->
         <rect x="16" y="592" width="840" height="148" rx="10" fill="var(--content)" stroke="var(--border)" stroke-width="1" />
-        <text x="30" y="614" font-size="12" font-weight="600" fill="var(--muted-foreground)">数据存储与中间件层（独立库表，零侵入业务主库）</text>
+        <text x="30" y="614" font-size="12" font-weight="600" fill="var(--muted-foreground)">数据存储与中间件层（独立库表，零侵入晓柚业务主库，预留 2A/3A/3B 扩展模型）</text>
 
         <g class="arch-node" data-id="data-db">
           <rect class="node-bg" x="30" y="626" width="194" height="98" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-          <text x="44" y="648" font-size="13" font-weight="600" fill="var(--foreground)">PostgreSQL / MySQL</text>
-          <text x="44" y="667" font-size="12" fill="var(--muted-foreground)">• 平台AI形象与规则表</text>
-          <text x="44" y="685" font-size="12" fill="var(--muted-foreground)">• 会员档案与电子衣橱</text>
-          <text x="44" y="703" font-size="12" fill="var(--muted-foreground)">• 穿搭方案/任务/归因</text>
+          <text x="44" y="648" font-size="13" font-weight="600" fill="var(--foreground)">独立业务库（MySQL）</text>
+          <text x="44" y="667" font-size="12" fill="var(--muted-foreground)">• 平台优选模特与灰度配置</text>
+          <text x="44" y="685" font-size="12" fill="var(--muted-foreground)">• 拍照失败漏斗与 ITT 归因</text>
+          <text x="44" y="703" font-size="12" fill="var(--muted-foreground)">• 预留衣橱/造型师品味表</text>
         </g>
 
         <g class="arch-node" data-id="data-redis">
           <rect class="node-bg" x="236" y="626" width="194" height="98" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-          <text x="250" y="648" font-size="13" font-weight="600" fill="var(--foreground)">Redis 缓存</text>
-          <text x="250" y="667" font-size="12" fill="var(--muted-foreground)">• 公共/私有试穿缓存索引</text>
-          <text x="250" y="685" font-size="12" fill="var(--muted-foreground)">• 会员当日配额计数器</text>
-          <text x="250" y="703" font-size="12" fill="var(--muted-foreground)">• 商城AI试衣篮热存</text>
+          <text x="250" y="648" font-size="13" font-weight="600" fill="var(--foreground)">Redis 缓存与计数器</text>
+          <text x="250" y="667" font-size="12" fill="var(--muted-foreground)">• 平台/个人试穿缓存索引</text>
+          <text x="250" y="685" font-size="12" fill="var(--muted-foreground)">• 免费额度防并发扣减锁</text>
+          <text x="250" y="703" font-size="12" fill="var(--muted-foreground)">• 实验分组与限流计数</text>
         </g>
 
         <g class="arch-node" data-id="data-mq">
           <rect class="node-bg" x="442" y="626" width="194" height="98" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-          <text x="456" y="648" font-size="13" font-weight="600" fill="var(--foreground)">异步消息队列 MQ</text>
-          <text x="456" y="667" font-size="12" fill="var(--muted-foreground)">• High：逛商城实时试穿</text>
-          <text x="456" y="685" font-size="12" fill="var(--muted-foreground)">• Low：早间预生成批任务</text>
-          <text x="456" y="703" font-size="12" fill="var(--muted-foreground)">• 爆款离线预渲染队列</text>
+          <text x="456" y="648" font-size="13" font-weight="600" fill="var(--foreground)">异步任务与向量索引</text>
+          <text x="456" y="667" font-size="12" fill="var(--muted-foreground)">• 1.0 实时生图队列 &amp; 清理</text>
+          <text x="456" y="685" font-size="12" fill="var(--muted-foreground)">• 2A 商品多模态向量索引</text>
+          <text x="456" y="703" font-size="12" fill="var(--muted-foreground)">• 爆款离线预渲染任务</text>
         </g>
 
         <g class="arch-node" data-id="data-oss">
           <rect class="node-bg" x="648" y="626" width="192" height="98" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-          <text x="662" y="648" font-size="13" font-weight="600" fill="var(--foreground)">对象存储 OSS + CDN</text>
-          <text x="662" y="667" font-size="12" fill="var(--muted-foreground)">• 私有加密桶（用户原图）</text>
-          <text x="662" y="685" font-size="12" fill="var(--muted-foreground)">• 公共CDN（平台形象图）</text>
-          <text x="662" y="703" font-size="12" fill="var(--muted-foreground)">• 抠图与试穿成图分发</text>
+          <text x="662" y="648" font-size="13" font-weight="600" fill="var(--foreground)">腾讯 COS + CDN</text>
+          <text x="662" y="667" font-size="12" fill="var(--muted-foreground)">• 私有加密桶（90天清理）</text>
+          <text x="662" y="685" font-size="12" fill="var(--muted-foreground)">• 公共 CDN（优选模特图）</text>
+          <text x="662" y="703" font-size="12" fill="var(--muted-foreground)">• 一键物理删除回调凭证</text>
         </g>
 
         <!-- Right Side -->
         <rect x="884" y="16" width="260" height="724" rx="10" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" stroke-dasharray="6 4" />
-        <text x="900" y="38" font-size="12" font-weight="600" fill="var(--chart-5)">外部系统解耦集成层</text>
+        <text x="900" y="38" font-size="12" font-weight="600" fill="var(--chart-5)">晓柚现有系统解耦集成层</text>
 
         <g class="arch-node" data-id="ext-ros-goods">
           <rect class="node-bg" x="900" y="56" width="228" height="128" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-          <text x="914" y="79" font-size="13" font-weight="600" fill="var(--foreground)">晓柚 ROS 2.0 · 商品与订单</text>
-          <text x="914" y="100" font-size="12" fill="var(--muted-foreground)">• 商城 / POS / ERP 三渠道订单</text>
-          <text x="914" y="119" font-size="12" fill="var(--muted-foreground)">• 在架商品档案 / 款图 / 属性</text>
-          <text x="914" y="138" font-size="12" fill="var(--muted-foreground)">• 商品波段 (年|季|波段)</text>
-          <text x="914" y="157" font-size="12" fill="var(--muted-foreground)">• 商品刚需指数 (5指标六档)</text>
+          <text x="914" y="79" font-size="13" font-weight="600" fill="var(--foreground)">晓柚商品与实时库存</text>
+          <text x="914" y="100" font-size="12" fill="var(--muted-foreground)">• middle_weshop_goods 在架款</text>
+          <text x="914" y="119" font-size="12" fill="var(--muted-foreground)">• 严格限定同运营中心权益</text>
+          <text x="914" y="138" font-size="12" fill="var(--muted-foreground)">• 尺码表 / 版型 / 现货校验</text>
+          <text x="914" y="157" font-size="12" fill="var(--muted-foreground)">• 历史完结与退货订单口径</text>
         </g>
 
         <g class="arch-node" data-id="ext-ros-crm">
           <rect class="node-bg" x="900" y="206" width="228" height="136" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-          <text x="914" y="229" font-size="13" font-weight="600" fill="var(--foreground)">会员旅程 2.0 & 营销画布 2.0</text>
-          <text x="914" y="250" font-size="12" fill="var(--muted-foreground)">← 只读：生命周期9阶段/等级</text>
-          <text x="914" y="269" font-size="12" fill="var(--muted-foreground)">→ 回写：会员穿搭风格标签</text>
-          <text x="914" y="288" font-size="12" fill="var(--muted-foreground)">→ 回写：试穿未购高意向线索</text>
-          <text x="914" y="307" font-size="12" fill="var(--muted-foreground)">→ 事件：降温/换季触发画布</text>
-          <text x="914" y="326" font-size="12" fill="var(--muted-foreground)">→ 联动：一键加购 / 领券下单</text>
+          <text x="914" y="229" font-size="13" font-weight="600" fill="var(--foreground)">会员资产、等级与归属导购</text>
+          <text x="914" y="250" font-size="12" fill="var(--muted-foreground)">← 只读：会员等级 / 付费卡</text>
+          <text x="914" y="269" font-size="12" fill="var(--muted-foreground)">← 只读：归属导购 / 归属店铺</text>
+          <text x="914" y="288" font-size="12" fill="var(--muted-foreground)">← 1.1：储值余额(须主动选择)</text>
+          <text x="914" y="307" font-size="12" fill="var(--muted-foreground)">→ 推送：高意向线索待导购确认</text>
+          <text x="914" y="326" font-size="12" fill="var(--muted-foreground)">→ 3B：到店预约与提成归属</text>
         </g>
 
         <g class="arch-node" data-id="ext-weather">
-          <rect class="node-bg" x="900" y="366" width="228" height="92" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-          <text x="914" y="389" font-size="13" font-weight="600" fill="var(--foreground)">第三方天气服务 API</text>
-          <text x="914" y="410" font-size="12" fill="var(--muted-foreground)">• 按 city_code 聚合缓存</text>
-          <text x="914" y="429" font-size="12" fill="var(--muted-foreground)">• 实时温度 / 昼夜温差 / 降水</text>
-          <text x="914" y="448" font-size="12" fill="var(--muted-foreground)">• 降温突变 ≥6°C 预警</text>
+          <rect class="node-bg" x="900" y="366" width="228" height="92" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" stroke-dasharray="5 3" />
+          <text x="914" y="389" font-size="13" font-weight="600" fill="var(--foreground)">天气与位置服务 [二期 2A]</text>
+          <text x="914" y="410" font-size="12" fill="var(--muted-foreground)">• 定位→询问→归属店铺兜底</text>
+          <text x="914" y="429" font-size="12" fill="var(--muted-foreground)">• 先作为组套筛选条件</text>
+          <text x="914" y="448" font-size="12" fill="var(--muted-foreground)">• 每日早间推送单独立项</text>
         </g>
 
         <g class="arch-node" data-id="ext-push">
           <rect class="node-bg" x="900" y="482" width="228" height="92" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-          <text x="914" y="505" font-size="13" font-weight="600" fill="var(--foreground)">触达与私域通道</text>
-          <text x="914" y="526" font-size="12" fill="var(--muted-foreground)">• 微信小程序订阅消息</text>
-          <text x="914" y="545" font-size="12" fill="var(--muted-foreground)">• 企业微信导购推送穿搭卡</text>
-          <text x="914" y="564" font-size="12" fill="var(--muted-foreground)">• 专属优惠券核销追踪</text>
+          <text x="914" y="505" font-size="13" font-weight="600" fill="var(--foreground)">私域协同与多渠道 [1.0/4期]</text>
+          <text x="914" y="526" font-size="12" fill="var(--muted-foreground)">• 1.0：企微导购人工确认触达</text>
+          <text x="914" y="545" font-size="12" fill="var(--muted-foreground)">• 4期：目录/视频结构化输出</text>
+          <text x="914" y="564" font-size="12" fill="var(--muted-foreground)">• Kiko 暂不并入当前规划</text>
         </g>
 
         <g class="arch-node" data-id="ext-cost">
           <rect class="node-bg" x="900" y="598" width="228" height="122" rx="8" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" />
-          <text x="914" y="621" font-size="13" font-weight="600" fill="var(--foreground)">核心非功能保障</text>
-          <text x="914" y="642" font-size="12" fill="var(--muted-foreground)">• 公共缓存命中 &lt; 300ms 秒出</text>
-          <text x="914" y="661" font-size="12" fill="var(--muted-foreground)">• 按会员等级差异化免费次数</text>
-          <text x="914" y="680" font-size="12" fill="var(--muted-foreground)">• 每次生图 cost_cents 算 ROI</text>
-          <text x="914" y="699" font-size="12" fill="var(--muted-foreground)">• 用户原图加密 + 一键物理删</text>
+          <text x="914" y="621" font-size="13" font-weight="600" fill="var(--foreground)">证据纪律与非功能红线</text>
+          <text x="914" y="642" font-size="12" fill="var(--muted-foreground)">• 收益只看自有 ITT 随机对照</text>
+          <text x="914" y="661" font-size="12" fill="var(--muted-foreground)">• 试穿不承诺合身或降低退货</text>
+          <text x="914" y="680" font-size="12" fill="var(--muted-foreground)">• 每次生图计量算力成本</text>
+          <text x="914" y="699" font-size="12" fill="var(--muted-foreground)">• 私有加密+供应商删除证明</text>
         </g>
 
         <line x1="898" y1="120" x2="858" y2="268" stroke="var(--chart-5)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowAccent)" />
@@ -333,11 +333,11 @@
 
     <div class="card">
       <div class="detail-head">
-        <h2 id="detailTitle">点击上方任意架构模块查看详细设计与数据契约</h2>
-        <span id="detailBadge" class="tag">架构说明</span>
+        <h2 id="detailTitle">点击上方任意架构模块查看 v4.0 详细设计与阶段红线</h2>
+        <span id="detailBadge" class="tag">架构说明 v4.0</span>
       </div>
       <p id="detailDesc" class="detail-desc">
-        本架构采用独立服务群 + 独立库表设计，不侵入晓柚 ROS 2.0 业务主库；核心亮点包括「平台后台可配置 AI 形象双轨机制」「逛商城单品/混搭/试衣篮即时试穿」「L1/L2/L3 三级缓存秒出降本」以及「与会员旅程 2.0 / 营销画布 2.0 双向数据闭环」。
+        v4.0 架构遵循「独立服务、复用魔柚、严格分期验证」原则：1.0 首发聚焦商详单品 AI 试穿（含拍照引导恢复、信任边界、轻量尺码不硬猜、免费额度试点与 ITT 随机对照）；1.1 独立验证主动选择支付的商业化实验；二期 2A 在完成数据治理后推进场合/预算/天气多模态整套组套；三期 3A 自有衣橱与 3B 真人造型师按准备度解耦落地。
       </p>
       <div id="detailMeta" class="tags"></div>
     </div>
@@ -352,28 +352,28 @@
     });
 
     const DETAILS = {
-      'mp-client': { badge: '接入层 · C端', title: '会员端小程序 / H5', desc: '承载会员全部 AI 穿衣交互：商详页一键 AI 试穿、全局悬浮 AI 试衣篮多品叠穿、个人电子衣橱管理、每日天气智能穿搭卡片，以及「自传形象 / 平台 AI 形象」随时切换。', tags: ['微信小程序 / H5', '商详试穿入口', '试衣篮叠穿', '每日穿搭卡'] },
-      'admin-client': { badge: '接入层 · 运营后台', title: '运营管理后台', desc: '由平台/品牌运营维护平台预置 AI 形象库（性别/身高区间/体型/肤色/风格标签），配置对会员端开放的可见范围、排序与默认兜底形象；同时管理爆款离线预渲染任务、会员配额与 ROI 看板。', tags: ['AI形象库上下架', '可见范围与默认兜底', '爆款预渲染', '成本ROI监控'] },
-      'api-gateway': { badge: '网关与风控', title: '统一 API 网关与风控层', desc: '负责会员身份鉴权、多品牌租户隔离（brand_id）、会员每日免费试穿配额校验（命中缓存不扣次数）、防刷限流以及按品牌灰度放量。', tags: ['brand_id 隔离', '配额校验', '缓存命中免扣次数', '防刷限流'] },
-      'svc-profile': { badge: '核心服务', title: '形象与后台配置服务', desc: '双轨形象底模管理：轨道 A 管理用户自传照片（前置合规与清晰度质检、授权版本留痕、一键物理删除）；轨道 B 承接后台 AI 形象库投放规则，按性别/体型智能推荐最匹配的平台 AI 形象。', tags: ['ai_platform_avatar', 'ai_avatar_display_rule', 'member_styling_profile', 'member_user_avatar'] },
-      'svc-mall': { badge: '核心服务 · 新增重点', title: '浏览商城 AI 穿衣服务', desc: '覆盖逛商城高频即时试穿三大模式：1) 商详单品即刻试穿；2) 新品 × 已购衣橱智能混搭试穿（解决买回去怎么搭的痛点）；3) AI 试衣篮多品自由叠穿与同页换色、一键全套加购。', tags: ['mall_tryon_basket', '单品即刻试穿', '新品×已购混搭', '一键全套加购'] },
-      'svc-outfit': { badge: '核心服务', title: '每日智能穿搭编排服务', desc: '结合城市实时天气/温差与出行场合，调用大模型从个人电子衣橱（或混搭在架刚需新品）生成 1–3 套完整穿搭方案与搭配理由，并避开近期已穿款式。', tags: ['outfit_recommendation', '纯旧衣模式', '旧衣+刚需新品混搭', '早间错峰预生成'] },
-      'svc-wardrobe': { badge: '核心服务', title: '个人电子衣橱服务', desc: '零门槛冷启动：自动同步晓柚 ROS 2.0 商城/POS/ERP 三渠道历史完结订单（剔除退货件）生成品牌已购衣橱；同时支持会员拍照/相册上传外部衣物，自动抠图白底化并识别属性入柜。', tags: ['member_wardrobe_item', 'brand_order 自动同步', 'user_upload 拍图抠图'] },
-      'svc-tryon-orch': { badge: '核心服务 · 性能关键', title: '试穿调度与三级缓存服务', desc: '核心降本提速引擎：L1 爆款离线预渲染 + L2 平台AI形象×SKU全站公共缓存（命中 <300ms 秒出，0 额外生图成本）+ L3 个人自传形象缓存；未命中时按高优（逛商城）/低优（早间批处理）分队列调度。', tags: ['tryon_task', 'tryon_result_cache', '公共缓存秒出', '双优先级队列'] },
-      'svc-growth': { badge: '核心服务 · 商业闭环', title: '触达与转化归因服务', desc: '记录试穿→收藏→加购→领券→下单全链路归因；将高频试穿未购高客单商品写入导购销售线索，将风格/色系偏好回写会员标签，并在降温/换季时向营销画布发送触发事件。', tags: ['styling_conversion_event', '标签回写', '高意向销售线索', '画布事件触发'] },
-      'ai-vlm': { badge: 'AI 能力层', title: '视觉理解 & 抠图模型', desc: '负责外部上传衣物的自动抠图去背景、识别品类/色系/厚薄/适用温度区间，以及用户自传人像的姿态、光照和清晰度质检。', tags: ['自动抠图白底化', '属性打标', '人像质检'] },
-      'ai-llm': { badge: 'AI 能力层', title: '穿搭推荐大模型', desc: '注入温度分层穿衣法、三色原则、廓形平衡等规则约束，输出结构化搭配 JSON 与自然语言搭配理由。', tags: ['结构化搭配推理', '穿搭规则约束', '理由文案生成'] },
-      'ai-vton': { badge: 'AI 能力层', title: '虚拟试穿生图引擎 VTON', desc: '通过统一 Model Gateway 封装商业虚拟试穿/多图编辑 API，支持单品与多品叠穿上身合成，具备主/备厂商自动容灾切换与单次成本计量。', tags: ['单品/多品试穿', '多厂商容灾路由', 'cost_cents 计量'] },
-      'ai-safety': { badge: 'AI 能力层 · 合规', title: '内容安全与合规审核', desc: '上传人像前置合规审核 + 生成试穿图后置安全过滤，自动附加「AI 生成效果仅供参考」角标。', tags: ['前置人像审核', '后置成图过滤', 'AI 生成标识'] },
-      'data-db': { badge: '数据层', title: 'PostgreSQL / MySQL（独立库）', desc: '持久化平台 AI 形象库、投放规则、会员穿搭档案、电子衣橱、每日穿搭方案、试穿任务日志与转化归因，完全独立于 ROS 业务主库。', tags: ['租户隔离', '10张核心表', '零侵入主库'] },
-      'data-redis': { badge: '中间件层', title: 'Redis 缓存', desc: '承载公共/私有试穿缓存索引（cache_key → CDN URL）、会员每日配额计数、城市天气缓存与商城 AI 试衣篮热数据。', tags: ['试穿缓存索引', '配额计数', '试衣篮热存'] },
-      'data-mq': { badge: '中间件层', title: '异步消息队列 MQ', desc: '隔离高优先级实时试穿（逛商城点击）与低优先级批处理任务（早间预生成、爆款预渲染），防止批任务阻塞前台体验。', tags: ['High 实时队列', 'Low 错峰批队列', '削峰填谷'] },
-      'data-oss': { badge: '存储与分发', title: '对象存储 OSS + CDN', desc: '严格分桶存储：用户自传原图存私有加密桶（仅短期签名 URL 访问，支持物理擦除）；平台 AI 形象底模与公共试穿成图走 CDN 全球加速分发。', tags: ['私有加密桶', '公共CDN加速', '一键物理删除'] },
-      'ext-ros-goods': { badge: '外部集成 · 只读', title: '晓柚 ROS 2.0 · 商品与订单', desc: '通过只读接口与增量事件同步三渠道完结订单、退货冲销、在架商品档案（款图/颜色/属性/波段）以及商品刚需指数，驱动电子衣橱与新品混搭。', tags: ['三渠道订单同步', '商品波段', '刚需指数5指标'] },
-      'ext-ros-crm': { badge: '外部集成 · 双向契约', title: '会员旅程 2.0 & 营销画布 2.0', desc: '只读获取会员 9 阶段生命周期与等级；反向回写穿搭偏好标签与试穿高意向销售线索，并通过领域事件触发降温/换季自动化营销画布。', tags: ['member-lifecycle-v2', 'marketing-canvas-v2', '事件驱动'] },
-      'ext-weather': { badge: '外部集成', title: '第三方天气服务 API', desc: '按 city_code 聚合缓存，避免按会员重复调用；提供实时温度、昼夜温差、降水概率与降温 ≥6°C 突变信号。', tags: ['city_code 聚合缓存', '温差/降水', '降温预警'] },
-      'ext-push': { badge: '外部集成', title: '触达与私域通道', desc: '支持微信小程序早间订阅消息、企微导购发送专属穿搭卡，以及商城优惠券发放与核销归因。', tags: ['微信订阅消息', '企微导购推送', '券核销归因'] },
-      'ext-cost': { badge: '非功能保障', title: '性能、成本与隐私合规', desc: '公共缓存命中 <300ms 秒出；按会员等级差异化免费次数；记录每次生图成本核算 ROI；用户人像显式授权并可随时彻底删除。', tags: ['<300ms 秒出', 'ROI 可核算', '隐私合规'] }
+      'mp-client': { badge: '接入层 · C端', title: '会员端小程序（uni-ecshop）', desc: '1.0 首发严格聚焦商详页单品 AI 试穿（移出悬浮试衣篮、多件叠穿与三级混搭），提供本人全身照强引导与失败重试、信任横幅、轻量尺码辅助与标准 SkuPopup 必选加购；二/三期再平滑扩展整套组套、自有衣橱与真人造型师预约。', tags: ['1.0 单品试穿', '拍照引导恢复', '标准 SkuPopup 必选', '2A+ 平滑扩展'] },
+      'admin-client': { badge: '接入层 · 运营后台', title: '运营管理后台（crm_next 晓柚规范）', desc: '严格按晓柚 CRM 设计规范落地：支持一键同步魔柚模特并按男女设定品牌优选推荐模特、配置 1.0 免费额度与 Beta/随机对照阶段、管理 90 天隐私照片自动清理，以及默认关闭的 1.1 商业化实验开关（严禁默认勾选储值直扣）。', tags: ['晓柚 CRM 规范', '男女优选模特', 'Beta/ITT 灰度', '1.1 开关默认关'] },
+      'api-gateway': { badge: '网关与实验分流', title: '统一网关、租户隔离与随机对照分流层', desc: '基于 (company_id, operation_id) 严格执行同运营中心权限隔离；对同入口同资格会员实施确定性随机对照分组（ITT 口径），统一处理免费额度校验、防刷限流与 1.1 商业化独立分流。', tags: ['同运营中心隔离', 'ITT 随机分流', '免费额度校验', '防刷限流'] },
+      'svc-profile': { badge: '1.0 核心服务', title: '形象建档与拍照恢复服务', desc: '以「上传本人正面全身照」为主路径，提供清晰拍照引导（光线/全身/无遮挡）与失败原因明确提示，质检失败不扣免费次数并记入漏斗；不愿传照时可切换品牌男女优选平台模特；隐私层面明示用途、支持 90 天自动清理与一键彻底删除。', tags: ['本人照主路径', '失败重试不扣次', '平台模特备选', '90天自动清理'] },
+      'svc-mall': { badge: '1.0 核心服务', title: '商详单品试穿与尺码辅助服务', desc: '聚焦单品 AI 上身效果验证，仅限同运营中心在架可购商品；结果页固定展示「AI 外观模拟不代表合身」信任提示；加购前强制拉起标准选码弹窗，并提供尺码表、版型提示与（有历史记录时的）常穿码，数据不足绝不硬猜。', tags: ['单品聚焦验证', '外观模拟声明', '轻量尺码不硬猜', '同运营中心可购'] },
+      'svc-outfit': { badge: '二期 2A 服务', title: '多模态整套组套服务（验证达标后启动）', desc: '先完成商品材质/尺码/可购性数据治理，再结合场合、预算与天气（定位→询问→归属店铺三级降级）通过多模态向量检索服装+鞋+配饰完整套装；落严格可购买性门禁（原价/券后/运费预算口径、现货校验、严禁默默超预算），并承接试衣篮多件叠穿与造型师小样本美学评审。', tags: ['数据治理先行', '多模态向量整套', '预算与现货门禁', '试衣篮叠穿'] },
+      'svc-tryon-orch': { badge: '1.0 / 1.1 管控服务', title: '免费额度、缓存与成本核算服务', desc: '1.0 仅做免费额度试点，命中公共/个人缓存及生图失败均不扣次，完整计量单次算力成本；1.1 开启独立商业化 A/B 实验时，支持 ¥1/5次等极简体验包、充储送次与下单返次，严禁默认勾选储值直扣（必须用户主动选择微信或储值并二次确认）。', tags: ['1.0 免费试点', '失败/缓存不扣次', '1.1 主动选支付', '全量算力计量'] },
+      'svc-growth': { badge: '1.0 评估与协同', title: '实验归因与导购线索服务', desc: '完整追踪同入口随机对照（分母包含未使用者、覆盖完整退货窗口）的净购买率、净收入与 AI 成本；高意向试穿线索仅推送至归属导购企微工作台，必须经导购人工确认后再触达，杜绝自动惊悚推送。', tags: ['ITT 全量分母', '完整退货窗口', '导购确认后触达', '不抄外部倍数'] },
+      'svc-wardrobe': { badge: '三期 3A / 3B 解耦服务', title: '自有衣橱与真人造型师 O2O 服务', desc: '3A 与 3B 互不捆绑、按准备度独立推进：3A 支持用户拍图上传自有衣物并与商城单品混搭（红线：个人衣物跨源不等于放开其他运营中心售卖权益）；3B 借鉴 Omoda 落地真人造型师品味档案（四问匹配、风格测验、切换/我的造型师、预约到店同一人接待，前置明确署名归属与提成规则）。', tags: ['3A/3B 互不捆绑', '红线不跨中心售卖', 'Omoda 真人档案', '先定归属与提成'] },
+      'ai-vlm': { badge: 'AI 能力层', title: '人像质检 & 视觉理解', desc: '1.0 负责上传本人照前置合规与质量检测（全身完整度、光线、遮挡）并输出具体可执行的失败恢复提示；三期 3A 扩展用于用户自有衣物自动抠图白底化与属性提取。', tags: ['拍照质检反馈', '失败原因分类', '3A 衣物抠图'] },
+      'ai-vton': { badge: 'AI 能力层 · 复用魔柚', title: '魔柚虚拟试穿引擎 VTON', desc: '直接复用公司既有魔柚（fashion-copilot）视觉换装引擎与数字孪生模特资产，1.0 承载单品上身合成与主备容灾，二期 2A 扩展多品叠穿合成，并输出每次调用的精准成本。', tags: ['复用魔柚引擎', '单品→多品演进', '主备自动切换'] },
+      'ai-llm': { badge: 'AI 能力层 · 二期 2A+', title: '多模态向量组套引擎', desc: '二期 2A 引入多模态商品向量与向量搜索，融合会员购买历史、时尚趋势与品牌偏好层，输出完整可购套装并支持同会话细化调整。', tags: ['多模态向量搜索', '完整套装输出', '品牌偏好匹配'] },
+      'ai-safety': { badge: 'AI 能力层 · 合规红线', title: '安全合规与供应商删除证明', desc: '前置人像合规审核 + 后置成图安全过滤 + 明显「AI 外观模拟」角标；对第三方生图供应商落实不留存训练协议与删除证明闭环。', tags: ['前置/后置审核', 'AI 模拟标识', '供应商删除证明'] },
+      'data-db': { badge: '数据层', title: '独立业务库（MySQL）', desc: '独立存储平台优选模特、灰度与实验配置、拍照失败漏斗、ITT 转化归因及算力成本账单，零侵入晓柚主库；同时在底层预留二/三期自有衣橱与真人造型师品味档案扩展模型。', tags: ['零侵入主库', '失败漏斗表', '预留 2A/3A/3B 模型'] },
+      'data-redis': { badge: '中间件层', title: 'Redis 缓存与防刷计数', desc: '承载平台模特/个人试穿结果缓存索引、免费额度并发扣减与失败回退锁、实验分流缓存与防刷限流计数。', tags: ['缓存秒出索引', '失败回退不扣次', '高并发限流'] },
+      'data-mq': { badge: '中间件层', title: '异步任务队列与向量索引', desc: '1.0 隔离实时试穿生图与 90 天定时照片清理任务；二期 2A 扩展承载商品多模态向量增量索引构建与爆款离线预渲染。', tags: ['实时生图队列', '90天清理任务', '2A 向量索引'] },
+      'data-oss': { badge: '存储与合规', title: '腾讯 COS + CDN', desc: '严格区分私有加密桶（用户本人照，90 天自动清理 + 一键物理彻底删除）与公共加速 CDN（品牌优选平台模特图及公共试穿缓存）。', tags: ['私有加密桶', '90天自动清理', '物理删除闭环'] },
+      'ext-ros-goods': { badge: '外部集成 · 只读', title: '晓柚商品与实时库存', desc: '只读对接 middle_weshop_goods 获取同运营中心在架可购商品、尺码表与实时库存；二期 2A 依赖此层完成预算口径核对与现货尺码门禁。', tags: ['同运营中心限制', '实时现货校验', '尺码表同步'] },
+      'ext-ros-crm': { badge: '外部集成 · 双向契约', title: '会员资产、等级与归属导购', desc: '只读读取会员等级、付费卡、归属导购与归属店铺；1.1 商业化实验在用户主动选择并二次确认后调用储值扣减；三期 3B 对接门店造型师预约与业绩提成归属。', tags: ['等级与归属导购', '1.1 主动选储值', '3B 预约归属'] },
+      'ext-weather': { badge: '二期 2A 外部集成', title: '天气与位置服务', desc: '定位权限优先，未授权弹窗询问，拒绝则自动降级使用会员归属店铺所在城市；二期先作为组套条件，每日早间自动推送助手单独立项评估。', tags: ['三级定位降级', '先作组套条件', '早间推送独立立项'] },
+      'ext-push': { badge: '私域协同与四期生态', title: '企微人工确认与四期结构化分发', desc: '1.0 严控推送节奏，所有试穿未购线索须导购人工确认后再触达；四期围绕目录/视频/指南结构化探索外部 AI 货架（提及率仅作过程指标，观望 UCP）；Kiko 暂不并入。', tags: ['人工确认触达', '四期结构化目录', 'Kiko 暂不并入'] },
+      'ext-cost': { badge: '产品纪律', title: '证据纪律与非功能红线', desc: 'Omoda +25%+（自选对比）与 Zalando +13%（加购/心愿单 A/B）均不进 ROI 测算；所有业务收益以自有随机对照为准，AI 试穿不承诺降低退货率或保证合身。', tags: ['自有对照为准', '不承诺降退货', '算力全程计量'] }
     };
 
     const nodes = document.querySelectorAll('.arch-node');
@@ -410,7 +410,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'member-ai-styling-architecture.svg';
+      a.download = 'member-ai-styling-architecture-v4.svg';
       a.click();
       URL.revokeObjectURL(url);
     });

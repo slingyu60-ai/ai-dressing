@@ -3,99 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>会员端 AI 穿搭 — 四期演进产品全景图（领导汇报版 v3.0）</title>
+  <title>会员端 AI 穿搭 — 产品演进全景图（领导汇报版 v4.0）</title>
   <style>
     :root {
-      --background: #f8fafc;
-      --content: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --foreground: #0f172a;
-      --muted-foreground: #475569;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --secondary: #e2e8f0;
-      --secondary-foreground: #0f172a;
-      --phase1: #059669;
-      --phase1-bg: #ecfdf5;
-      --phase2: #7c3aed;
-      --phase2-bg: #f5f3ff;
-      --phase3: #0284c7;
-      --phase3-bg: #f0f9ff;
-      --accent: #2563eb;
-      --accent-bg: #eff6ff;
-      --warn: #d97706;
-      --warn-bg: #fffbeb;
-      --rose: #e11d48;
-      --rose-bg: #fff1f2;
+      --background: #f8fafc; --content: #f1f5f9; --card: #ffffff; --border: #cbd5e1;
+      --foreground: #0f172a; --muted-foreground: #475569; --primary: #2563eb; --primary-foreground: #ffffff;
+      --secondary: #e2e8f0; --secondary-foreground: #0f172a;
+      --phase1: #059669; --phase1-bg: #ecfdf5;
+      --phase2: #7c3aed; --phase2-bg: #f5f3ff;
+      --phase3: #0284c7; --phase3-bg: #f0f9ff;
+      --warn: #d97706; --warn-bg: #fffbeb;
+      --rose: #e11d48; --rose-bg: #fff1f2;
     }
     html.dark {
-      --background: #0b1120;
-      --content: #111827;
-      --card: #1e293b;
-      --border: #334155;
-      --foreground: #f8fafc;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --secondary: #334155;
-      --secondary-foreground: #f8fafc;
-      --phase1: #34d399;
-      --phase1-bg: #064e3b;
-      --phase2: #a78bfa;
-      --phase2-bg: #2e1065;
-      --phase3: #38bdf8;
-      --phase3-bg: #0c4a6e;
-      --accent: #60a5fa;
-      --accent-bg: #172554;
-      --warn: #fbbf24;
-      --warn-bg: #451a03;
-      --rose: #fb7185;
-      --rose-bg: #4c0519;
+      --background: #0b1120; --content: #111827; --card: #1e293b; --border: #334155;
+      --foreground: #f8fafc; --muted-foreground: #94a3b8; --primary: #3b82f6; --primary-foreground: #ffffff;
+      --secondary: #334155; --secondary-foreground: #f8fafc;
+      --phase1: #34d399; --phase1-bg: #064e3b;
+      --phase2: #a78bfa; --phase2-bg: #2e1065;
+      --phase3: #38bdf8; --phase3-bg: #0c4a6e;
+      --warn: #fbbf24; --warn-bg: #451a03;
+      --rose: #fb7185; --rose-bg: #4c0519;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-      background: var(--background);
-      color: var(--foreground);
-      padding: 20px;
-    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--background); color: var(--foreground); padding: 20px; }
     .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-    .header {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
-    }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600;
-      background: var(--primary); color: var(--primary-foreground);
-    }
+    .header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; background: var(--primary); color: var(--primary-foreground); }
     .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     h1 { margin: 0; font-size: 20px; }
     .sub { margin: 6px 0 0; font-size: 13px; color: var(--muted-foreground); }
     .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500;
-      background: var(--secondary); color: var(--secondary-foreground);
-      border: 1px solid var(--border); cursor: pointer; text-decoration: none;
-    }
-    .btn:hover { opacity: 0.9; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; overflow-x: auto;
-    }
-    .pitch-box {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px;
-    }
-    .pitch-head {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 10px;
-    }
+    .btn { padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; background: var(--secondary); color: var(--secondary-foreground); border: 1px solid var(--border); cursor: pointer; text-decoration: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; overflow-x: auto; }
+    .pitch-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .pitch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .pitch-head h2 { margin: 0; font-size: 15px; }
-    .pitch-list {
-      margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--muted-foreground);
-    }
+    .pitch-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: var(--muted-foreground); }
     .pitch-list strong { color: var(--foreground); }
   </style>
 </head>
@@ -104,14 +48,14 @@
     <div class="header">
       <div>
         <div class="title-row">
-          <span class="badge">产品全景版 v3.0 · 四期演进路线</span>
-          <h1>会员端 AI 穿搭 — 产品规划、后台管控与 O2O 演进全景图</h1>
+          <span class="badge">产品全景版 v4.0 · 定案汇报</span>
+          <h1>会员端 AI 穿搭 — 分期验证与产品演进全景图</h1>
         </div>
-        <p class="sub"><strong>一期</strong>聚焦 AI 上身试穿 + 后台管控 · <strong>二期</strong>并行规划分批上线「多模态组套 + 每日天气穿搭」 · <strong>三期</strong>延伸「自有衣橱跨源混搭 + 真人造型师预约到店」 · <strong>四期</strong>生态分发</p>
+        <p class="sub"><strong>1.0 首发</strong>：单品 AI 试穿 + 拍照/信任/随机对照（免费试点） · <strong>1.1</strong>：商业化独立实验 · <strong>二期</strong>：场合/预算/天气整套组套 · <strong>三期</strong>：自有衣橱 &amp; 真人造型师 O2O（解耦按准备度）</p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
-        <a class="btn" href="./prd-phase1.html">一期交付 PRD</a>
+        <a class="btn" href="./prd-phase1.html">一期 PRD v4.0</a>
         <a class="btn" href="./prototype-admin.html">后台原型</a>
         <a class="btn" href="./prototype-member.html">小程序原型</a>
         <button id="btnTheme" class="btn">切换明/暗主题</button>
@@ -120,190 +64,169 @@
     </div>
 
     <div class="card">
-      <svg id="execSvg" viewBox="0 0 1120 1010" width="100%" style="min-width:860px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <svg id="execSvg" viewBox="0 0 1120 1020" width="100%" style="min-width:860px;display:block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" />
           </marker>
         </defs>
 
-        <text x="20" y="30" font-size="16" font-weight="700" fill="var(--foreground)">会员端 AI 穿搭 — 四期演进产品全景图（v3.0）</text>
-        <rect x="650" y="12" width="136" height="24" rx="12" fill="var(--phase1-bg)" stroke="var(--phase1)" />
-        <text x="718" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase1)">一期：AI上身试穿</text>
-        <rect x="798" y="12" width="144" height="24" rx="12" fill="var(--phase2-bg)" stroke="var(--phase2)" stroke-dasharray="4 2" />
-        <text x="870" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase2)">二期：组套+每日穿搭</text>
-        <rect x="954" y="12" width="146" height="24" rx="12" fill="var(--phase3-bg)" stroke="var(--phase3)" stroke-dasharray="4 2" />
-        <text x="1027" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase3)">三/四期：O2O+生态</text>
+        <text x="20" y="30" font-size="16" font-weight="700" fill="var(--foreground)">会员端 AI 穿搭 — 分期验证与产品演进全景图（v4.0 定案）</text>
+        <rect x="626" y="12" width="148" height="24" rx="12" fill="var(--phase1-bg)" stroke="var(--phase1)" />
+        <text x="700" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase1)">1.0 首发：单品试穿</text>
+        <rect x="786" y="12" width="148" height="24" rx="12" fill="var(--warn-bg)" stroke="var(--warn)" stroke-dasharray="4 2" />
+        <text x="860" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--warn)">1.1 独立商业化实验</text>
+        <rect x="946" y="12" width="154" height="24" rx="12" fill="var(--phase2-bg)" stroke="var(--phase2)" stroke-dasharray="4 2" />
+        <text x="1023" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--phase2)">二/三/四期按验证分批</text>
 
-        <!-- Phase 1: Member AI Try-On -->
-        <rect x="20" y="50" width="1080" height="176" rx="12" fill="var(--content)" stroke="var(--phase1)" stroke-width="1.8" />
-        <text x="36" y="74" font-size="13" font-weight="700" fill="var(--phase1)">① 一期 · 会员端极速落地：只聚焦「逛商城 AI 上身试穿效果」（严格限定同运营中心商品）</text>
+        <!-- Phase 1.0 Member Focus -->
+        <rect x="20" y="50" width="1080" height="178" rx="12" fill="var(--content)" stroke="var(--phase1)" stroke-width="1.8" />
+        <text x="36" y="74" font-size="13" font-weight="700" fill="var(--phase1)">① 一期 1.0 首发验证（严控范围：只做同运营中心「商详单品 AI 试穿」，不塞试衣篮/叠穿/混搭）</text>
 
-        <rect x="36" y="88" width="336" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="112" font-size="14" font-weight="700" fill="var(--foreground)">1. 双轨人物形象 + 性别兜底</text>
-        <text x="52" y="135" font-size="12" fill="var(--muted-foreground)">• 支持自传本人正面照（加密可彻底删除）</text>
-        <text x="52" y="153" font-size="12" fill="var(--muted-foreground)">• 不愿传照选平台 AI 模特（复用魔柚分身）</text>
-        <text x="52" y="171" font-size="12" fill="var(--muted-foreground)">• 支持自选性别，未填默认女+品牌优选模特</text>
-        <rect x="52" y="180" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
-        <text x="62" y="196" font-size="12" font-weight="600" fill="var(--phase1)">效果：零门槛 1 步开试，消除隐私顾虑</text>
+        <rect x="36" y="88" width="336" height="126" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="112" font-size="14" font-weight="700" fill="var(--foreground)">1. 本人照主路径 + 拍照失败恢复</text>
+        <text x="52" y="135" font-size="12" fill="var(--muted-foreground)">• 主推拍/传本人正面照（全身/光线/无遮挡指引）</text>
+        <text x="52" y="153" font-size="12" fill="var(--muted-foreground)">• 质检失败明示原因、一键重试且绝不扣次</text>
+        <text x="52" y="171" font-size="12" fill="var(--muted-foreground)">• 不愿传照可选平台优选模特（复用魔柚分身）</text>
+        <rect x="52" y="182" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
+        <text x="62" y="198" font-size="12" font-weight="600" fill="var(--phase1)">效果：验证真实上身价值，堵死拍照流失坑</text>
 
-        <rect x="392" y="88" width="336" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="408" y="112" font-size="14" font-weight="700" fill="var(--foreground)">2. 逛商城 AI 上身效果核心玩法</text>
-        <text x="408" y="135" font-size="12" fill="var(--muted-foreground)">• 商详页一键单品试穿 / 同款换色</text>
-        <text x="408" y="153" font-size="12" fill="var(--muted-foreground)">• 搭配宝 &amp; 已购旧衣直观叠穿、试衣篮多件试</text>
-        <text x="408" y="171" font-size="12" fill="var(--muted-foreground)">• 强制过滤无权限与售罄款，满意一键加购</text>
-        <rect x="408" y="180" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
-        <text x="418" y="196" font-size="12" font-weight="600" fill="var(--phase1)">效果：直击买前犹豫，拉升商详加购转化</text>
+        <rect x="392" y="88" width="336" height="126" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="408" y="112" font-size="14" font-weight="700" fill="var(--foreground)">2. 商详单品试穿 + 轻量尺码辅助</text>
+        <text x="408" y="135" font-size="12" fill="var(--muted-foreground)">• 商详一键单品试穿与换色，硬过滤售罄/无权款</text>
+        <text x="408" y="153" font-size="12" fill="var(--muted-foreground)">• 加购前必选尺码（复用尺码表+版型+常穿码）</text>
+        <text x="408" y="171" font-size="12" fill="var(--muted-foreground)">• 无历史尺码数据绝不硬猜，直接引导看尺码表</text>
+        <rect x="408" y="182" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
+        <text x="418" y="198" font-size="12" font-weight="600" fill="var(--phase1)">效果：极速上线，顺畅承接试穿到选码加购</text>
 
-        <rect x="748" y="88" width="336" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="764" y="112" font-size="14" font-weight="700" fill="var(--foreground)">3. 品牌已购电子衣橱（自动同步）</text>
-        <text x="764" y="135" font-size="12" fill="var(--muted-foreground)">• 自动同步本运营中心商城/门店已购衣物</text>
-        <text x="764" y="153" font-size="12" fill="var(--muted-foreground)">• 复用既有小程序「穿搭」Tab 承接衣橱与记录</text>
-        <text x="764" y="171" font-size="12" fill="var(--muted-foreground)">• 提前预留后期上传自有衣物与造型师入口位</text>
-        <rect x="764" y="180" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
-        <text x="774" y="196" font-size="12" font-weight="600" fill="var(--phase1)">效果：免去手动拍照门槛，为二/三期打底</text>
+        <rect x="748" y="88" width="336" height="126" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="764" y="112" font-size="14" font-weight="700" fill="var(--foreground)">3. 信任边界与隐私合规红线</text>
+        <text x="764" y="135" font-size="12" fill="var(--muted-foreground)">• 固定明示：仅外观模拟，不代表版型与合身度</text>
+        <text x="764" y="153" font-size="12" fill="var(--muted-foreground)">• 协议写清用途、90天自动清理与一键彻底删除</text>
+        <text x="764" y="171" font-size="12" fill="var(--muted-foreground)">• 底层魔柚及供应商落实不留存/删除证明</text>
+        <rect x="764" y="182" width="304" height="24" rx="5" fill="var(--phase1-bg)" />
+        <text x="774" y="198" font-size="12" font-weight="600" fill="var(--phase1)">效果：严防隐私纠纷与“买回去不合身”争议</text>
 
-        <line x1="560" y1="226" x2="560" y2="244" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="228" x2="560" y2="246" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
-        <!-- Phase 1: Admin Control -->
-        <rect x="20" y="246" width="1080" height="168" rx="12" fill="var(--content)" stroke="var(--warn)" stroke-width="1.8" />
-        <text x="36" y="270" font-size="13" font-weight="700" fill="var(--warn)">② 一期配套 · 运营后台管控与商业转化（模特可控、会员次数可控、对照组严谨报数）</text>
+        <!-- Phase 1.0 Admin & Phase 1.1 Commercialization Experiment -->
+        <rect x="20" y="248" width="1080" height="172" rx="12" fill="var(--content)" stroke="var(--warn)" stroke-width="1.8" />
+        <text x="36" y="272" font-size="13" font-weight="700" fill="var(--warn)">② 运营后台管控（1.0 免费试点 + 随机对照验证）与 1.1 独立商业化实验</text>
 
-        <rect x="36" y="284" width="336" height="116" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="308" font-size="14" font-weight="700" fill="var(--foreground)">1. 平台 AI 模特与优选推荐管理</text>
-        <text x="52" y="331" font-size="12" fill="var(--muted-foreground)">• 一键同步魔柚已有数字孪生模特或后台新传</text>
-        <text x="52" y="349" font-size="12" fill="var(--muted-foreground)">• 按男/女分别设置「优选推荐模特」与上下架</text>
-        <rect x="52" y="362" width="304" height="26" rx="5" fill="var(--warn-bg)" />
-        <text x="62" y="379" font-size="12" font-weight="600" fill="var(--warn)">效果：不重复建设资产，统一品牌调性</text>
+        <rect x="36" y="286" width="336" height="120" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="310" font-size="14" font-weight="700" fill="var(--foreground)">1.0 免费额度试点 &amp; 模特管理</text>
+        <text x="52" y="333" font-size="12" fill="var(--muted-foreground)">• 同步魔柚模特 / 设男女优选推荐（按商品性别优先）</text>
+        <text x="52" y="351" font-size="12" fill="var(--muted-foreground)">• 按会员等级配免费额度 + 缓存免扣 + 成本统计</text>
+        <rect x="52" y="366" width="304" height="26" rx="5" fill="var(--warn-bg)" />
+        <text x="62" y="383" font-size="12" font-weight="600" fill="var(--warn)">1.0 不弹付费墙，纯净验证单品试穿真价值</text>
 
-        <rect x="392" y="284" width="336" height="116" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="408" y="308" font-size="14" font-weight="700" fill="var(--foreground)">2. 次数限制 + 极简购买引导（储值直扣）</text>
-        <text x="408" y="331" font-size="12" fill="var(--muted-foreground)">• 按普通卡/付费 VIP 卡配免费额度，爆款免扣次</text>
-        <text x="408" y="349" font-size="12" fill="var(--muted-foreground)">• 超额弹 ¥1 体验包(优先储值直扣)+充储/VIP/下单赠次</text>
-        <rect x="408" y="362" width="304" height="26" rx="5" fill="var(--warn-bg)" />
-        <text x="418" y="379" font-size="12" font-weight="600" fill="var(--warn)">效果：控本防刷，顺带拉动储值与付费卡</text>
+        <rect x="392" y="286" width="336" height="120" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="408" y="310" font-size="14" font-weight="700" fill="var(--foreground)">1.0 Beta 灰度 &amp; 随机对照实验</text>
+        <text x="408" y="333" font-size="12" fill="var(--muted-foreground)">• 先员工/导购 Beta，再同入口同资格随机对照</text>
+        <text x="408" y="351" font-size="12" fill="var(--muted-foreground)">• 分母含未使用者(ITT)，覆盖完整退货窗口</text>
+        <rect x="408" y="366" width="304" height="26" rx="5" fill="var(--warn-bg)" />
+        <text x="418" y="383" font-size="12" font-weight="600" fill="var(--warn)">线索须导购确认后触达，禁止系统自动骚扰</text>
 
-        <rect x="748" y="284" width="336" height="116" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="764" y="308" font-size="14" font-weight="700" fill="var(--foreground)">3. 对照组效果看板 &amp; 导购跟进线索</text>
-        <text x="764" y="331" font-size="12" fill="var(--muted-foreground)">• 报数四口径：对照组增量/使用率/成交/退货率</text>
-        <text x="764" y="349" font-size="12" fill="var(--muted-foreground)">• 监控生图成本与质检；高意向未购推归属导购</text>
-        <rect x="764" y="362" width="304" height="26" rx="5" fill="var(--warn-bg)" />
-        <text x="774" y="379" font-size="12" font-weight="600" fill="var(--warn)">效果：ROI 口径严谨可信，线上线下闭环</text>
+        <rect x="748" y="286" width="336" height="120" rx="10" fill="var(--card)" stroke="var(--warn)" stroke-dasharray="5 3" />
+        <text x="764" y="310" font-size="14" font-weight="700" fill="var(--foreground)">1.1 独立商业化 A/B 实验（验证后开）</text>
+        <text x="764" y="333" font-size="12" fill="var(--muted-foreground)">• 极简加次包：用户主动选储值/微信（绝不默认勾选）</text>
+        <text x="764" y="351" font-size="12" fill="var(--muted-foreground)">• 搭配充储送次/VIP卡/下单返次，看净收入与购买率</text>
+        <rect x="764" y="366" width="304" height="26" rx="5" fill="var(--warn-bg)" />
+        <text x="774" y="383" font-size="12" font-weight="600" fill="var(--warn)">全局评估购买率/净收入/使用率/成本，防客诉</text>
 
-        <line x1="560" y1="414" x2="560" y2="432" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="420" x2="560" y2="438" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
-        <!-- Phase 2: Parallel Planned, Modular Rollout -->
-        <rect x="20" y="434" width="1080" height="176" rx="12" fill="var(--content)" stroke="var(--phase2)" stroke-width="1.8" stroke-dasharray="6 3" />
-        <text x="36" y="458" font-size="13" font-weight="700" fill="var(--phase2)">③ 二期（并行规划 · 按模块分批上线）：同运营中心多模态检索组套 + 每日天气智能穿搭</text>
+        <!-- Phase 2: Multimodal Outfit + Weather as Input -->
+        <rect x="20" y="440" width="1080" height="172" rx="12" fill="var(--content)" stroke="var(--phase2)" stroke-width="1.8" stroke-dasharray="6 3" />
+        <text x="36" y="464" font-size="13" font-weight="700" fill="var(--phase2)">③ 二期（组套先行，天气先作组套条件；每日主动推送助手单独立项）</text>
 
-        <rect x="36" y="472" width="516" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="496" font-size="14" font-weight="700" fill="var(--foreground)">模块 2A · 数据治理与多模态检索组套（完整套装 Look）</text>
-        <text x="52" y="519" font-size="12" fill="var(--muted-foreground)">• 补齐商品材质/版型/色系结构化治理，多模态向量检索找货组套</text>
-        <text x="52" y="537" font-size="12" fill="var(--muted-foreground)">• 融合购买历史、趋势、场合、预算硬约束与多品牌偏好，输出「服装+鞋+配饰」整套</text>
-        <text x="52" y="555" font-size="12" fill="var(--muted-foreground)">• 支持同会话多轮微调（调预算/换鞋/换风格），P0 硬过滤售罄与超预算</text>
-        <rect x="52" y="564" width="484" height="24" rx="5" fill="var(--phase2-bg)" />
-        <text x="62" y="580" font-size="12" font-weight="600" fill="var(--phase2)">效果：从“单品试穿”跃升为“整套连带销售”，显著拉升客单与连带件数</text>
+        <rect x="36" y="478" width="692" height="120" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="502" font-size="14" font-weight="700" fill="var(--foreground)">二期 2A · 商品数据治理 + 场合/预算/天气多模态检索完整组套（同步承接试衣篮叠穿）</text>
+        <text x="52" y="525" font-size="12" fill="var(--muted-foreground)">• 补齐材质/版型/色系治理，多模态检索融合购买历史、趋势、场合、预算与天气（定位→询问→归属店铺），输出「服装+鞋+配饰」整套 Look</text>
+        <text x="52" y="543" font-size="12" fill="var(--muted-foreground)">• 可购买性硬门槛：明确预算口径（原价/券后/运费）、有尺码校验现货、无尺码标待确认、绝不默默超预算；支持同会话微调</text>
+        <rect x="52" y="558" width="660" height="26" rx="5" fill="var(--phase2-bg)" />
+        <text x="62" y="575" font-size="12" font-weight="600" fill="var(--phase2)">质量保障：暂不做复杂量化美学算法，先由品牌真人造型师做小样本评审校准组套品味</text>
 
-        <rect x="568" y="472" width="516" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="584" y="496" font-size="14" font-weight="700" fill="var(--foreground)">模块 2B · 每日天气智能穿搭与主动触达</text>
-        <text x="584" y="519" font-size="12" fill="var(--muted-foreground)">• 天气定位三级降级：检测定位 → 未授权弹窗询问 → 拒绝用归属店铺所在城市</text>
-        <text x="584" y="537" font-size="12" fill="var(--muted-foreground)">• 天气+预算+场合联合组套（纯旧衣 或 旧衣+应季新品），06:00 错峰预生成上身图</text>
-        <text x="584" y="555" font-size="12" fill="var(--muted-foreground)">• 08:00 微信订阅消息推送，降温/换季联动营销画布 2.0 与归属导购触达</text>
-        <rect x="584" y="564" width="484" height="24" rx="5" fill="var(--phase2-bg)" />
-        <text x="594" y="580" font-size="12" font-weight="600" fill="var(--phase2)">效果：把小程序变成每天打开的贴心穿搭助手，拉高复访与沉睡召回</text>
+        <rect x="748" y="478" width="336" height="120" rx="10" fill="var(--card)" stroke="var(--border)" stroke-dasharray="4 3" />
+        <text x="764" y="502" font-size="14" font-weight="700" fill="var(--foreground)">单独立项 · 每日早间主动穿搭助手</text>
+        <text x="764" y="525" font-size="12" fill="var(--muted-foreground)">• 与 2A 站内组套解耦，视算力与打开率单独立项</text>
+        <text x="764" y="543" font-size="12" fill="var(--muted-foreground)">• 微信订阅消息早间推送 / 降温画布触发</text>
+        <rect x="764" y="558" width="304" height="26" rx="5" fill="var(--phase2-bg)" />
+        <text x="774" y="575" font-size="12" font-weight="600" fill="var(--phase2)">避免早间批量预生成空烧生图成本</text>
 
-        <line x1="560" y1="610" x2="560" y2="628" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="612" x2="560" y2="630" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
-        <!-- Phase 3: Cross-source Wardrobe + Real Stylist O2O -->
-        <rect x="20" y="630" width="1080" height="176" rx="12" fill="var(--content)" stroke="var(--phase3)" stroke-width="1.8" stroke-dasharray="6 3" />
-        <text x="36" y="654" font-size="13" font-weight="700" fill="var(--phase3)">④ 三期（按模块分批上线）：跨源自有衣橱混搭 + 真人造型师品味档案与预约到店 O2O</text>
+        <!-- Phase 3: Decoupled Wardrobe & Real Stylist -->
+        <rect x="20" y="632" width="1080" height="172" rx="12" fill="var(--content)" stroke="var(--phase3)" stroke-width="1.8" stroke-dasharray="6 3" />
+        <text x="36" y="656" font-size="13" font-weight="700" fill="var(--phase3)">④ 三期（两线不捆绑，按产品与门店组织准备度独立推进）</text>
 
-        <rect x="36" y="668" width="516" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="692" font-size="14" font-weight="700" fill="var(--foreground)">模块 3A · 用户上传自有衣物 &amp; 打破运营中心边界混搭</text>
-        <text x="52" y="715" font-size="12" fill="var(--muted-foreground)">• 支持会员拍照/相册上传非本品牌外部衣物，AI 自动去背景并识别品类/色系/厚薄</text>
-        <text x="52" y="733" font-size="12" fill="var(--muted-foreground)">• 多模态组套不再局限于单一运营中心货盘，支持「商城新品 + 用户自有衣服」跨源混搭</text>
-        <text x="52" y="751" font-size="12" fill="var(--muted-foreground)">• 同步保留天气、预算、场合联合检索与穿着记录防重复</text>
-        <rect x="52" y="760" width="484" height="24" rx="5" fill="var(--phase3-bg)" />
-        <text x="62" y="776" font-size="12" font-weight="600" fill="var(--phase3)">效果：把真实全量衣柜装进手机，形成难以替代的个人穿搭资产粘性</text>
+        <rect x="36" y="670" width="516" height="120" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="694" font-size="14" font-weight="700" fill="var(--foreground)">3A · 用户上传自有衣物 &amp; 商城跨源混搭</text>
+        <text x="52" y="717" font-size="12" fill="var(--muted-foreground)">• 支持拍照/相册上传外部自有衣服，自动抠图分类入柜</text>
+        <text x="52" y="735" font-size="12" fill="var(--muted-foreground)">• 支持「本运营中心商城商品 + 用户自有衣服」多模态混搭组套</text>
+        <rect x="52" y="750" width="484" height="26" rx="5" fill="var(--phase3-bg)" />
+        <text x="62" y="767" font-size="12" font-weight="600" fill="var(--phase3)">经营红线：个人衣物跨源 ≠ 放开其他运营中心商品售卖权益</text>
 
-        <rect x="568" y="668" width="516" height="124" rx="10" fill="var(--card)" stroke="var(--border)" />
-        <text x="584" y="692" font-size="14" font-weight="700" fill="var(--foreground)">模块 3B · 真人造型师品味档案 &amp; 预约到店（Omoda 机制）</text>
-        <text x="584" y="715" font-size="12" fill="var(--muted-foreground)">• 数字造型师背后绑定门店真人造型师：四问匹配、风格测验、切换 /「我的造型师」</text>
-        <text x="584" y="733" font-size="12" fill="var(--muted-foreground)">• 造型师品味档案指导线上整套组套；看中可一键预约到店、由同一位真人接待</text>
-        <text x="584" y="751" font-size="12" fill="var(--muted-foreground)">• 上线先决条件：前置明确造型师署名、线上/到店成交归属与提成激励机制</text>
-        <rect x="584" y="760" width="484" height="24" rx="5" fill="var(--phase3-bg)" />
-        <text x="594" y="776" font-size="12" font-weight="600" fill="var(--phase3)">效果：把金牌导购品味规模化，打通线上选品味 → 门店真服务的 O2O 闭环</text>
+        <rect x="568" y="670" width="516" height="120" rx="10" fill="var(--card)" stroke="var(--border)" />
+        <text x="584" y="694" font-size="14" font-weight="700" fill="var(--foreground)">3B · 真人造型师品味档案 &amp; 预约到店（Omoda 机制）</text>
+        <text x="584" y="717" font-size="12" fill="var(--muted-foreground)">• 四问匹配造型师、风格测验、切换 /「我的造型师」、预约同人到店接待</text>
+        <text x="584" y="735" font-size="12" fill="var(--muted-foreground)">• 前置条件：先定署名、线上/到店成交归属与提成激励，且导购确认后触达</text>
+        <rect x="584" y="750" width="484" height="26" rx="5" fill="var(--phase3-bg)" />
+        <text x="594" y="767" font-size="12" font-weight="600" fill="var(--phase3)">效果：金牌导购品味规模化，线上选品味 → 门店真服务</text>
 
-        <line x1="560" y1="806" x2="560" y2="824" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
+        <line x1="560" y1="804" x2="560" y2="822" stroke="var(--muted-foreground)" stroke-width="1.6" marker-end="url(#arr)" />
 
-        <!-- Phase 4 & Evidence Discipline -->
-        <rect x="20" y="826" width="1080" height="164" rx="12" fill="var(--content)" stroke="var(--border)" />
-        <text x="36" y="850" font-size="12" font-weight="700" fill="var(--rose)">⑤ 四期生态预留 &amp; 全项目严谨效果测算纪律</text>
+        <!-- Phase 4 & Strict Evidence Discipline -->
+        <rect x="20" y="824" width="1080" height="174" rx="12" fill="var(--content)" stroke="var(--border)" />
+        <text x="36" y="848" font-size="12" font-weight="700" fill="var(--rose)">⑤ 四期生态预留 &amp; 严格证据与收益测算纪律</text>
 
-        <rect x="36" y="864" width="516" height="110" rx="8" fill="var(--card)" stroke="var(--border)" />
-        <text x="52" y="888" font-size="13" font-weight="700" fill="var(--foreground)">四期中远期预留 · 结构化穿搭内容与多端生态分发</text>
-        <text x="52" y="911" font-size="12" fill="var(--muted-foreground)">• 沉淀结构化的「完整套装目录 + 穿搭效果图/短视频 + 风格指南」资产</text>
-        <text x="52" y="931" font-size="12" fill="var(--muted-foreground)">• 为接入外部 AI 导购货架/多端入口留好底座（观望 UCP 等协议，不押单一入口）</text>
-        <text x="52" y="951" font-size="12" fill="var(--muted-foreground)">• 视前三期实测 ROI 与使用率决定启动时机</text>
+        <rect x="36" y="862" width="516" height="120" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <text x="52" y="886" font-size="13" font-weight="700" fill="var(--foreground)">四期中远期预留（Kiko 暂不并入）</text>
+        <text x="52" y="909" font-size="12" fill="var(--muted-foreground)">• 结构化沉淀完整套装商品目录 + 穿搭图/短视频 + 风格指南</text>
+        <text x="52" y="929" font-size="12" fill="var(--muted-foreground)">• 外部 AI 导购货架「提及率」只作过程指标，观望 UCP 协议</text>
+        <text x="52" y="949" font-size="12" fill="var(--muted-foreground)">• 视前三期自有随机对照实测 ROI 决定是否启动</text>
 
-        <rect x="568" y="864" width="516" height="110" rx="8" fill="var(--rose-bg)" stroke="var(--rose)" />
-        <text x="584" y="888" font-size="13" font-weight="700" fill="var(--rose)">汇报与测算红线（证据纪律）</text>
-        <text x="584" y="911" font-size="12" fill="var(--foreground)">• 行业保守参照：Zalando A/B 加购+心愿单 +13%；Omoda 自报比纯搜索 +25%+</text>
-        <text x="584" y="931" font-size="12" fill="var(--foreground)">• 严禁入测算：厂商宣传 2.5 倍、不可归因的 ERP/外部收入增幅一律弃用</text>
-        <text x="584" y="951" font-size="12" fill="var(--foreground)">• 自有看板必报四项：对照组净增量 + 使用率 + 7天成交连带 + 退货率变化</text>
+        <rect x="568" y="862" width="516" height="120" rx="8" fill="var(--rose-bg)" stroke="var(--rose)" />
+        <text x="584" y="886" font-size="13" font-weight="700" fill="var(--rose)">收益测算与报数红线（严防夸大）</text>
+        <text x="584" y="909" font-size="12" fill="var(--foreground)">• Omoda +25%+（自选对比）与 Zalando +13%（加购心愿单）均不进收益测算</text>
+        <text x="584" y="929" font-size="12" fill="var(--foreground)">• 严禁引用厂商 2.5 倍或不可归因收入增幅；试穿不承诺降退货、不承诺合身</text>
+        <text x="584" y="949" font-size="12" fill="var(--foreground)">• 一切收益以自有随机对照（分母含未使用者 + 完整退货窗口）为准</text>
       </svg>
     </div>
 
     <div class="pitch-box">
       <div class="pitch-head">
-        <h2>给领导汇报的四期演进 1 分钟话术（v3.0）</h2>
+        <h2>给领导汇报的 1 分钟定案话术（v4.0）</h2>
         <button id="btnCopyPitch" class="btn">复制汇报话术</button>
       </div>
       <ol id="pitchText" class="pitch-list">
-        <li><strong>一期做减法、极速上线（只做 AI 上身试穿 + 后台管控）</strong>：直接复用公司魔柚 AI 试穿能力与数字孪生模特，在同运营中心内跑通“逛商城一键看上身效果 + 双轨形象/性别默认女/品牌优选模特 + 储值直扣解锁/VIP 特权/下单返次”，最快用对照组数据验证真实转化。</li>
-        <li><strong>二期并行规划、分批上线「完整组套 + 每日天气穿搭」</strong>：一边补齐商品数据治理并上线多模态检索组套（服装+鞋+配饰完整套装 + 预算硬约束 + 售罄过滤），拉升连带件数；一边上线每日天气智能穿搭（定位→询问→归属店铺兜底），把小程序变成高频打开的穿搭助手。</li>
-        <li><strong>三期延伸「自有衣橱跨源混搭 + 真人造型师 O2O」</strong>：放开会员上传自有外部衣服打破运营中心限制；借鉴 Omoda 引入门店真人造型师品味档案（四问匹配、风格测验、我的造型师、预约到店同人接待，上线前先定好署名与提成归属），把线上流量导回门店成交。</li>
-        <li><strong>报数严谨可控</strong>：测算只取行业保守参照（如 Zalando A/B +13%、Omoda 自报 +25%+），剔除厂商夸大倍数；项目自身看板以「对照组净增量 + 使用率 + 退货率变化」作为硬验收标准。</li>
+        <li><strong>一期 1.0 极简聚焦、先证真价值</strong>：首发只做同运营中心「商详单品 AI 试穿」，直接复用魔柚底座与数字孪生模特；主推本人照试穿（补齐拍照指引与失败不扣次）并保留平台优选模特备选，配轻量尺码表与信任说明，先用免费额度跑员工 Beta 和同入口随机对照（分母含未使用者、覆盖完整退货窗口），不盲目画大饼。</li>
+        <li><strong>一期 1.1 独立做商业化实验</strong>：1.0 验证有效后再单独灰度收费与储值转化（彻底取消默认勾选储值直扣，改为用户主动选择储值或微信并二次确认），综合看商品购买率、净收入、使用率和成本。</li>
+        <li><strong>二期组套先行、三期按准备度解耦</strong>：二期先上「场合 + 预算 + 天气」多模态完整组套（严控预算与现货口径，造型师小样本评审），把每日主动推送助手单独立项防空烧算力；三期按准备度分别推进「自有衣橱跨源混搭（严守当前运营中心售卖权）」与「真人造型师品味档案及预约到店（先定署名归属与提成）」。</li>
       </ol>
     </div>
   </div>
 
   <script>
-    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      document.documentElement.classList.add('dark');
-    }
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      document.documentElement.classList.toggle('dark');
-    });
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) { document.documentElement.classList.add('dark'); }
+    document.getElementById('btnTheme').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); });
     document.getElementById('btnCopyPitch').addEventListener('click', async () => {
       const items = Array.from(document.querySelectorAll('#pitchText li')).map((li, i) => `${i + 1}. ${li.textContent.trim()}`);
-      try {
-        await navigator.clipboard.writeText(items.join('\n'));
-        document.getElementById('btnCopyPitch').textContent = '已复制 ✓';
-        setTimeout(() => { document.getElementById('btnCopyPitch').textContent = '复制汇报话术'; }, 1800);
-      } catch (e) { alert('复制失败，请手动选中复制'); }
+      try { await navigator.clipboard.writeText(items.join('\n')); document.getElementById('btnCopyPitch').textContent = '已复制 ✓'; setTimeout(() => { document.getElementById('btnCopyPitch').textContent = '复制汇报话术'; }, 1800); } catch (e) { alert('复制失败，请手动复制'); }
     });
     document.getElementById('btnExportSvg').addEventListener('click', () => {
-      const svg = document.getElementById('execSvg');
-      const clone = svg.cloneNode(true);
+      const svg = document.getElementById('execSvg'); const clone = svg.cloneNode(true);
       const rootStyle = getComputedStyle(document.documentElement);
-      const vars = ['--background','--content','--card','--border','--foreground','--muted-foreground','--primary','--phase1','--phase1-bg','--phase2','--phase2-bg','--phase3','--phase3-bg','--accent','--accent-bg','--warn','--warn-bg','--rose','--rose-bg'];
-      const varMap = {};
-      vars.forEach(v => { varMap[v] = rootStyle.getPropertyValue(v).trim() || '#888888'; });
+      const vars = ['--background','--content','--card','--border','--foreground','--muted-foreground','--primary','--phase1','--phase1-bg','--phase2','--phase2-bg','--phase3','--phase3-bg','--warn','--warn-bg','--rose','--rose-bg'];
+      const varMap = {}; vars.forEach(v => { varMap[v] = rootStyle.getPropertyValue(v).trim() || '#888888'; });
       const bgRect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-      bgRect.setAttribute('width', '1120');
-      bgRect.setAttribute('height', '1010');
-      bgRect.setAttribute('fill', varMap['--background']);
+      bgRect.setAttribute('width', '1120'); bgRect.setAttribute('height', '1020'); bgRect.setAttribute('fill', varMap['--background']);
       clone.insertBefore(bgRect, clone.firstChild);
       let xml = new XMLSerializer().serializeToString(clone);
       Object.entries(varMap).forEach(([k, val]) => { xml = xml.replaceAll(`var(${k})`, val); });
       const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'member-ai-styling-4phase-blueprint-v3.svg';
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob); const a = document.createElement('a');
+      a.href = url; a.download = 'member-ai-styling-blueprint-v4.svg'; a.click(); URL.revokeObjectURL(url);
     });
   </script>
 </body>

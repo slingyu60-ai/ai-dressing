@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>会员端 AI 穿搭 — 产品核心流程图</title>
+  <title>会员端 AI 穿搭 — 产品核心流程图 v4.0</title>
   <style>
     :root {
       --background: #f8fafc;
@@ -87,28 +87,28 @@
     <div class="header">
       <div>
         <div class="title-row">
-          <span class="badge">AI 穿衣 · 产品流程图</span>
+          <span class="badge">AI 穿衣 · 产品流程图 v4.0</span>
           <h1>会员端 AI 穿搭核心业务与用户流程图</h1>
         </div>
-        <p class="sub">【一期】商城 AI 上身试穿 + 后台优选模特/储值直扣 &nbsp;|&nbsp; 【二期】多模态完整组套 + 每日天气穿搭 &nbsp;|&nbsp; 【三期】自有衣橱跨源混搭 + 真人造型师 O2O</p>
+        <p class="sub">【1.0 首发】商详单品 AI 试穿 + 拍照/信任/随机对照（免费试点） &nbsp;|&nbsp; 【1.1】商业化独立实验 &nbsp;|&nbsp; 【二期 2A】场合/预算/天气整套组套 &nbsp;|&nbsp; 【三期 3A/3B】自有衣橱 &amp; 真人造型师 O2O</p>
       </div>
       <div class="actions">
         <a class="btn" href="./index.html">← 返回首页</a>
-        <a class="btn" href="./architecture-exec.html">← 四期汇报全景图</a>
+        <a class="btn" href="./architecture-exec.html">← 领导汇报全景图</a>
         <button id="btnTheme" class="btn">切换明/暗主题</button>
         <button id="btnExportFlow" class="btn">导出当前视图 SVG</button>
       </div>
     </div>
 
     <div class="tabs">
-      <button class="flow-tab active" data-target="overview">1. 产品全景闭环（一期 + 后期演进）</button>
-      <button class="flow-tab" data-target="mall">2. 一期：浏览商城 AI 上身试穿与储值直扣流程</button>
-      <button class="flow-tab" data-target="daily">3. 二/三期：每日天气穿搭 &amp; 后台模特配置流程</button>
+      <button class="flow-tab active" data-target="overview">1. 产品全景闭环（1.0 聚焦验证 → 1.1/二三期演进）</button>
+      <button class="flow-tab" data-target="mall">2. 一期 1.0：商详单品 AI 试穿、拍照恢复与随机对照流程</button>
+      <button class="flow-tab" data-target="daily">3. 后台配置（1.0/1.1）与二/三期组套及 O2O 演进流程</button>
     </div>
 
     <!-- Panel 1 -->
     <div id="panel-overview" class="flow-panel active card">
-      <svg id="svg-overview" viewBox="0 0 1160 640" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <svg id="svg-overview" viewBox="0 0 1160 660" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" /></marker>
           <marker id="arrPrimary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-1)" /></marker>
@@ -116,312 +116,349 @@
         </defs>
 
         <rect x="14" y="14" width="1132" height="106" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="28" y="38" font-size="12" font-weight="600" fill="var(--chart-4)">运营后台配置</text>
+        <text x="28" y="38" font-size="12" font-weight="600" fill="var(--chart-4)">运营后台配置（晓柚 CRM 规范）</text>
 
-        <rect x="14" y="134" width="1132" height="132" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="28" y="158" font-size="12" font-weight="600" fill="var(--chart-1)">人物形象建档（双轨机制）</text>
+        <rect x="14" y="134" width="1132" height="136" rx="10" fill="var(--content)" stroke="var(--border)" />
+        <text x="28" y="158" font-size="12" font-weight="600" fill="var(--chart-1)">人物形象建档（本人照为主 · 平台模特备选）</text>
 
-        <rect x="14" y="280" width="1132" height="218" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="28" y="304" font-size="12" font-weight="600" fill="var(--chart-2)">会员端两大核心 AI 穿衣场景</text>
+        <rect x="14" y="284" width="1132" height="226" rx="10" fill="var(--content)" stroke="var(--border)" />
+        <text x="28" y="308" font-size="12" font-weight="600" fill="var(--chart-2)">会员端分阶段核心场景（先验证单品，再扩展整套与 O2O）</text>
 
-        <rect x="14" y="512" width="1132" height="114" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="28" y="536" font-size="12" font-weight="600" fill="var(--chart-5)">商业转化与数据反哺（联动晓柚 ROS 2.0）</text>
+        <rect x="14" y="524" width="1132" height="120" rx="10" fill="var(--content)" stroke="var(--border)" />
+        <text x="28" y="548" font-size="12" font-weight="600" fill="var(--chart-5)">严谨效果验证与导购协同闭环（ITT 随机对照 + 人工确认触达）</text>
 
-        <rect x="30" y="50" width="240" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="150" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">同步魔柚 / 上传平台模特</text>
-        <text x="150" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">一键同步魔柚分身 · 按男女分库</text>
+        <!-- Row 1: Admin -->
+        <rect x="30" y="50" width="248" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="154" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">同步魔柚 / 管理平台模特</text>
+        <text x="154" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按男女设品牌优选模特 · 上下架排序</text>
 
-        <rect x="316" y="50" width="264" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="448" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">设置优选推荐模特与可选范围</text>
-        <text x="448" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按男女指定优选推荐 · 上下架排序</text>
+        <rect x="316" y="50" width="260" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="446" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1.0 免费额度与灰度阶段</text>
+        <text x="446" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">员工Beta→随机对照 · 失败/缓存不扣次</text>
 
-        <rect x="626" y="50" width="240" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="746" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">配置次数限制与储值/VIP引导</text>
-        <text x="746" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">等级免费额度 · 储值直扣/充储/下单赠次</text>
+        <rect x="614" y="50" width="256" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="742" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1.1 商业化实验开关（默认关）</text>
+        <text x="742" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">严禁默认扣储值 · 用户主动选微信/储值</text>
 
-        <rect x="912" y="50" width="218" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="1021" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">试穿效果与转化看板</text>
-        <text x="1021" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">试穿加购转化 · 储值/VIP拉动</text>
+        <rect x="908" y="50" width="222" height="54" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="1019" y="73" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">隐私清理 &amp; 漏斗看板</text>
+        <text x="1019" y="92" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">90天自动删 · 拍照失败漏斗 · ITT对照</text>
 
-        <line x1="270" y1="77" x2="314" y2="77" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="580" y1="77" x2="624" y2="77" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="278" y1="77" x2="314" y2="77" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="576" y1="77" x2="612" y2="77" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
 
-        <rect x="30" y="182" width="168" height="58" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="114" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">会员首次进入</text>
-        <text x="114" y="225" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">支持选性别(未填默认女)</text>
+        <!-- Row 2: Avatar -->
+        <rect x="30" y="182" width="174" height="62" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="117" y="206" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">会员点击「AI 试穿」</text>
+        <text x="117" y="225" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">商品→会员→默认女</text>
 
-        <polygon points="296,174 374,211 296,248 218,211" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="296" y="208" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">是否愿意</text>
-        <text x="296" y="224" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">上传本人照？</text>
+        <polygon points="300,174 378,213 300,252 222,213" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="300" y="210" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">是否上传</text>
+        <text x="300" y="226" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">本人全身照？</text>
 
-        <rect x="424" y="150" width="268" height="50" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="558" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">轨道 A：上传本人正面照</text>
-        <text x="558" y="190" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">勾选隐私授权 → 人像质检 → 加密私有存储</text>
+        <rect x="424" y="150" width="292" height="52" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
+        <text x="570" y="172" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">主路径：上传本人全身照（强引导）</text>
+        <text x="570" y="190" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">光线/全身/无遮挡指引 · 失败可重拍不扣次</text>
 
-        <rect x="424" y="208" width="268" height="50" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="558" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">轨道 B：选用平台 AI 模特</text>
-        <text x="558" y="248" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">默认带入品牌优选推荐模特 · 可随时切换</text>
+        <rect x="424" y="210" width="292" height="52" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="570" y="232" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">备选路径：暂用平台优选 AI 模特</text>
+        <text x="570" y="250" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">不愿传照时 0 门槛兜底 · 随时可换回本人照</text>
 
-        <rect x="742" y="180" width="206" height="60" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="2" />
-        <text x="845" y="205" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">生成当前生效形象底模</text>
-        <text x="845" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">全场景通用 · 支持随时切换/删除</text>
+        <rect x="760" y="180" width="194" height="64" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="857" y="205" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">生效试穿形象底模</text>
+        <text x="857" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">90天自动清 · 一键彻底删</text>
 
-        <rect x="972" y="180" width="158" height="60" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-        <text x="1051" y="205" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">同步电子衣橱</text>
-        <text x="1051" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">三渠道已购+拍图补录</text>
+        <rect x="974" y="180" width="156" height="64" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="1052" y="205" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">隐私与合规证明</text>
+        <text x="1052" y="224" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">私有加密+供应商删除</text>
 
-        <line x1="198" y1="211" x2="216" y2="211" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <path d="M 350 198 L 422 175" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#arrPrimary)" />
-        <text x="382" y="178" font-size="12" fill="var(--chart-1)">愿意</text>
-        <path d="M 350 224 L 422 233" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <text x="378" y="246" font-size="12" fill="var(--muted-foreground)">不愿/先逛</text>
-        <line x1="448" y1="104" x2="448" y2="140" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="4 3" />
-        <path d="M 448 140 L 558 140 L 558 206" fill="none" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr1)" />
-        <path d="M 692 175 L 740 202" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <path d="M 692 233 L 740 218" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="204" y1="213" x2="220" y2="213" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <path d="M 354 200 L 422 176" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#arrPrimary)" />
+        <text x="382" y="180" font-size="12" fill="var(--chart-1)">主路径</text>
+        <path d="M 354 226 L 422 236" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <text x="378" y="248" font-size="12" fill="var(--muted-foreground)">暂不传</text>
+        <path d="M 716 176 L 758 204" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <path d="M 716 236 L 758 220" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
 
-        <!-- Scenario A -->
-        <rect x="30" y="318" width="538" height="164" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
-        <text x="48" y="342" font-size="13" font-weight="600" fill="var(--chart-2)">【一期】场景 A：浏览商城 AI 穿衣（即时决策与转化）</text>
+        <!-- Row 3: Phase 1.0 vs Phase 2A/3A/3B -->
+        <rect x="30" y="322" width="540" height="172" rx="10" fill="var(--card)" stroke="var(--chart-2)" stroke-width="2" />
+        <text x="48" y="346" font-size="13" font-weight="600" fill="var(--chart-2)">【一期 1.0 首发】商详单品 AI 试穿（只验证单品试穿是否促购买）</text>
 
-        <rect x="48" y="356" width="152" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="124" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. 多入口触发</text>
-        <text x="124" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 商详页「AI试穿」</text>
-        <text x="124" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 列表/活动快捷试</text>
-        <text x="124" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 悬浮AI试衣篮</text>
+        <rect x="46" y="360" width="154" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="123" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. 单一高意图入口</text>
+        <text x="123" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 商详页「AI 试穿」</text>
+        <text x="123" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 同运营中心在架可购</text>
+        <text x="123" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 不做试衣篮/多件叠</text>
+        <text x="123" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 不做三级混搭召回</text>
 
-        <rect x="220" y="356" width="166" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="303" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. 三种试穿模式</text>
-        <text x="303" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 单品即刻试穿</text>
-        <text x="303" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 新品×已购旧衣混搭</text>
-        <text x="303" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 试衣篮多品叠穿</text>
+        <rect x="218" y="360" width="166" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="301" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. 试穿与信任边界</text>
+        <text x="301" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 复⽤魔柚引擎出图</text>
+        <text x="301" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 公共/个人缓存秒出</text>
+        <text x="301" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 明示外观模拟非合身</text>
+        <text x="301" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 换色/切换本人与模特</text>
 
-        <rect x="406" y="356" width="146" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="479" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3. 极速出图</text>
-        <text x="479" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 公共缓存 &lt;300ms</text>
-        <text x="479" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 未命中走高优队列</text>
-        <text x="479" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 同页换色/换款</text>
+        <rect x="402" y="360" width="152" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="478" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3. 轻量尺码与加购</text>
+        <text x="478" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 必调标准选码弹窗</text>
+        <text x="478" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 尺码表+版型提示</text>
+        <text x="478" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 常穿码无数据不硬猜</text>
+        <text x="478" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 免费试点无付费墙</text>
 
-        <line x1="200" y1="411" x2="218" y2="411" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="386" y1="411" x2="404" y2="411" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="200" y1="419" x2="216" y2="419" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="384" y1="419" x2="400" y2="419" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
 
-        <!-- Scenario B -->
-        <rect x="592" y="318" width="538" height="164" rx="10" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="6 3" />
-        <text x="610" y="342" font-size="13" font-weight="600" fill="var(--chart-3)">【二期】场景 B：每日智能穿搭（高频留存与复访）</text>
+        <!-- Phase 2A / 3A / 3B -->
+        <rect x="590" y="322" width="540" height="172" rx="10" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" stroke-dasharray="6 3" />
+        <text x="608" y="346" font-size="13" font-weight="600" fill="var(--chart-3)">【二期/三期演进】验证通过后分批放量（严控边界与可购买性）</text>
 
-        <rect x="610" y="356" width="152" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="686" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">1. 天气与场合</text>
-        <text x="686" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 每日自动查天气</text>
-        <text x="686" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 昼夜温差/降水</text>
-        <text x="686" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 通勤/约会/休闲</text>
+        <rect x="606" y="360" width="166" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="689" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">二期 2A：整套组套</text>
+        <text x="689" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 数据治理补齐材质尺码</text>
+        <text x="689" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 场合+预算+天气条件</text>
+        <text x="689" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 多模态向量找衣+鞋+配</text>
+        <text x="689" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 试衣篮叠穿 + 现货门禁</text>
 
-        <rect x="782" y="356" width="166" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="865" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">2. 智能成套搭配</text>
-        <text x="865" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 纯已购旧衣日常搭</text>
-        <text x="865" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 旧衣+1件刚需新品</text>
-        <text x="865" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 避开近期已穿重复</text>
+        <rect x="786" y="360" width="162" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="867" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">三期 3A：自有衣橱</text>
+        <text x="867" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 拍图抠图传自有衣物</text>
+        <text x="867" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 自有衣 × 商城混搭</text>
+        <text x="867" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 不放开跨运营中心售卖</text>
+        <text x="867" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 每日早间推单独立项</text>
 
-        <rect x="968" y="356" width="146" height="110" rx="8" fill="var(--content)" stroke="var(--border)" />
-        <text x="1041" y="379" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">3. 定时生图推送</text>
-        <text x="1041" y="400" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 06:00 错峰预生成</text>
-        <text x="1041" y="420" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 08:00 订阅消息推</text>
-        <text x="1041" y="440" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 降温触发企微推</text>
+        <rect x="962" y="360" width="152" height="118" rx="8" fill="var(--content)" stroke="var(--border)" />
+        <text x="1038" y="383" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">三期 3B：真人造型师</text>
+        <text x="1038" y="404" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 借鉴 Omoda 品味档案</text>
+        <text x="1038" y="424" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 四问匹配 / 风格测验</text>
+        <text x="1038" y="444" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 预约到店同一人接待</text>
+        <text x="1038" y="464" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">• 前置定署名归属与提成</text>
 
-        <line x1="762" y1="411" x2="780" y2="411" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="948" y1="411" x2="966" y2="411" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <path d="M 857 244 L 857 272 L 300 272 L 300 320" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#arrPrimary)" />
+        <path d="M 857 244 L 857 320" fill="none" stroke="var(--chart-1)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrPrimary)" />
 
-        <path d="M 845 240 L 845 268 L 300 268 L 300 316" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#arrPrimary)" />
-        <path d="M 845 240 L 845 316" fill="none" stroke="var(--chart-1)" stroke-width="1.5" marker-end="url(#arrPrimary)" />
-        <path d="M 1051 240 L 1051 316" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrGreen)" />
+        <!-- Row 4: RCT & Follow-up -->
+        <rect x="30" y="562" width="256" height="66" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="158" y="588" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">同入口随机对照（ITT）</text>
+        <text x="158" y="608" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">分母含未使用者 · 覆盖完整退货窗口</text>
 
-        <rect x="30" y="550" width="256" height="60" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="158" y="575" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">一键加购 / 领券下单</text>
-        <text x="158" y="594" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">整套未购新品直接入购物车结算</text>
+        <rect x="316" y="562" width="256" height="66" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="444" y="588" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">导购确认后人工触达</text>
+        <text x="444" y="608" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">高频试穿线索入企微 · 严禁自动惊悚推</text>
 
-        <rect x="316" y="550" width="256" height="60" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="444" y="575" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">生成高意向销售线索</text>
-        <text x="444" y="594" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">高频试穿24h未购 → 推企微导购跟进</text>
+        <rect x="602" y="562" width="256" height="66" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="730" y="588" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1.1 商业化综合评测</text>
+        <text x="730" y="608" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">统筹购买率/净收入/使用率/AI 成本</text>
 
-        <rect x="602" y="550" width="256" height="60" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="730" y="575" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">沉淀会员穿搭标签</text>
-        <text x="730" y="594" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">风格/色系/品类偏好 → 会员旅程 2.0</text>
+        <rect x="888" y="562" width="242" height="66" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="1009" y="588" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">证据纪律与门禁决策</text>
+        <text x="1009" y="608" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">不抄外部倍数测算 · 自有对照达标再扩期</text>
 
-        <rect x="888" y="550" width="242" height="60" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="1009" y="575" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">触发自动化营销画布</text>
-        <text x="1009" y="594" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">降温/换季/沉睡召回 → 营销画布 2.0</text>
-
-        <line x1="220" y1="482" x2="158" y2="548" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="444" y1="482" x2="444" y2="548" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="730" y1="482" x2="730" y2="548" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
-        <line x1="1009" y1="482" x2="1009" y2="548" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="220" y1="494" x2="158" y2="560" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="444" y1="494" x2="444" y2="560" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="730" y1="494" x2="730" y2="560" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
+        <line x1="1009" y1="494" x2="1009" y2="560" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr1)" />
       </svg>
     </div>
 
     <!-- Panel 2 -->
     <div id="panel-mall" class="flow-panel card">
-      <svg id="svg-mall" viewBox="0 0 1160 540" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <svg id="svg-mall" viewBox="0 0 1160 560" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" /></marker>
           <marker id="arrFast" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" /></marker>
+          <marker id="arrWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-5)" /></marker>
         </defs>
 
-        <text x="20" y="30" font-size="14" font-weight="600" fill="var(--foreground)">【一期 · 场景 A】浏览商城时的 AI 穿衣详细交互与系统流转（重点：公共缓存秒出 + 新品×已购混搭）</text>
+        <text x="20" y="30" font-size="14" font-weight="600" fill="var(--foreground)">【一期 1.0 首发】商详单品 AI 试穿详细流转（重点：拍照质检与失败恢复 + 免费试点 + 轻量尺码不硬猜）</text>
 
-        <rect x="20" y="54" width="180" height="86" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="110" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 商城浏览触发</text>
-        <text x="110" y="100" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">商详页「AI 试穿」</text>
-        <text x="110" y="118" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">列表页 / 悬浮试衣篮</text>
+        <rect x="20" y="54" width="186" height="88" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="113" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 商详单品入口</text>
+        <text x="113" y="99" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">仅同运营中心在架商品</text>
+        <text x="113" y="117" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按实验组/对照组分流</text>
+        <text x="113" y="133" text-anchor="middle" font-size="11" fill="var(--chart-1)">（分母记全量曝光人群）</text>
 
-        <rect x="234" y="54" width="210" height="86" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="339" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 确认形象与性别</text>
-        <text x="339" y="97" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">可自选性别(未填默认女)</text>
-        <text x="339" y="115" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">无自传照→品牌优选推荐模特</text>
+        <rect x="236" y="54" width="218" height="88" rx="8" fill="var(--content)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="345" y="77" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 形象选择与拍照质检</text>
+        <text x="345" y="97" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">主路径：本人正面全身照引导</text>
+        <text x="345" y="115" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">备选：品牌男女优选平台模特</text>
+        <text x="345" y="132" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">性别：商品→会员→默认女</text>
 
-        <rect x="478" y="54" width="240" height="86" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5" />
-        <text x="598" y="76" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3. 试穿与三级混搭推荐</text>
-        <text x="598" y="96" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">① 单品试穿 / ③ 试衣篮叠穿</text>
-        <text x="598" y="113" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">② 混搭：搭配宝→真实联单→AI</text>
-        <text x="598" y="130" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">（过滤无权限/不可购商品）</text>
+        <polygon points="560,50 648,98 560,146 472,98" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="560" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">质检通过？</text>
+        <text x="560" y="112" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">光线/全身/无遮挡</text>
 
-        <polygon points="850,50 950,97 850,144 750,97" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="850" y="93" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">命中三级缓存？</text>
-        <text x="850" y="110" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">(平台公共/个人)</text>
+        <polygon points="810,50 906,98 810,146 714,98" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.5" />
+        <text x="810" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">命中试穿缓存？</text>
+        <text x="810" y="112" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">平台公共 / 个人缓存</text>
 
-        <rect x="984" y="54" width="156" height="86" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="2" />
-        <text x="1062" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="var(--chart-2)">秒级出图！</text>
-        <text x="1062" y="100" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">&lt; 1 秒直接展示</text>
-        <text x="1062" y="118" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">0成本 · 不扣次数</text>
+        <rect x="946" y="54" width="194" height="88" rx="8" fill="var(--content)" stroke="var(--chart-2)" stroke-width="2" />
+        <text x="1043" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="var(--chart-2)">缓存秒级出图！</text>
+        <text x="1043" y="101" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">&lt; 1 秒直接展示</text>
+        <text x="1043" y="121" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">0 新增算力 · 不扣免费次</text>
 
-        <line x1="200" y1="97" x2="232" y2="97" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <line x1="444" y1="97" x2="476" y2="97" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <line x1="718" y1="97" x2="748" y2="97" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <line x1="950" y1="97" x2="982" y2="97" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arrFast)" />
-        <text x="954" y="88" font-size="12" font-weight="600" fill="var(--chart-2)">命中</text>
+        <line x1="206" y1="98" x2="234" y2="98" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <line x1="454" y1="98" x2="470" y2="98" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <line x1="648" y1="98" x2="712" y2="98" stroke="var(--chart-2)" stroke-width="1.5" marker-end="url(#arrFast)" />
+        <text x="664" y="90" font-size="12" fill="var(--chart-2)">通过</text>
+        <line x1="906" y1="98" x2="944" y2="98" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arrFast)" />
+        <text x="912" y="90" font-size="12" font-weight="600" fill="var(--chart-2)">命中</text>
 
-        <rect x="742" y="184" width="218" height="84" rx="8" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="851" y="207" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">免费次数校验 &amp; 极简引导</text>
-        <text x="851" y="226" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">有余次→直接生图；用完→弹引导：</text>
-        <text x="851" y="244" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">¥1体验包(优先储值直扣)/充储/VIP</text>
-        <text x="851" y="260" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">（商城下单自动返赠试穿次数）</text>
+        <!-- Fail Recovery branch -->
+        <rect x="444" y="192" width="232" height="84" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="560" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="var(--chart-5)">失败明确提示与恢复</text>
+        <text x="560" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">告知具体原因（如光线暗/半身）</text>
+        <text x="560" y="254" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">不扣次数 · 一键重拍或暂用模特</text>
+        <text x="560" y="270" text-anchor="middle" font-size="11" fill="var(--chart-5)">（写失败漏斗统计，供产品优化）</text>
 
-        <rect x="478" y="184" width="240" height="84" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="598" y="210" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">复用魔柚 AI 试穿引擎</text>
-        <text x="598" y="230" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">单品/多品上身合成 + 安全审核</text>
-        <text x="598" y="249" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">结果回写公共/私有缓存池</text>
+        <line x1="560" y1="146" x2="560" y2="190" stroke="var(--chart-5)" stroke-width="1.5" marker-end="url(#arrWarn)" />
+        <text x="568" y="174" font-size="12" fill="var(--chart-5)">未通过</text>
 
-        <line x1="850" y1="144" x2="850" y2="186" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <text x="860" y="170" font-size="12" fill="var(--muted-foreground)">未命中</text>
-        <line x1="750" y1="226" x2="720" y2="226" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <!-- Quota & Engine branch -->
+        <rect x="704" y="192" width="212" height="84" rx="8" fill="var(--content)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="810" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1.0 免费额度校验</text>
+        <text x="810" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">普通/VIP 每日免费额度试点</text>
+        <text x="810" y="254" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1.0 不弹付费墙 · 不自动扣储值</text>
+        <text x="810" y="270" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">（1.1 实验开关开启后才测次卡）</text>
 
-        <rect x="20" y="314" width="1120" height="100" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5" />
-        <text x="38" y="340" font-size="13" font-weight="600" fill="var(--chart-2)">4. 会员端 AI 试衣间交互页（展示上身效果图）</text>
+        <rect x="946" y="192" width="194" height="84" rx="8" fill="var(--content)" stroke="var(--chart-3)" stroke-width="1.5" />
+        <text x="1043" y="216" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">复用魔柚 VTON 生图</text>
+        <text x="1043" y="236" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">单品上身合成 + 安全审核</text>
+        <text x="1043" y="254" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">生图失败自动回退不扣次</text>
+        <text x="1043" y="270" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">记录单次算力成本</text>
 
-        <rect x="38" y="354" width="246" height="46" rx="6" fill="var(--card)" stroke="var(--border)" />
-        <text x="161" y="382" text-anchor="middle" font-size="12" fill="var(--foreground)">同款切换颜色 / 替换同品类单品</text>
+        <line x1="810" y1="146" x2="810" y2="190" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <text x="818" y="174" font-size="12" fill="var(--muted-foreground)">未命中</text>
+        <line x1="916" y1="234" x2="944" y2="234" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
 
-        <rect x="304" y="354" width="256" height="46" rx="6" fill="var(--card)" stroke="var(--border)" />
-        <text x="432" y="382" text-anchor="middle" font-size="12" fill="var(--foreground)">切换形象（本人照 ↔ 平台AI形象）</text>
+        <!-- Try-on Result View -->
+        <rect x="20" y="318" width="1120" height="106" rx="10" fill="var(--content)" stroke="var(--chart-2)" stroke-width="1.5" />
+        <text x="38" y="344" font-size="13" font-weight="600" fill="var(--chart-2)">3. 会员端单品 AI 试穿结果页（信任边界清晰 · 尺码必选不硬猜）</text>
 
-        <rect x="580" y="354" width="256" height="46" rx="6" fill="var(--card)" stroke="var(--border)" />
-        <text x="708" y="382" text-anchor="middle" font-size="12" fill="var(--foreground)">前后两套效果对比 / 收藏分享</text>
+        <rect x="38" y="360" width="252" height="48" rx="6" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="164" y="381" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">信任横幅与隐私入口</text>
+        <text x="164" y="399" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">明示 AI 外观模拟非合身 · 一键删照</text>
 
-        <rect x="856" y="354" width="266" height="46" rx="6" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="989" y="382" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">底部聚合未购新品清单（一键加购）</text>
+        <rect x="310" y="360" width="252" height="48" rx="6" fill="var(--card)" stroke="var(--border)" />
+        <text x="436" y="381" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">同款换色 &amp; 形象切换</text>
+        <text x="436" y="399" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">本人照 ↔ 平台优选模特 · 对比原图</text>
 
-        <path d="M 1062 140 L 1062 312" fill="none" stroke="var(--chart-2)" stroke-width="2" marker-end="url(#arrFast)" />
-        <path d="M 598 264 L 598 312" fill="none" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <rect x="582" y="360" width="260" height="48" rx="6" fill="var(--card)" stroke="var(--border)" />
+        <text x="712" y="381" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">轻量尺码辅助（不硬猜）</text>
+        <text x="712" y="399" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">尺码表 + 版型提示 + 有记录才示常穿码</text>
 
-        <rect x="20" y="446" width="350" height="72" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="195" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">直接转化：加购 / 领券 / 下单</text>
-        <text x="195" y="494" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">订单完结后新衣自动进入电子衣橱，形成正循环</text>
+        <rect x="862" y="360" width="260" height="48" rx="6" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="992" y="381" text-anchor="middle" font-size="12" font-weight="600" fill="var(--foreground)">拉起标准 SkuPopup 选码加购</text>
+        <text x="992" y="399" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">严禁跳过选码直接加购</text>
 
-        <rect x="405" y="446" width="350" height="72" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="580" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">未购跟进：高意向线索推送导购</text>
-        <text x="580" y="494" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">高频试穿高客单新品24h未下单 → 写 sales-lead</text>
+        <path d="M 1043 142 L 1043 176 L 1148 176 L 1148 316 L 1060 316" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <line x1="1043" y1="276" x2="1043" y2="316" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
 
-        <rect x="790" y="446" width="350" height="72" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="965" y="472" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">资产沉淀：回写会员风格偏好标签</text>
-        <text x="965" y="494" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">反哺会员旅程 2.0 与次日每日穿搭推荐精度</text>
+        <!-- Bottom Outcomes -->
+        <rect x="20" y="456" width="350" height="78" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="195" y="482" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">结果 1：选码加购与真实成交</text>
+        <text x="195" y="502" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">追踪完整退货窗口后的净成交与净收入</text>
+        <text x="195" y="520" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">（加购仅作先行指标，不承诺降退货）</text>
 
-        <line x1="195" y1="414" x2="195" y2="444" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <line x1="580" y1="414" x2="580" y2="444" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
-        <line x1="965" y1="414" x2="965" y2="444" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <rect x="405" y="456" width="350" height="78" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="580" y="482" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">结果 2：高意向试穿线索入企微</text>
+        <text x="580" y="502" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">仅推送给归属导购，须导购人工确认后触达</text>
+        <text x="580" y="520" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">（避免未购即自动推送造成用户反感）</text>
+
+        <rect x="790" y="456" width="350" height="78" rx="8" fill="var(--content)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="965" y="482" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">结果 3：数据沉淀与决策门禁</text>
+        <text x="965" y="502" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">沉淀拍照成功率、性别误选率、ITT 对照增量</text>
+        <text x="965" y="520" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">（达标后再启动 1.1 商业化与二期 2A）</text>
+
+        <line x1="195" y1="424" x2="195" y2="454" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <line x1="580" y1="424" x2="580" y2="454" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
+        <line x1="965" y1="424" x2="965" y2="454" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr2)" />
       </svg>
     </div>
 
     <!-- Panel 3 -->
     <div id="panel-daily" class="flow-panel card">
-      <svg id="svg-daily" viewBox="0 0 1160 520" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
+      <svg id="svg-daily" viewBox="0 0 1160 540" width="100%" style="min-width:920px;display:block" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" /></marker>
         </defs>
 
-        <rect x="16" y="16" width="1128" height="246" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="32" y="42" font-size="13" font-weight="600" fill="var(--chart-3)">【二期 · 场景 B】A. 每日智能穿搭与定时触达流程</text>
+        <!-- Part A: Phase 2A & 3A/3B -->
+        <rect x="16" y="16" width="1128" height="256" rx="10" fill="var(--content)" stroke="var(--border)" />
+        <text x="32" y="42" font-size="13" font-weight="600" fill="var(--chart-3)">【二期 2A &amp; 三期 3A/3B】场合/预算/天气整套组套 → 自有衣橱与真人造型师 O2O</text>
 
-        <rect x="32" y="64" width="194" height="86" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="129" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 电子衣橱建档</text>
-        <text x="129" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">自动同步三渠道已购</text>
-        <text x="129" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">+ 拍图抠图补充外部衣</text>
+        <rect x="32" y="64" width="194" height="92" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
+        <text x="129" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 数据治理先行（2A）</text>
+        <text x="129" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">补齐材质/尺码/现货</text>
+        <text x="129" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">同运营中心多模态入库</text>
+        <text x="129" y="146" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">（借鉴 Zalando 治理）</text>
 
-        <rect x="258" y="64" width="194" height="86" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="355" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 天气定位三级降级</text>
-        <text x="355" y="106" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">先查定位→未开弹窗询问</text>
-        <text x="355" y="125" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">拒绝→用归属店铺所在城市</text>
+        <rect x="258" y="64" width="204" height="92" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
+        <text x="360" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 多模态检索整套（2A）</text>
+        <text x="360" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">输入：场合+预算+天气+趋势</text>
+        <text x="360" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">天气三级降级至归属店铺</text>
+        <text x="360" y="146" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">输出：衣+鞋+配饰完整套装</text>
 
-        <rect x="484" y="64" width="206" height="86" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="587" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3. 智能成套搭配推荐</text>
-        <text x="587" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">纯旧衣 or 旧衣+应季新品</text>
-        <text x="587" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">输出1–3套方案+理由</text>
+        <rect x="494" y="64" width="204" height="92" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
+        <text x="596" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3. 可购买性验收门禁</text>
+        <text x="596" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">预算明确原价/券后/运费</text>
+        <text x="596" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">有码验现货 · 无码标待确认</text>
+        <text x="596" y="146" text-anchor="middle" font-size="11" fill="var(--chart-5)">严禁默默超预算/推售罄款</text>
 
-        <rect x="722" y="64" width="194" height="86" rx="8" fill="var(--card)" stroke="var(--chart-3)" stroke-width="1.5" />
-        <text x="819" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">4. 错峰预生成上身图</text>
-        <text x="819" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">复用魔柚引擎 06:00–07:30</text>
-        <text x="819" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">穿在自传/平台形象上</text>
+        <rect x="730" y="64" width="188" height="92" rx="8" fill="var(--card)" stroke="var(--chart-2)" stroke-width="1.5" />
+        <text x="824" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">4. 3A 自有衣橱混搭</text>
+        <text x="824" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">拍图抠图传外部衣物</text>
+        <text x="824" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">自有衣 × 商城单品混搭</text>
+        <text x="824" y="146" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">不跨运营中心售卖权益</text>
 
-        <rect x="948" y="64" width="180" height="86" rx="8" fill="var(--card)" stroke="var(--chart-5)" stroke-width="1.5" />
-        <text x="1038" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">5. 08:00 主动触达</text>
-        <text x="1038" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">微信订阅消息 / 归属导购</text>
-        <text x="1038" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">降温触发营销画布2.0</text>
+        <rect x="948" y="64" width="180" height="92" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="1038" y="88" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">5. 3B 真人造型师 O2O</text>
+        <text x="1038" y="109" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">四问匹配 / 风格测验</text>
+        <text x="1038" y="128" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">预约到店同一人接待</text>
+        <text x="1038" y="146" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">先定署名归属与提成</text>
 
-        <line x1="226" y1="107" x2="256" y2="107" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
-        <line x1="452" y1="107" x2="482" y2="107" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
-        <line x1="690" y1="107" x2="720" y2="107" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
-        <line x1="916" y1="107" x2="946" y2="107" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="226" y1="110" x2="256" y2="110" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="462" y1="110" x2="492" y2="110" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="698" y1="110" x2="728" y2="110" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="918" y1="110" x2="946" y2="110" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
 
-        <rect x="32" y="176" width="1096" height="68" rx="8" fill="var(--card)" stroke="var(--border)" />
-        <text x="50" y="202" font-size="12" font-weight="600" fill="var(--foreground)">会员收到今日穿搭卡后的交互闭环：</text>
-        <text x="50" y="226" font-size="12" fill="var(--muted-foreground)">① 查看上身效果图与搭配理由  →  ② 可一键换单品/切换场合或城市重搭  →  ③ 点击「今日就穿这套」记录穿着（防重复）  →  ④ 混搭新品一键加购（下单赠试穿次数）</text>
+        <rect x="32" y="182" width="1096" height="72" rx="8" fill="var(--card)" stroke="var(--border)" />
+        <text x="50" y="208" font-size="12" font-weight="600" fill="var(--foreground)">分期解耦与成本约束说明：</text>
+        <text x="50" y="230" font-size="12" fill="var(--muted-foreground)">① 天气优先作为二期 2A 的组套筛选条件；「每日早间自动生图推送助手」因全员批量算力消耗高，单独评估立项  ② 三期 3A（自有衣橱）与 3B（真人造型师）互不捆绑，按业务与门店准备度独立推进。</text>
 
-        <rect x="16" y="282" width="1128" height="220" rx="10" fill="var(--content)" stroke="var(--border)" />
-        <text x="32" y="308" font-size="13" font-weight="600" fill="var(--chart-4)">【一期底座】B. 平台后台 AI 模特管理（含魔柚同步 &amp; 品牌优选推荐）与生效流程</text>
+        <!-- Part B: Admin 1.0 / 1.1 -->
+        <rect x="16" y="292" width="1128" height="232" rx="10" fill="var(--content)" stroke="var(--border)" />
+        <text x="32" y="318" font-size="13" font-weight="600" fill="var(--chart-4)">【一期底座 1.0 / 1.1】运营后台配置与实验管控流程</text>
 
-        <rect x="32" y="332" width="246" height="92" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="155" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 一键同步魔柚 / 上传模特</text>
-        <text x="155" y="378" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">同步魔柚数字孪生模特或新传</text>
-        <text x="155" y="397" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">标注：性别/身高/体型/肤色/风格</text>
+        <rect x="32" y="342" width="246" height="96" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="155" y="367" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">1. 同步魔柚 / 设优选模特</text>
+        <text x="155" y="388" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">一键同步魔柚数字分身或新传</text>
+        <text x="155" y="407" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按男/女分别指定品牌优选推荐</text>
+        <text x="155" y="425" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">作为不愿传照时的备选兜底</text>
 
-        <rect x="314" y="332" width="254" height="92" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="441" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 设优选推荐模特与可选范围</text>
-        <text x="441" y="378" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按男/女分别指定品牌优选推荐</text>
-        <text x="441" y="397" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">配置上架清单、排序与适用场景</text>
+        <rect x="314" y="342" width="254" height="96" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
+        <text x="441" y="367" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">2. 1.0 免费额度与灰度配置</text>
+        <text x="441" y="388" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">按会员等级配置每日免费次数</text>
+        <text x="441" y="407" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">切换员工 Beta / 会员随机对照</text>
+        <text x="441" y="425" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">设置 90 天照片自动清理周期</text>
 
-        <rect x="604" y="332" width="246" height="92" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" />
-        <text x="727" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3. 配置会员次数与购买引导</text>
-        <text x="727" y="378" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">普通/付费卡免费次数 + 1元体验包</text>
-        <text x="727" y="397" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">开启储值直扣 / 充储送次 / 下单赠次</text>
+        <rect x="604" y="342" width="246" height="96" rx="8" fill="var(--card)" stroke="var(--chart-4)" stroke-width="1.5" stroke-dasharray="5 3" />
+        <text x="727" y="367" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">3. 1.1 商业化开关（默认关）</text>
+        <text x="727" y="388" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">1.0 验证通过后再开启 A/B 实验</text>
+        <text x="727" y="407" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">¥1/5次 · 充储送次 · 下单赠次</text>
+        <text x="727" y="425" text-anchor="middle" font-size="11" fill="var(--chart-5)">严禁默认勾选储值自动直扣</text>
 
-        <rect x="886" y="332" width="242" height="92" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
-        <text x="1007" y="357" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">4. 会员端实时生效</text>
-        <text x="1007" y="378" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">支持选性别(未填默认女)</text>
-        <text x="1007" y="397" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">默认带入品牌优选模特 · 秒试穿</text>
+        <rect x="886" y="342" width="242" height="96" rx="8" fill="var(--card)" stroke="var(--chart-1)" stroke-width="1.5" />
+        <text x="1007" y="367" text-anchor="middle" font-size="13" font-weight="600" fill="var(--foreground)">4. 漏斗看板与导购协同</text>
+        <text x="1007" y="388" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">监控拍照成功率与性别误选率</text>
+        <text x="1007" y="407" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">核算净收入与单次算力成本</text>
+        <text x="1007" y="425" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">线索推企微 · 导购确认再发消息</text>
 
-        <line x1="278" y1="378" x2="312" y2="378" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
-        <line x1="568" y1="378" x2="602" y2="378" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
-        <line x1="850" y1="378" x2="884" y2="378" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="278" y1="390" x2="312" y2="390" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="568" y1="390" x2="602" y2="390" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
+        <line x1="850" y1="390" x2="884" y2="390" stroke="var(--muted-foreground)" stroke-width="1.5" marker-end="url(#arr3)" />
 
-        <text x="32" y="468" font-size="12" fill="var(--muted-foreground)">
-          提示：会员在不愿上传照片时，既可直接用后台设定的「默认兜底形象」0 门槛试穿，也可按身高/体型在后台开放的平台形象范围内自由切换。
+        <text x="32" y="484" font-size="12" fill="var(--muted-foreground)">
+          提示：1.0 首发以「本人照片单品试穿」为主路径验证真实购买帮助，平台优选模特作为用户暂不愿上传照片时的备选兜底；商业化扣费在 1.1 独立实验，避免首发期误伤留存与信任。
         </text>
       </svg>
     </div>
@@ -470,7 +507,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `member-ai-styling-flow-${currentKey}.svg`;
+      a.download = `member-ai-styling-flow-v4-${currentKey}.svg`;
       a.click();
       URL.revokeObjectURL(url);
     });
